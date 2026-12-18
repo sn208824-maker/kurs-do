@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Нормативный таймер: Цифры и сроки ТК РК</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            cyber: {
+              950: '#070b14',
+              900: '#0b1120',
+              800: '#111b2e',
+              700: '#1e293b',
+              cyan: '#06b6d4',
+              emerald: '#10b981',
+              rose: '#f43f5e',
+              amber: '#f59e0b',
+            }
+          },
+          boxShadow: {
+            'neon-cyan': '0 0 25px -5px rgba(6, 182, 212, 0.45)',
+            'neon-emerald': '0 0 25px -5px rgba(16, 185, 129, 0.45)',
+            'neon-rose': '0 0 25px -5px rgba(244, 63, 94, 0.45)',
+            'neon-amber': '0 0 25px -5px rgba(245, 158, 11, 0.45)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Кибер-сетка фона */
+    .bg-cyber-grid {
+      background-color: #070b14;
+      background-image: 
+        radial-gradient(rgba(6, 182, 212, 0.08) 1px, transparent 1px),
+        radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 32px 32px, 8px 8px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    /* Анимации и эффекты */
+    @keyframes pulse-timer {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(244, 63, 94, 0.6)); }
+      50% { transform: scale(1.05); filter: drop-shadow(0 0 22px rgba(244, 63, 94, 0.9)); }
+    }
+
+    .pulse-danger {
+      animation: pulse-timer 0.65s infinite ease-in-out;
+    }
+
+    /* Стилизация скроллбара */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b1120;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #06b6d4;
+    }
+
+    /* Индикатор прогресса в круге */
+    .timer-circle {
+      transition: stroke-dashoffset 0.05s linear, stroke 0.3s ease;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+  </style>
+</head>
+<body class="bg-cyber-grid text-slate-100 min-h-screen flex flex-col font-sans selection:bg-cyan-500 selection:text-black antialiased relative"><div id="do-back-bar" style="position:sticky;top:0;z-index:99999;background:#0B3C5D;color:#fff;padding:8px 14px;font-family:system-ui,-apple-system,sans-serif;font-size:14px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 6px rgba(0,0,0,.2)"><a href="index.html" style="color:#fff;text-decoration:none;font-weight:600">← День 02 · Курс ДО</a><span style="opacity:.85;font-size:12px">Интерактивный тренажёр</span></div>
+
+  <!-- Всплывающий тост для уведомлений (без alert) -->
+  <div id="toast" class="fixed top-5 right-5 z-50 transform translate-y-[-120%] opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-3 bg-cyber-900 border border-cyan-500/50 shadow-neon-cyan px-4 py-3 rounded-xl backdrop-blur-md">
+    <div id="toast-icon" class="text-cyan-400 text-lg">⚡</div>
+    <div id="toast-msg" class="text-sm font-medium text-slate-200">Уведомление</div>
+  </div>
+
+  <!-- Верхняя навигационная панель -->
+  <header class="w-full border-b border-slate-800/80 bg-cyber-950/80 backdrop-blur-md sticky top-0 z-40">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-cyan-500/10 border border-cyan-500/40 flex items-center justify-center text-cyan-400 font-mono font-bold shadow-neon-cyan">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-sm md:text-base font-bold tracking-tight text-white flex items-center gap-2">
+            НОРМАТИВНЫЙ ТАЙМЕР
+            <span class="text-[10px] uppercase font-mono px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">ТК РК</span>
+          </h1>
+          <p class="text-[11px] text-slate-400 hidden sm:block">Числовой спринт: пресекательные сроки, проценты и лимиты</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-4">
+        <!-- Кнопка таблицы рекордов -->
+        <button id="btn-open-leaderboard" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 bg-cyber-800/80 border border-slate-700 hover:border-cyan-500/60 hover:text-cyan-400 transition flex items-center gap-1.5" title="Таблица рекордов">
+          <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+          </svg>
+          <span class="hidden sm:inline">Рекорды</span>
+        </button>
+
+        <!-- Переключатель звука -->
+        <button id="btn-toggle-sound" class="p-2 rounded-lg text-slate-400 bg-cyber-800/80 border border-slate-700 hover:border-cyan-500/60 hover:text-cyan-400 transition" title="Вкл/Выкл звук">
+          <svg id="sound-icon-on" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M11 5L6 9H2v6h4l5 4V5z"/>
+          </svg>
+          <svg id="sound-icon-off" class="w-4 h-4 hidden text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Основной контейнер экранов -->
+  <main class="flex-1 flex items-center justify-center p-4 max-w-4xl w-full mx-auto">
+
+    <!-- ============================================== -->
+    <!-- ЭКРАН 1: СТАРТОВЫЙ ЛОББИ -->
+    <!-- ============================================== -->
+    <div id="screen-start" class="w-full flex flex-col items-center text-center space-y-8 py-6">
+      <!-- Неоновый бейдж -->
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-950/60 border border-cyan-500/40 text-cyan-400 text-xs font-mono tracking-wide uppercase shadow-neon-cyan">
+        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+        Экзаменационный блиц • 15 секунд на норматив
+      </div>
+
+      <!-- Главный заголовок -->
+      <div class="space-y-3 max-w-2xl">
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-emerald-400 tracking-tight">
+          ЧИСЛОВОЙ СПРИНТ ТК РК
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+          Проверьте свою реакцию и точность знания ключевых предельных сроков, лимитов рабочего времени, процентов доплат и гарантий Трудового кодекса РК.
+        </p>
+      </div>
+
+      <!-- Карточки правил/параметров -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 w-full max-w-2xl text-left font-mono">
+        <div class="p-3.5 rounded-xl bg-cyber-900/90 border border-slate-800 backdrop-blur-sm">
+          <div class="text-xs text-slate-400">Вопросов</div>
+          <div class="text-xl font-bold text-cyan-400 mt-1">15</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Только цифры ТК</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-cyber-900/90 border border-slate-800 backdrop-blur-sm">
+          <div class="text-xs text-slate-400">Таймер</div>
+          <div class="text-xl font-bold text-amber-400 mt-1">15 сек</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">На каждый вопрос</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-cyber-900/90 border border-slate-800 backdrop-blur-sm">
+          <div class="text-xs text-slate-400">Множитель</div>
+          <div class="text-xl font-bold text-emerald-400 mt-1">до x2.0</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">За серии стриков</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-cyber-900/90 border border-slate-800 backdrop-blur-sm">
+          <div class="text-xs text-slate-400">Управление</div>
+          <div class="text-xl font-bold text-purple-400 mt-1">[1 - 4]</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">или клавиши [A-D]</div>
+        </div>
+      </div>
+
+      <!-- Ввод имени и кнопка старта -->
+      <div class="w-full max-w-md space-y-4">
+        <div class="text-left">
+          <label for="player-name-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5 ml-1">
+            Имя специалиста / позывной:
+          </label>
+          <div class="relative">
+            <input type="text" id="player-name-input" maxlength="20" placeholder="Юрист ТК РК" value="Кадровый Аудитор"
+              class="w-full px-4 py-3 rounded-xl bg-cyber-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition font-medium">
+            <div class="absolute right-3 top-3 text-slate-500 text-sm font-mono">#KZ</div>
+          </div>
+        </div>
+
+        <button id="btn-start-game" class="w-full py-4 rounded-xl font-bold text-base tracking-wider uppercase text-black bg-gradient-to-r from-cyan-400 via-teal-300 to-emerald-400 hover:opacity-95 shadow-neon-cyan hover:shadow-neon-emerald transform active:scale-[0.99] transition duration-200 flex items-center justify-center gap-2">
+          <span>Начать спринт</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- ЭКРАН 2: АКТИВНЫЙ БЛИЦ-СПРИНТ -->
+    <!-- ============================================== -->
+    <div id="screen-game" class="w-full hidden flex-col max-w-3xl space-y-5">
+      
+      <!-- Верхний статус-бар спринта -->
+      <div class="flex items-center justify-between bg-cyber-900/90 border border-slate-800/80 px-4 py-3 rounded-2xl backdrop-blur-md">
+        
+        <!-- Номер вопроса -->
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-mono text-slate-400 uppercase">Вопрос</span>
+          <span id="current-q-index" class="text-lg font-mono font-bold text-cyan-400">01</span>
+          <span class="text-xs font-mono text-slate-600">/ 15</span>
+        </div>
+
+        <!-- Стрик / Комбо -->
+        <div id="combo-badge" class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700 text-slate-300 font-mono text-xs font-semibold transition-all duration-300">
+          <span class="text-amber-400">⚡</span>
+          <span>Комбо: <strong id="combo-val" class="text-white">x1.0</strong></span>
+        </div>
+
+        <!-- Очки -->
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-mono text-slate-400 uppercase hidden sm:inline">Очки</span>
+          <span id="player-score" class="text-xl font-mono font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-300">0</span>
+        </div>
+      </div>
+
+      <!-- Центральный блок: Круговой секундомер и Вердикт -->
+      <div class="relative flex flex-col items-center justify-center py-2">
+        
+        <!-- Круговой SVG Таймер -->
+        <div class="relative w-28 h-28 flex items-center justify-center">
+          <svg class="w-full h-full" viewBox="0 0 100 100">
+            <!-- Фоновое кольцо -->
+            <circle cx="50" cy="50" r="44" stroke="#1e293b" stroke-width="6" fill="transparent" />
+            <!-- Активное кольцо -->
+            <circle id="timer-ring" class="timer-circle" cx="50" cy="50" r="44" stroke="#06b6d4" stroke-width="6" stroke-linecap="round" fill="transparent" stroke-dasharray="276.46" stroke-dashoffset="0" />
+          </svg>
+          
+          <!-- Цифры внутри таймера -->
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span id="timer-text" class="text-2xl font-mono font-extrabold tracking-tighter text-white">15.0</span>
+            <span class="text-[9px] uppercase tracking-wider text-slate-400 font-mono">секунд</span>
+          </div>
+        </div>
+
+        <!-- Всплывающий бейдж вердикта (Верно / Ошибка / Время вышло) -->
+        <div id="verdict-banner" class="opacity-0 transform translate-y-2 transition-all duration-300 absolute -bottom-5 px-4 py-1 rounded-full text-xs font-bold font-mono tracking-wide shadow-lg border">
+          Вердикт
+        </div>
+      </div>
+
+      <!-- Карточка текущего вопроса -->
+      <div class="bg-cyber-900/90 border border-slate-800 rounded-2xl p-5 sm:p-7 backdrop-blur-md shadow-2xl relative overflow-hidden transition-all duration-300" id="question-card">
+        
+        <!-- Декоративная подсветка карточки -->
+        <div id="card-glow" class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-cyan-500/40 to-transparent"></div>
+
+        <!-- Категория нормы ТК РК -->
+        <div class="flex items-center justify-between mb-3">
+          <span id="question-cat" class="text-[11px] font-mono tracking-widest text-cyan-400 font-bold uppercase px-2.5 py-0.5 rounded bg-cyan-950/80 border border-cyan-800/60">
+            РАБОЧЕЕ ВРЕМЯ
+          </span>
+          <span class="text-xs text-slate-500 font-mono">15 сек blitz</span>
+        </div>
+
+        <!-- Текст вопроса -->
+        <h3 id="question-text" class="text-base sm:text-xl font-bold text-slate-100 leading-snug sm:leading-normal min-h-[56px] flex items-center">
+          Загрузка вопроса...
+        </h3>
+
+        <!-- Варианты ответов: Сетка 2x2 или 1 колонка на мобилке -->
+        <div id="options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6">
+          <!-- 4 кнопки ответов формируются скриптом -->
+        </div>
+
+        <!-- Индикатор быстрого перехода -->
+        <div class="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+          <span class="hidden sm:inline">Горячие клавиши: <kbd class="px-1.5 py-0.5 rounded bg-slate-800 font-mono text-cyan-300 border border-slate-700">1</kbd> <kbd class="px-1.5 py-0.5 rounded bg-slate-800 font-mono text-cyan-300 border border-slate-700">2</kbd> <kbd class="px-1.5 py-0.5 rounded bg-slate-800 font-mono text-cyan-300 border border-slate-700">3</kbd> <kbd class="px-1.5 py-0.5 rounded bg-slate-800 font-mono text-cyan-300 border border-slate-700">4</kbd></span>
+          <span class="sm:hidden text-[11px]">Нажмите на вариант</span>
+          <span id="feedback-quick-tip" class="text-slate-400 font-mono text-[11px]"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- ЭКРАН 3: ФИНАЛЬНЫЙ РЕЗУЛЬТАТ И ЧЕК-ЛИСТ ОШИБОК -->
+    <!-- ============================================== -->
+    <div id="screen-result" class="w-full hidden flex-col max-w-4xl space-y-6 py-4">
+      
+      <!-- Карточка триумфа / итогов -->
+      <div class="bg-cyber-900 border border-slate-800 rounded-3xl p-6 sm:p-8 backdrop-blur-md relative overflow-hidden shadow-2xl">
+        <div class="absolute -right-16 -top-16 w-56 h-56 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -left-16 -bottom-16 w-56 h-56 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="text-center space-y-3 relative z-10">
+          <div id="res-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold tracking-wider uppercase border">
+            БЛИЦ ЗАВЕРШЕН
+          </div>
+          
+          <h2 id="res-rank-title" class="text-2xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-200 to-emerald-400">
+            Эксперт кадрового надзора
+          </h2>
+          
+          <p id="res-rank-desc" class="text-sm text-slate-300 max-w-xl mx-auto">
+            Отличный результат владения числовыми нормативами Трудового кодекса РК.
+          </p>
+
+          <!-- Метрики в цифрах -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 max-w-2xl mx-auto font-mono text-left">
+            <div class="p-3 bg-cyber-950/80 rounded-xl border border-slate-800">
+              <span class="text-[11px] text-slate-500 uppercase">Итоговый счет</span>
+              <div id="res-final-score" class="text-2xl font-black text-cyan-400 mt-0.5">0</div>
+            </div>
+            <div class="p-3 bg-cyber-950/80 rounded-xl border border-slate-800">
+              <span class="text-[11px] text-slate-500 uppercase">Точность ответов</span>
+              <div id="res-accuracy" class="text-2xl font-black text-emerald-400 mt-0.5">0%</div>
+            </div>
+            <div class="p-3 bg-cyber-950/80 rounded-xl border border-slate-800">
+              <span class="text-[11px] text-slate-500 uppercase">Ср. скорость</span>
+              <div id="res-avg-time" class="text-2xl font-black text-amber-400 mt-0.5">0.0с</div>
+            </div>
+            <div class="p-3 bg-cyber-950/80 rounded-xl border border-slate-800">
+              <span class="text-[11px] text-slate-500 uppercase">Макс. комбо</span>
+              <div id="res-max-combo" class="text-2xl font-black text-purple-400 mt-0.5">x1.0</div>
+            </div>
+          </div>
+
+          <!-- Действия: Перезапуск и Копировать -->
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-5">
+            <button id="btn-restart-blitz" class="px-6 py-3 rounded-xl font-bold text-sm tracking-wider uppercase text-black bg-gradient-to-r from-cyan-400 to-emerald-400 hover:opacity-95 shadow-neon-cyan active:scale-95 transition">
+              Пройти спринт заново
+            </button>
+            <button id="btn-share-result" class="px-5 py-3 rounded-xl font-semibold text-sm text-slate-200 bg-cyber-800 border border-slate-700 hover:border-cyan-500/50 hover:text-cyan-400 transition flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
+              </svg>
+              <span>Скопировать результат</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Чек-лист ошибок и нормативный разбор -->
+      <div class="bg-cyber-900 border border-slate-800 rounded-3xl p-5 sm:p-7 backdrop-blur-md space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+          <div>
+            <h3 class="text-lg font-bold text-white flex items-center gap-2">
+              <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+              </svg>
+              Чек-лист ошибок и нормативный разбор
+            </h3>
+            <p class="text-xs text-slate-400 mt-0.5">Официальные нормы статей Трудового кодекса Республики Казахстан</p>
+          </div>
+
+          <!-- Фильтр-табы -->
+          <div class="flex items-center gap-1.5 p-1 bg-cyber-950 rounded-xl border border-slate-800 text-xs font-mono">
+            <button id="filter-all-btn" class="px-3 py-1.5 rounded-lg bg-cyan-500/20 text-cyan-400 border border-cyan-500/40 font-medium transition">
+              Все (15)
+            </button>
+            <button id="filter-errors-btn" class="px-3 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 transition">
+              Только ошибки (<span id="errors-count-badge">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <!-- Список разобранных вопросов -->
+        <div id="breakdown-list" class="space-y-3 max-h-[500px] overflow-y-auto pr-1">
+          <!-- Карточки вопросов генерируются JS -->
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ============================================== -->
+  <!-- МОДАЛЬНОЕ ОКНО: ТАБЛИЦА РЕКОРДОВ (LEADERBOARD) -->
+  <!-- ============================================== -->
+  <div id="modal-leaderboard" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm hidden transition-all duration-300 opacity-0">
+    <div class="bg-cyber-900 border border-slate-800 rounded-2xl w-full max-w-lg p-6 shadow-2xl relative">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/40 text-amber-400 flex items-center justify-center font-bold">
+            🏆
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">Таблица рекордов спринта</h3>
+            <p class="text-xs text-slate-400">Лучшие результаты знатоков ТК РК (Локально)</p>
+          </div>
+        </div>
+        <button id="btn-close-leaderboard" class="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-cyber-800 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="mt-4 max-h-72 overflow-y-auto space-y-2 pr-1 font-mono text-sm" id="leaderboard-items">
+        <!-- Список рекордов -->
+      </div>
+
+      <div class="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-500">
+        <span>Данные сохраняются в браузере</span>
+        <button id="btn-clear-leaderboard" class="text-rose-400 hover:underline">Очистить историю</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Футер -->
+  <footer class="py-4 text-center text-xs text-slate-600 border-t border-slate-900 font-mono">
+    Интерактивный LegalTech тренажер • Трудовой кодекс РК (с актуальными нормами и сроками)
+  </footer>
+
+  <!-- ============================================== -->
+  <!-- СЦЕНАРИИ И ЛОГИКА ТРЕНАЖЕРА (JAVASCRIPT) -->
+  <!-- ============================================== -->
+  <script>
+    /* =====================================================================
+       1. БАЗА 15 ВОПРОСОВ (НОРМЫ, ЧИСЛА И СРОКИ ТК РК)
+       ===================================================================== */
+    const QUESTIONS_DB = [
+      {
+        id: 1,
+        category: "РАБОЧЕЕ ВРЕМЯ • НЕСОВЕРШЕННОЛЕТНИЕ",
+        question: "Сколько часов составляет предельная недельная нагрузка для работников в возрасте от 14 до 16 лет?",
+        options: [
+          "24 часа в неделю",
+          "36 часов в неделю",
+          "20 часов в неделю",
+          "30 часов в неделю"
+        ],
+        correctIndex: 0,
+        article: "ст. 69 ТК РК",
+        explanation: "Согласно пункту 1 статьи 69 ТК РК, для работников, не достигших восемнадцатилетнего возраста, устанавливается сокращенная продолжительность рабочего времени: от 14 до 16 лет — не более 24 часов в неделю."
+      },
+      {
+        id: 2,
+        category: "ИСПЫТАТЕЛЬНЫЙ СРОК",
+        question: "Каков максимальный испытательный срок при приеме на работу для заместителя первого руководителя организации?",
+        options: [
+          "До 3 месяцев",
+          "До 6 месяцев",
+          "До 1 года",
+          "Не более 1 месяца"
+        ],
+        correctIndex: 1,
+        article: "ст. 36 п. 2 ТК РК",
+        explanation: "В соответствии с пунктом 2 статьи 36 ТК РК, для руководителей организаций и их заместителей, главных бухгалтеров и их заместителей, руководителей филиалов испытательный срок может быть установлен до 6 месяцев."
+      },
+      {
+        id: 3,
+        category: "СВЕРХУРОЧНЫЕ РАБОТЫ",
+        question: "Сколько часов подряд не должна превышать общая продолжительность сверхурочных работ в течение одних суток?",
+        options: [
+          "Не более 2 часов",
+          "Не более 3 часов",
+          "Не более 4 часов",
+          "Не более 1 часа"
+        ],
+        correctIndex: 0,
+        article: "ст. 78 ТК РК",
+        explanation: "Согласно пункту 1 статьи 78 ТК РК, сверхурочные работы не должны превышать для каждого работника в течение суток 2 часов (а на тяжелых работах, работах с вредными/опасными условиями — 1 часа)."
+      },
+      {
+        id: 4,
+        category: "ОТПУСКНЫЕ ВЫПЛАТЫ",
+        question: "За сколько дней до начала ежегодного трудового отпуска работодатель обязан произвести его оплату?",
+        options: [
+          "Не позднее чем за 3 рабочих дня",
+          "Не позднее чем за 5 календарных дней",
+          "За 1 рабочий день до начала",
+          "В день фактического выхода в отпуск"
+        ],
+        correctIndex: 0,
+        article: "ст. 92 п. 4 ТК РК",
+        explanation: "Пункт 4 статьи 92 ТК РК закрепляет: оплата ежегодного трудового отпуска производится не позднее чем за 3 рабочих дня до его начала, а при предоставлении вне графика — не позднее 3 рабочих дней со дня предоставления."
+      },
+      {
+        id: 5,
+        category: "ТРУДОВОЙ ОТПУСК",
+        question: "Какова минимальная продолжительность неделимой части основного оплачиваемого ежегодного отпуска при его разделении?",
+        options: [
+          "10 календарных дней",
+          "14 календарных дней",
+          "12 рабочих дней",
+          "7 календарных дней"
+        ],
+        correctIndex: 1,
+        article: "ст. 92 п. 3 ТК РК",
+        explanation: "По соглашению сторон оплачиваемый отпуск может быть разделен на части. При этом хотя бы одна из частей отпуска должна быть не менее 14 календарных дней (п. 3 ст. 92 ТК РК)."
+      },
+      {
+        id: 6,
+        category: "ИЗМЕНЕНИЕ УСЛОВИЙ ТД",
+        question: "В течение какого срока сторона обязана рассмотреть письменное уведомление об изменении условий трудового договора?",
+        options: [
+          "5 рабочих дней",
+          "10 календарных дней",
+          "3 рабочих дня",
+          "1 месяц со дня вручения"
+        ],
+        correctIndex: 0,
+        article: "ст. 33 п. 2 ТК РК",
+        explanation: "В силу пункта 2 статьи 33 ТК РК сторона трудового договора, получившая уведомление об изменении условий, обязана рассмотреть его и сообщить о принятом решении в течение 5 рабочих дней со дня подачи."
+      },
+      {
+        id: 7,
+        category: "ВРЕМЯ ОТДЫХА",
+        question: "Какова минимальная нормативная продолжительность ежедневного (междусменного) отдыха работника?",
+        options: [
+          "Не менее 8 часов",
+          "Не менее 12 часов",
+          "Не менее 14 часов",
+          "Не менее 10 часов"
+        ],
+        correctIndex: 1,
+        article: "ст. 83 ТК РК",
+        explanation: "Согласно статье 83 ТК РК, продолжительность ежедневного (междусменного) отдыха работника между окончанием работы и ее началом на следующий день (рабочую смену) не может быть менее 12 часов."
+      },
+      {
+        id: 8,
+        category: "СВЕРХУРОЧНЫЕ ЛИМИТЫ",
+        question: "Сколько часов в год составляет предельный нормативный объем сверхурочных работ при суммированном учете?",
+        options: [
+          "100 часов в год",
+          "120 часов в год",
+          "150 часов в год",
+          "180 часов в год"
+        ],
+        correctIndex: 1,
+        article: "ст. 78 п. 2 ТК РК",
+        explanation: "В соответствии с пунктом 2 статьи 78 ТК РК, общая продолжительность сверхурочных работ не должна превышать 12 часов в месяц при четырехдневной, пятидневной и шестидневной рабочей неделе и 120 часов в год."
+      },
+      {
+        id: 9,
+        category: "ОПЛАТА ТРУДА • НОЧНОЕ ВРЕМЯ",
+        question: "Каков минимальный гарантированный законом размер доплаты за каждый час работы в ночное время (с 22:00 до 06:00)?",
+        options: [
+          "Не ниже 1,25-кратного размера",
+          "Не ниже 1,5-кратного размера",
+          "Не ниже 2-кратного размера",
+          "Не ниже одинарной ставки + 50%"
+        ],
+        correctIndex: 1,
+        article: "ст. 110 ТК РК",
+        explanation: "Статья 110 ТК РК прямо устанавливает: каждый час работы в ночное время оплачивается в повышенном размере согласно условиям договора, но не ниже чем в полуторном (1,5-кратном) размере из часовой ставки."
+      },
+      {
+        id: 10,
+        category: "ИСПЫТАТЕЛЬНЫЙ СРОК",
+        question: "За сколько дней работник обязан письменно уведомить работодателя о расторжении ТД по своей инициативе в период испытания?",
+        options: [
+          "За 3 рабочих дня",
+          "За 7 календарных дней",
+          "За 1 месяц",
+          "За 14 календарных дней"
+        ],
+        correctIndex: 0,
+        article: "ст. 37 ТК РК",
+        explanation: "По статье 37 ТК РК, в период испытательного срока работник имеет право расторгнуть трудовой договор по собственной инициативе, письменно предупредив работодателя не менее чем за 3 рабочих дня."
+      },
+      {
+        id: 11,
+        category: "ТРУДОВЫЕ СПОРЫ",
+        question: "В какой срок работник вправе обратиться в согласительную комиссию по спору о восстановлении на работе?",
+        options: [
+          "1 месяц со дня вручения копии акта",
+          "3 месяца со дня издания приказа",
+          "10 календарных дней",
+          "1 год со дня прекращения договора"
+        ],
+        correctIndex: 0,
+        article: "ст. 159 п. 4 ТК РК",
+        explanation: "Согласно пункту 4 статьи 159 ТК РК, по спорам о восстановлении на работе срок обращения в согласительную комиссию составляет 1 месяц со дня вручения или направления копии акта работодателя о прекращении ТД."
+      },
+      {
+        id: 12,
+        category: "ПРАЗДНИКИ И ВЫХОДНЫЕ",
+        question: "В каком минимальном размере производится оплата работы в праздничные и выходные дни согласно ТК РК?",
+        options: [
+          "Не ниже чем в 1,5-кратном размере",
+          "Не ниже чем в 2-кратном размере",
+          "Не ниже чем в 1,25-кратном размере",
+          "В обычном одинарном размере"
+        ],
+        correctIndex: 0,
+        article: "ст. 109 ТК РК",
+        explanation: "Статья 109 ТК РК предусматривает, что оплата работы в праздничные и выходные дни производится в повышенном размере, но не ниже чем в полуторном (1,5-кратном) размере исходя из дневной или часовой ставки."
+      },
+      {
+        id: 13,
+        category: "РАБОЧЕЕ ВРЕМЯ",
+        question: "Какова нормальная продолжительность рабочего времени в общем порядке по нормам Трудового кодекса РК?",
+        options: [
+          "Не более 36 часов в неделю",
+          "Не более 40 часов в неделю",
+          "Не более 42 часов в неделю",
+          "Не более 38 часов в неделю"
+        ],
+        correctIndex: 1,
+        article: "ст. 68 п. 1 ТК РК",
+        explanation: "В соответствии с пунктом 1 статьи 68 ТК РК нормальная продолжительность рабочего времени не должна превышать 40 часов в неделю."
+      },
+      {
+        id: 14,
+        category: "ОСНОВНОЙ ОТПУСК",
+        question: "Какова минимальная установленная законом продолжительность основного оплачиваемого ежегодного отпуска?",
+        options: [
+          "21 календарный день",
+          "24 календарных дня",
+          "28 календарных дней",
+          "30 календарных дней"
+        ],
+        correctIndex: 1,
+        article: "ст. 88 ТК РК",
+        explanation: "Статья 88 ТК РК гласит: основной оплачиваемый ежегодный трудовой отпуск работникам предоставляется продолжительностью не менее 24 календарных дней, если большее количество не предусмотрено нормами/актами."
+      },
+      {
+        id: 15,
+        category: "ДИСЦИПЛИНАРНЫЕ ВЗЫСКАНИЯ",
+        question: "В какой срок со дня обнаружения проступка работодатель имеет право наложить дисциплинарное взыскание?",
+        options: [
+          "Не позднее 1 месяца",
+          "Не позднее 3 месяцев",
+          "Не позднее 6 месяцев",
+          "Не позднее 14 рабочих дней"
+        ],
+        correctIndex: 0,
+        article: "ст. 66 п. 1 ТК РК",
+        explanation: "Согласно пункту 1 статьи 66 ТК РК, дисциплинарное взыскание налагается работодателем непосредственно при обнаружении проступка, но не позднее 1 месяца со дня его обнаружения."
+      }
+    ];
+
+    /* =====================================================================
+       2. WEB AUDIO API СИНТЕЗАТОР ЗВУКОВ (БЕЗ ВНЕШНИХ ФАЙЛОВ)
+       ===================================================================== */
+    class CyberSound {
+      constructor() {
+        this.ctx = null;
+        this.enabled = true;
+      }
+
+      initContext() {
+        if (!this.ctx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            this.ctx = new AudioContextClass();
+          }
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      playTone(freq, type = 'sine', duration = 0.1, gainVal = 0.15) {
+        if (!this.enabled) return;
+        try {
+          this.initContext();
+          if (!this.ctx) return;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+          
+          gain.gain.setValueAtTime(gainVal, this.ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + duration);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+
+          osc.start();
+          osc.stop(this.ctx.currentTime + duration);
+        } catch(e) {}
+      }
+
+      tick(urgent = false) {
+        if (!urgent) {
+          this.playTone(850, 'sine', 0.04, 0.08);
+        } else {
+          // Двойной тревожный писк на последних секундах
+          this.playTone(1300, 'square', 0.06, 0.15);
+        }
+      }
+
+      correct() {
+        if (!this.enabled) return;
+        try {
+          this.initContext();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          const notes = [523.25, 659.25, 783.99, 1046.50]; // Аккорд До-мажор C5, E5, G5, C6
+          notes.forEach((freq, idx) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+            gain.gain.setValueAtTime(0.12, now + idx * 0.06);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.06 + 0.18);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now + idx * 0.06);
+            osc.stop(now + idx * 0.06 + 0.2);
+          });
+        } catch(e) {}
+      }
+
+      wrong() {
+        if (!this.enabled) return;
+        try {
+          this.initContext();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(110, now + 0.25);
+          
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        } catch(e) {}
+      }
+
+      start() {
+        this.playTone(440, 'sine', 0.1, 0.1);
+        setTimeout(() => this.playTone(880, 'triangle', 0.2, 0.15), 100);
+      }
+
+      finish() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          setTimeout(() => this.playTone(f, 'sine', 0.3, 0.15), i * 90);
+        });
+      }
+    }
+
+    const sound = new CyberSound();
+
+    /* =====================================================================
+       3. СОСТОЯНИЕ ИГРЫ (STATE MANAGEMENT)
+       ===================================================================== */
+    const MAX_QUESTION_TIME = 15.0; // 15 секунд на вопрос
+    const CIRCLE_CIRCUMFERENCE = 276.46; // 2 * PI * 44
+
+    let gameState = {
+      playerName: "Юрист ТК РК",
+      currentIndex: 0,
+      score: 0,
+      combo: 0,
+      maxCombo: 0,
+      correctCount: 0,
+      totalTimeSpent: 0,
+      answersHistory: [], // { question, selectedIdx, isCorrect, timeSpent }
+      timerInterval: null,
+      timeLeft: MAX_QUESTION_TIME,
+      isAnswerLocked: false,
+      lastTickSec: 15,
+      soundMuted: false
+    };
+
+    /* =====================================================================
+       4. ССЫЛКИ НА ЭЛЕМЕНТЫ DOM
+       ===================================================================== */
+    const screenStart = document.getElementById('screen-start');
+    const screenGame = document.getElementById('screen-game');
+    const screenResult = document.getElementById('screen-result');
+
+    const playerNameInput = document.getElementById('player-name-input');
+    const btnStartGame = document.getElementById('btn-start-game');
+    const btnToggleSound = document.getElementById('btn-toggle-sound');
+    const soundIconOn = document.getElementById('sound-icon-on');
+    const soundIconOff = document.getElementById('sound-icon-off');
+
+    const currentQIndexEl = document.getElementById('current-q-index');
+    const comboBadgeEl = document.getElementById('combo-badge');
+    const comboValEl = document.getElementById('combo-val');
+    const playerScoreEl = document.getElementById('player-score');
+    const timerTextEl = document.getElementById('timer-text');
+    const timerRingEl = document.getElementById('timer-ring');
+    const verdictBannerEl = document.getElementById('verdict-banner');
+
+    const questionCatEl = document.getElementById('question-cat');
+    const questionTextEl = document.getElementById('question-text');
+    const optionsGridEl = document.getElementById('options-grid');
+    const questionCardEl = document.getElementById('question-card');
+    const feedbackQuickTipEl = document.getElementById('feedback-quick-tip');
+
+    // Экран результатов
+    const resRankTitle = document.getElementById('res-rank-title');
+    const resRankDesc = document.getElementById('res-rank-desc');
+    const resFinalScore = document.getElementById('res-final-score');
+    const resAccuracy = document.getElementById('res-accuracy');
+    const resAvgTime = document.getElementById('res-avg-time');
+    const resMaxCombo = document.getElementById('res-max-combo');
+    const breakdownList = document.getElementById('breakdown-list');
+    const filterAllBtn = document.getElementById('filter-all-btn');
+    const filterErrorsBtn = document.getElementById('filter-errors-btn');
+    const errorsCountBadge = document.getElementById('errors-count-badge');
+    const btnRestartBlitz = document.getElementById('btn-restart-blitz');
+    const btnShareResult = document.getElementById('btn-share-result');
+
+    // Лидерборд
+    const btnOpenLeaderboard = document.getElementById('btn-open-leaderboard');
+    const modalLeaderboard = document.getElementById('modal-leaderboard');
+    const btnCloseLeaderboard = document.getElementById('btn-close-leaderboard');
+    const leaderboardItems = document.getElementById('leaderboard-items');
+    const btnClearLeaderboard = document.getElementById('btn-clear-leaderboard');
+
+    // Тост
+    const toastEl = document.getElementById('toast');
+    const toastMsgEl = document.getElementById('toast-msg');
+    const toastIconEl = document.getElementById('toast-icon');
+
+    /* =====================================================================
+       5. ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
+       ===================================================================== */
+    function showToast(msg, icon = '⚡') {
+      toastMsgEl.textContent = msg;
+      toastIconEl.textContent = icon;
+      toastEl.classList.remove('translate-y-[-120%]', 'opacity-0');
+      toastEl.classList.add('translate-y-0', 'opacity-100');
+      
+      setTimeout(() => {
+        toastEl.classList.add('translate-y-[-120%]', 'opacity-0');
+        toastEl.classList.remove('translate-y-0', 'opacity-100');
+      }, 2600);
+    }
+
+    function getComboMultiplier(combo) {
+      if (combo >= 5) return 2.0;
+      if (combo >= 3) return 1.5;
+      if (combo >= 2) return 1.2;
+      return 1.0;
+    }
+
+    function updateComboDisplay() {
+      const mult = getComboMultiplier(gameState.combo);
+      comboValEl.textContent = `x${mult.toFixed(1)}`;
+      
+      if (gameState.combo >= 2) {
+        comboBadgeEl.className = "flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-500/50 text-amber-300 font-mono text-xs font-semibold shadow-neon-amber transition-all";
+      } else {
+        comboBadgeEl.className = "flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700 text-slate-300 font-mono text-xs font-semibold transition-all";
+      }
+    }
+
+    /* =====================================================================
+       6. ЛОГИКА ТАЙМЕРА И ОТСЧЕТА
+       ===================================================================== */
+    function startQuestionTimer() {
+      clearInterval(gameState.timerInterval);
+      gameState.timeLeft = MAX_QUESTION_TIME;
+      gameState.lastTickSec = 15;
+      renderTimerUI();
+
+      const intervalMs = 50; // Высокая точность для плавного кольца
+      const startTime = performance.now();
+
+      gameState.timerInterval = setInterval(() => {
+        const elapsed = (performance.now() - startTime) / 1000;
+        gameState.timeLeft = Math.max(0, MAX_QUESTION_TIME - elapsed);
+
+        renderTimerUI();
+
+        // Проверка тиканья в последние секунды
+        const currentSecFloor = Math.ceil(gameState.timeLeft);
+        if (currentSecFloor !== gameState.lastTickSec && currentSecFloor <= 5 && currentSecFloor > 0) {
+          gameState.lastTickSec = currentSecFloor;
+          sound.tick(currentSecFloor <= 3);
+        }
+
+        if (gameState.timeLeft <= 0) {
+          clearInterval(gameState.timerInterval);
+          handleAnswer(-1); // -1 = Время истекло
+        }
+      }, intervalMs);
+    }
+
+    function renderTimerUI() {
+      const left = gameState.timeLeft;
+      timerTextEl.textContent = left.toFixed(1);
+
+      // Прогресс кольца SVG
+      const fraction = left / MAX_QUESTION_TIME;
+      const offset = CIRCLE_CIRCUMFERENCE * (1 - fraction);
+      timerRingEl.style.strokeDashoffset = offset;
+
+      // Динамический цвет и пульсация
+      const ringParent = timerRingEl.parentElement.parentElement;
+      if (left > 7) {
+        timerRingEl.setAttribute('stroke', '#06b6d4'); // Циан
+        ringParent.classList.remove('pulse-danger');
+      } else if (left > 3) {
+        timerRingEl.setAttribute('stroke', '#f59e0b'); // Желтый/янтарный
+        ringParent.classList.remove('pulse-danger');
+      } else {
+        timerRingEl.setAttribute('stroke', '#f43f5e'); // Красный/розовый
+        ringParent.classList.add('pulse-danger');
+      }
+    }
+
+    /* =====================================================================
+       7. РЕНДЕР И ОБРАБОТКА ВОПРОСОВ
+       ===================================================================== */
+    function renderQuestion() {
+      gameState.isAnswerLocked = false;
+      const q = QUESTIONS_DB[gameState.currentIndex];
+
+      // Обновление заголовков
+      currentQIndexEl.textContent = String(gameState.currentIndex + 1).padStart(2, '0');
+      questionCatEl.textContent = q.category;
+      questionTextEl.textContent = q.question;
+      feedbackQuickTipEl.textContent = "";
+
+      // Скрытие вердикта
+      verdictBannerEl.className = "opacity-0 transform translate-y-2 transition-all duration-200 absolute -bottom-5 px-4 py-1 rounded-full text-xs font-bold font-mono tracking-wide border";
+
+      // Сброс подсветки карточки
+      questionCardEl.classList.remove('border-emerald-500/80', 'border-rose-500/80', 'shadow-neon-emerald', 'shadow-neon-rose');
+
+      // Генерация 4 опций
+      optionsGridEl.innerHTML = '';
+      const hotkeys = ['1', '2', '3', '4'];
+      const altHotkeys = ['A', 'B', 'C', 'D'];
+
+      q.options.forEach((optText, index) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.index = index;
+        btn.className = `btn-option group relative p-4 rounded-xl text-left bg-cyber-950/70 border border-slate-700/80 hover:border-cyan-400 hover:bg-cyber-800/90 hover:shadow-neon-cyan transition-all duration-150 flex items-center justify-between text-slate-200 font-medium active:scale-[0.98]`;
+
+        btn.innerHTML = `
+          <div class="flex items-center gap-3 pr-2">
+            <span class="w-7 h-7 rounded-lg bg-cyber-800 border border-slate-700 flex items-center justify-center font-mono text-xs font-bold text-slate-400 group-hover:text-cyan-400 group-hover:border-cyan-500/50 transition">
+              ${hotkeys[index]}
+            </span>
+            <span class="text-xs sm:text-sm leading-snug">${optText}</span>
+          </div>
+          <span class="hidden group-hover:inline-block text-cyan-400 font-mono text-xs opacity-60">[${altHotkeys[index]}]</span>
+        `;
+
+        btn.addEventListener('click', () => handleAnswer(index));
+        optionsGridEl.appendChild(btn);
+      });
+
+      startQuestionTimer();
+    }
+
+    function handleAnswer(selectedIndex) {
+      if (gameState.isAnswerLocked) return;
+      gameState.isAnswerLocked = true;
+      clearInterval(gameState.timerInterval);
+
+      const q = QUESTIONS_DB[gameState.currentIndex];
+      const timeSpent = parseFloat((MAX_QUESTION_TIME - gameState.timeLeft).toFixed(1));
+      gameState.totalTimeSpent += timeSpent;
+
+      const isTimeout = selectedIndex === -1;
+      const isCorrect = !isTimeout && selectedIndex === q.correctIndex;
+
+      // Запись в историю для финального анализа
+      gameState.answersHistory.push({
+        question: q,
+        selectedIdx: selectedIndex,
+        isCorrect: isCorrect,
+        isTimeout: isTimeout,
+        timeSpent: timeSpent
+      });
+
+      // Подсветка кнопок
+      const buttons = optionsGridEl.querySelectorAll('.btn-option');
+      buttons.forEach(btn => {
+        const idx = parseInt(btn.dataset.index);
+        btn.disabled = true;
+        btn.classList.remove('hover:border-cyan-400', 'hover:shadow-neon-cyan', 'hover:bg-cyber-800/90');
+
+        if (idx === q.correctIndex) {
+          // Верный ответ всегда подсвечиваем изумрудным
+          btn.classList.add('bg-emerald-950/80', 'border-emerald-500', 'text-emerald-200', 'shadow-neon-emerald');
+        }
+        if (!isCorrect && idx === selectedIndex) {
+          // Ошибочный ответ подсвечиваем коралловым
+          btn.classList.add('bg-rose-950/80', 'border-rose-500', 'text-rose-200', 'shadow-neon-rose');
+        }
+      });
+
+      // Обработка очков и звуков
+      if (isCorrect) {
+        sound.correct();
+        gameState.correctCount++;
+        gameState.combo++;
+        if (gameState.combo > gameState.maxCombo) {
+          gameState.maxCombo = gameState.combo;
+        }
+
+        const mult = getComboMultiplier(gameState.combo);
+        // Формула: 100 базовых + до 50 очков за остаток времени * комбо-множитель
+        const speedBonus = Math.round((gameState.timeLeft / MAX_QUESTION_TIME) * 50);
+        const gainedPoints = Math.round((100 + speedBonus) * mult);
+        gameState.score += gainedPoints;
+
+        // Показ вердикта
+        verdictBannerEl.className = "opacity-100 transform translate-y-0 transition-all duration-300 absolute -bottom-5 px-4 py-1 rounded-full text-xs font-bold font-mono tracking-wide border bg-emerald-950/90 text-emerald-400 border-emerald-500/70 shadow-neon-emerald";
+        verdictBannerEl.textContent = `ВЕРНО! +${gainedPoints} pts (${mult > 1 ? mult.toFixed(1) + 'x 🔥' : timeSpent + 'с'})`;
+        questionCardEl.classList.add('border-emerald-500/60');
+      } else {
+        sound.wrong();
+        gameState.combo = 0; // Сброс комбо
+
+        verdictBannerEl.className = "opacity-100 transform translate-y-0 transition-all duration-300 absolute -bottom-5 px-4 py-1 rounded-full text-xs font-bold font-mono tracking-wide border bg-rose-950/90 text-rose-400 border-rose-500/70 shadow-neon-rose";
+        verdictBannerEl.textContent = isTimeout ? "ВРЕМЯ ВЫШЛО! 0 pts" : "НЕВЕРНО! 0 pts";
+        questionCardEl.classList.add('border-rose-500/60');
+      }
+
+      // Обновляем счет и комбо
+      playerScoreEl.textContent = gameState.score;
+      updateComboDisplay();
+
+      // Автопереход через 900 мс (быстрый спринт)
+      setTimeout(() => {
+        gameState.currentIndex++;
+        if (gameState.currentIndex < QUESTIONS_DB.length) {
+          renderQuestion();
+        } else {
+          finishGame();
+        }
+      }, 900);
+    }
+
+    /* =====================================================================
+       8. ФИНАЛИЗАЦИЯ И РЕЗУЛЬТАТЫ
+       ===================================================================== */
+    function finishGame() {
+      sound.finish();
+      clearInterval(gameState.timerInterval);
+
+      // Скрываем игровой экран, показываем финальный
+      screenGame.classList.add('hidden');
+      screenResult.classList.remove('hidden');
+
+      const totalQ = QUESTIONS_DB.length;
+      const acc = Math.round((gameState.correctCount / totalQ) * 100);
+      const avgTime = (gameState.totalTimeSpent / totalQ).toFixed(1);
+
+      resFinalScore.textContent = gameState.score;
+      resAccuracy.textContent = `${acc}%`;
+      resAvgTime.textContent = `${avgTime}с`;
+      resMaxCombo.textContent = `x${getComboMultiplier(gameState.maxCombo).toFixed(1)}`;
+
+      // Определение звания/ранга
+      let rank = "";
+      let desc = "";
+      let badgeClass = "";
+
+      if (acc >= 90) {
+        rank = "Магистр ТК РК • Высшая лига";
+        desc = "Безупречная ориентация в числовых лимитах и пресекательных сроках. Ваш уровень квалификации соответствует главному эксперту по трудовому праву РК!";
+        badgeClass = "bg-emerald-950/80 text-emerald-400 border-emerald-500/60 shadow-neon-emerald";
+      } else if (acc >= 70) {
+        rank = "Старший кадровый аудитор";
+        desc = "Уверенное знание большинства ключевых норм. Вы легко ориентируетесь в отпусках и сверхурочных, но обратите внимание на спорные сроки.";
+        badgeClass = "bg-cyan-950/80 text-cyan-400 border-cyan-500/60 shadow-neon-cyan";
+      } else if (acc >= 50) {
+        rank = "Специалист по кадровому администрированию";
+        desc = "Хорошая база, однако при возникновении трудовых споров или проверок инспекции труда необходима точечная сверка с нормами Кодекса.";
+        badgeClass = "bg-amber-950/80 text-amber-400 border-amber-500/60 shadow-neon-amber";
+      } else {
+        rank = "Стажер нормативного блока";
+        desc = "Пресекательные сроки и числовые лимиты требуют системного повторения. Рекомендуем внимательно изучить чек-лист ошибок ниже.";
+        badgeClass = "bg-rose-950/80 text-rose-400 border-rose-500/60 shadow-neon-rose";
+      }
+
+      resRankTitle.textContent = rank;
+      resRankDesc.textContent = desc;
+      const resBadgeEl = document.getElementById('res-badge');
+      resBadgeEl.className = `inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold tracking-wider uppercase border ${badgeClass}`;
+
+      // Сохраняем в Leaderboard
+      saveLeaderboardEntry({
+        name: gameState.playerName,
+        score: gameState.score,
+        accuracy: acc,
+        date: new Date().toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit' }),
+        rank: rank
+      });
+
+      // Рендерим чек-лист ошибок
+      renderBreakdown('all');
+    }
+
+    function renderBreakdown(filter = 'all') {
+      breakdownList.innerHTML = '';
+      const errorsCount = gameState.answersHistory.filter(item => !item.isCorrect).length;
+      errorsCountBadge.textContent = errorsCount;
+
+      let list = gameState.answersHistory;
+      if (filter === 'errors') {
+        list = list.filter(item => !item.isCorrect);
+      }
+
+      if (list.length === 0) {
+        breakdownList.innerHTML = `
+          <div class="text-center py-8 text-slate-400 font-mono text-sm">
+            ${filter === 'errors' ? '🎉 Поздравляем! Ошибок нет, идеальный спринт!' : 'Нет данных'}
+          </div>
+        `;
+        return;
+      }
+
+      list.forEach((item, index) => {
+        const card = document.createElement('div');
+        const isRight = item.isCorrect;
+        const q = item.question;
+
+        card.className = `p-4 rounded-xl border text-sm transition ${
+          isRight 
+            ? 'bg-cyber-950/60 border-slate-800' 
+            : 'bg-rose-950/20 border-rose-900/60'
+        }`;
+
+        let userAnsText = "";
+        if (item.isTimeout) {
+          userAnsText = "<span class='text-rose-400 font-mono'>Время истекло</span>";
+        } else {
+          userAnsText = q.options[item.selectedIdx];
+        }
+
+        const correctAnsText = q.options[q.correctIndex];
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded uppercase font-bold ${
+                isRight ? 'bg-emerald-950 text-emerald-400 border border-emerald-800/60' : 'bg-rose-950 text-rose-400 border border-rose-800/60'
+              }">
+                ${isRight ? '✓ Верно' : '✗ Ошибка'} • ${item.timeSpent} сек
+              </span>
+              <h4 class="font-bold text-slate-200 mt-2 text-sm sm:text-base">${q.question}</h4>
+            </div>
+            <span class="text-xs font-mono font-bold text-cyan-400 whitespace-nowrap bg-cyber-900 px-2 py-1 rounded border border-slate-800">
+              ${q.article}
+            </span>
+          </div>
+
+          <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <div class="p-2 rounded-lg bg-cyber-900/90 border ${isRight ? 'border-slate-800' : 'border-rose-900/50'}">
+              <span class="text-slate-500 block text-[10px] uppercase font-mono">Ваш ответ:</span>
+              <span class="${isRight ? 'text-emerald-300 font-semibold' : 'text-rose-300 font-semibold'}">${userAnsText}</span>
+            </div>
+            <div class="p-2 rounded-lg bg-cyber-900/90 border border-slate-800">
+              <span class="text-slate-500 block text-[10px] uppercase font-mono">Правильный норматив:</span>
+              <span class="text-emerald-400 font-bold">${correctAnsText}</span>
+            </div>
+          </div>
+
+          <div class="mt-2.5 pt-2 border-t border-slate-800/80 text-xs text-slate-400 leading-relaxed">
+            <span class="text-cyan-400 font-semibold font-mono text-[11px] block mb-0.5">Правовое обоснование:</span>
+            ${q.explanation}
+          </div>
+        `;
+        breakdownList.appendChild(card);
+      });
+    }
+
+    /* =====================================================================
+       9. ЛИДЕРБОРД В LOCALSTORAGE
+       ===================================================================== */
+    const LEADERBOARD_KEY = 'tk_rk_timer_records_v1';
+
+    function getLeaderboard() {
+      try {
+        const raw = localStorage.getItem(LEADERBOARD_KEY);
+        return raw ? JSON.parse(raw) : [
+          { name: "ТК РК Эксперт", score: 2850, accuracy: 100, date: "01.11", rank: "Магистр ТК РК" },
+          { name: "Кадровый Инспектор", score: 2420, accuracy: 93, date: "03.11", rank: "Старший кадровый аудитор" },
+          { name: "HR-директор", score: 1980, accuracy: 80, date: "05.11", rank: "Старший кадровый аудитор" }
+        ];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLeaderboardEntry(entry) {
+      try {
+        let board = getLeaderboard();
+        board.push(entry);
+        board.sort((a, b) => b.score - a.score);
+        board = board.slice(0, 10); // Сохраняем ТОП-10
+        localStorage.setItem(LEADERBOARD_KEY, JSON.stringify(board));
+      } catch(e) {}
+    }
+
+    function renderLeaderboardModal() {
+      const records = getLeaderboard();
+      leaderboardItems.innerHTML = '';
+
+      if (records.length === 0) {
+        leaderboardItems.innerHTML = `<div class="text-center text-slate-500 py-6">Таблица пуста</div>`;
+        return;
+      }
+
+      records.forEach((rec, idx) => {
+        const item = document.createElement('div');
+        const medals = ['🥇', '🥈', '🥉'];
+        const badge = medals[idx] || `<span class="text-slate-500">#${idx + 1}</span>`;
+
+        item.className = "flex items-center justify-between p-2.5 rounded-xl bg-cyber-950/80 border border-slate-800/80";
+        item.innerHTML = `
+          <div class="flex items-center gap-3">
+            <span class="w-6 text-center font-bold">${badge}</span>
+            <div>
+              <span class="font-bold text-slate-200">${rec.name}</span>
+              <span class="text-[10px] text-slate-500 block">${rec.date} • ${rec.accuracy}% точн.</span>
+            </div>
+          </div>
+          <div class="text-right">
+            <span class="text-cyan-400 font-extrabold">${rec.score} pts</span>
+          </div>
+        `;
+        leaderboardItems.appendChild(item);
+      });
+    }
+
+    /* =====================================================================
+       10. ОБРАБОТЧИКИ СОБЫТИЙ И УПРАВЛЕНИЕ КЛАВИШАМИ
+       ===================================================================== */
+    // Старт игры
+    btnStartGame.addEventListener('click', () => {
+      sound.initContext();
+      sound.start();
+
+      const inputVal = playerNameInput.value.trim();
+      gameState.playerName = inputVal || "Юрист ТК РК";
+
+      // Сброс параметров сессии
+      gameState.currentIndex = 0;
+      gameState.score = 0;
+      gameState.combo = 0;
+      gameState.maxCombo = 0;
+      gameState.correctCount = 0;
+      gameState.totalTimeSpent = 0;
+      gameState.answersHistory = [];
+      playerScoreEl.textContent = '0';
+      updateComboDisplay();
+
+      // Переключение экранов
+      screenStart.classList.add('hidden');
+      screenResult.classList.add('hidden');
+      screenGame.classList.remove('hidden');
+
+      renderQuestion();
+    });
+
+    // Перезапуск игры
+    btnRestartBlitz.addEventListener('click', () => {
+      sound.start();
+      screenResult.classList.add('hidden');
+      screenStart.classList.remove('hidden');
+    });
+
+    // Фильтры чек-листа
+    filterAllBtn.addEventListener('click', () => {
+      filterAllBtn.className = "px-3 py-1.5 rounded-lg bg-cyan-500/20 text-cyan-400 border border-cyan-500/40 font-medium transition";
+      filterErrorsBtn.className = "px-3 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 transition";
+      renderBreakdown('all');
+    });
+
+    filterErrorsBtn.addEventListener('click', () => {
+      filterErrorsBtn.className = "px-3 py-1.5 rounded-lg bg-rose-500/20 text-rose-400 border border-rose-500/40 font-medium transition";
+      filterAllBtn.className = "px-3 py-1.5 rounded-lg text-slate-400 hover:text-slate-200 transition";
+      renderBreakdown('errors');
+    });
+
+    // Копирование результатов через document.execCommand('copy') per rules!
+    btnShareResult.addEventListener('click', () => {
+      const acc = Math.round((gameState.correctCount / QUESTIONS_DB.length) * 100);
+      const textToCopy = `⚡ НОРМАТИВНЫЙ ТАЙМЕР: Цифры и сроки ТК РК
+👤 Специалист: ${gameState.playerName}
+🏆 Счет: ${gameState.score} pts
+🎯 Точность: ${acc}% (${gameState.correctCount}/15)
+🔥 Макс. Комбо: x${getComboMultiplier(gameState.maxCombo).toFixed(1)}
+🏅 Ранг: ${resRankTitle.textContent}
+Проверь знание пресекательных сроков и лимитов Трудового кодекса РК!`;
+
+      // Fallback copy using textarea
+      const el = document.createElement('textarea');
+      el.value = textToCopy;
+      el.setAttribute('readonly', '');
+      el.style.position = 'absolute';
+      el.style.left = '-9999px';
+      document.body.appendChild(el);
+      el.select();
+      try {
+        const success = document.execCommand('copy');
+        if (success) {
+          showToast("Результат скопирован в буфер обмена!", "📋");
+        } else {
+          showToast("Не удалось скопировать", "⚠️");
+        }
+      } catch (err) {
+        showToast("Ошибка при копировании", "⚠️");
+      }
+      document.body.removeChild(el);
+    });
+
+    // Звук Вкл/Выкл
+    btnToggleSound.addEventListener('click', () => {
+      gameState.soundMuted = !gameState.soundMuted;
+      sound.enabled = !gameState.soundMuted;
+      if (gameState.soundMuted) {
+        soundIconOn.classList.add('hidden');
+        soundIconOff.classList.remove('hidden');
+        showToast("Звуковые эффекты выключены", "🔇");
+      } else {
+        soundIconOn.classList.remove('hidden');
+        soundIconOff.classList.add('hidden');
+        sound.initContext();
+        sound.tick(false);
+        showToast("Звуковые эффекты включены", "🔊");
+      }
+    });
+
+    // Модальное окно рекордов
+    btnOpenLeaderboard.addEventListener('click', () => {
+      renderLeaderboardModal();
+      modalLeaderboard.classList.remove('hidden');
+      setTimeout(() => {
+        modalLeaderboard.classList.remove('opacity-0');
+      }, 10);
+    });
+
+    btnCloseLeaderboard.addEventListener('click', () => {
+      modalLeaderboard.classList.add('opacity-0');
+      setTimeout(() => {
+        modalLeaderboard.classList.add('hidden');
+      }, 200);
+    });
+
+    modalLeaderboard.addEventListener('click', (e) => {
+      if (e.target === modalLeaderboard) {
+        btnCloseLeaderboard.click();
+      }
+    });
+
+    btnClearLeaderboard.addEventListener('click', () => {
+      localStorage.removeItem(LEADERBOARD_KEY);
+      renderLeaderboardModal();
+      showToast("История рекордов очищена", "🗑️");
+    });
+
+    // Горячие клавиши (1, 2, 3, 4 или A, B, C, D)
+    window.addEventListener('keydown', (e) => {
+      // Игнорируем ввод, если фокус в инпуте имени
+      if (document.activeElement === playerNameInput) return;
+
+      // Если активен игровой экран и вопрос не заблокирован
+      if (!screenGame.classList.contains('hidden') && !gameState.isAnswerLocked) {
+        const key = e.key.toUpperCase();
+        let optionIndex = -1;
+
+        if (key === '1' || key === 'A' || key === 'Ф') optionIndex = 0;
+        else if (key === '2' || key === 'B' || key === 'И') optionIndex = 1;
+        else if (key === '3' || key === 'C' || key === 'С') optionIndex = 2;
+        else if (key === '4' || key === 'D' || key === 'В') optionIndex = 3;
+
+        if (optionIndex !== -1 && optionIndex < 4) {
+          e.preventDefault();
+          handleAnswer(optionIndex);
+        }
+      }
+
+      // Быстрое закрытие модалки по Escape
+      if (e.key === 'Escape' && !modalLeaderboard.classList.contains('hidden')) {
+        btnCloseLeaderboard.click();
+      }
+    });
+
+    // Инициализация при первой загрузке
+    window.addEventListener('load', () => {
+      // Разрешение кликов для аудио-контекста
+      document.body.addEventListener('click', () => {
+        sound.initContext();
+      }, { once: true });
+    });
+  </script>
+</body>
+</html>

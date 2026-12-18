@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>День 01 — Закон об образовании: основы · Курс директоров ДО</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0B3C5D;
+  --navy-dark: #072940;
+  --teal: #0FA3B1;
+  --teal-light: #E6F7F8;
+  --gold: #D9A521;
+  --gold-light: #FDF6E3;
+  --bg: #F4F7FA;
+  --card: #FFFFFF;
+  --text: #1E293B;
+  --muted: #5B6B7C;
+  --border: #E2E8F0;
+  --radius: 16px;
+  --shadow: 0 4px 18px rgba(11, 60, 93, 0.08);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: 'Noto Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 {
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  margin: 0;
+}
+a { color: var(--navy); }
+.ornament-bar {
+  height: 6px;
+  background: repeating-linear-gradient(90deg, var(--gold) 0 18px, var(--teal) 18px 36px, var(--navy) 36px 42px);
+}
+.hero {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 60%, #0D4F6B 100%);
+  color: #fff;
+  padding: 28px 18px 32px;
+}
+.hero-inner, .wrap {
+  max-width: 1020px;
+  margin: 0 auto;
+}
+.wrap { padding: 22px 16px 56px; }
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(217, 165, 33, 0.2);
+  border: 1px solid rgba(217, 165, 33, 0.55);
+  color: #FDE68A;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.hero h1 {
+  font-size: clamp(22px, 4.2vw, 34px);
+  font-weight: 800;
+  margin-top: 12px;
+  line-height: 1.2;
+}
+.hero p.lead {
+  margin: 10px 0 0;
+  color: rgba(255,255,255,0.88);
+  font-size: clamp(14px, 2.2vw, 16px);
+  max-width: 760px;
+}
+.topbar {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.topbar-inner {
+  max-width: 1020px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.back-link {
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.back-link:hover { color: var(--teal); }
+.grid-days {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 16px;
+  margin-top: 8px;
+}
+.day-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--shadow);
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.day-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--teal);
+  box-shadow: 0 8px 24px rgba(11, 60, 93, 0.13);
+}
+.day-num {
+  display: inline-block;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 12px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--navy), var(--teal));
+  padding: 4px 10px;
+  border-radius: 999px;
+  align-self: flex-start;
+}
+.day-card h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-top: 10px;
+  line-height: 1.3;
+}
+.day-card p {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin: 8px 0 12px;
+  flex: 1;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: var(--teal-light);
+  color: var(--navy);
+}
+.chip.gold { background: var(--gold-light); color: #8A6100; }
+.jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.jump-nav a {
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.28);
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+.jump-nav a:hover { background: rgba(255,255,255,0.24); }
+.section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--teal-light);
+}
+.section-head h2 {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--navy);
+}
+.media-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 14px;
+  background: #FAFBFD;
+}
+.media-card:last-child { margin-bottom: 0; }
+.media-title {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--navy);
+  margin-bottom: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.sub-tag {
+  font-size: 11px;
+  font-weight: 800;
+  background: var(--gold);
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+video {
+  width: 100%;
+  max-height: 520px;
+  border-radius: 10px;
+  background: #000;
+  display: block;
+}
+audio {
+  width: 100%;
+  display: block;
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13.5px;
+  padding: 9px 15px;
+  border-radius: 10px;
+  background: var(--navy);
+  color: #fff;
+  transition: opacity .15s ease;
+}
+.btn:hover { opacity: 0.9; }
+.btn.teal { background: var(--teal); }
+.btn.gold { background: var(--gold); color: #1E293B; }
+.btn.outline {
+  background: #fff;
+  color: var(--navy);
+  border: 1.5px solid var(--navy);
+}
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+.info-item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #FAFBFD;
+  display: flex;
+  flex-direction: column;
+}
+.info-item img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  cursor: zoom-in;
+  display: block;
+  background: #EEF2F6;
+}
+.info-cap {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.info-cap span { font-size: 13px; font-weight: 700; color: var(--navy); }
+details.konspekt-box {
+  margin-top: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  padding: 10px 14px;
+}
+details.konspekt-box summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--teal);
+  font-size: 14px;
+}
+.konspekt-body {
+  margin-top: 12px;
+  max-height: 460px;
+  overflow-y: auto;
+  font-size: 14px;
+  line-height: 1.6;
+  padding-right: 6px;
+}
+.konspekt-body h3 { font-size: 16px; color: var(--navy); margin: 14px 0 6px; }
+.konspekt-body h4 { font-size: 14.5px; color: var(--teal); margin: 12px 0 4px; }
+.konspekt-body p { margin: 6px 0; }
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+.game-card {
+  border: 1.5px solid var(--teal);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F0FAFB 100%);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+.game-card h3 { font-size: 15px; color: var(--navy); line-height: 1.35; }
+.links-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 10px;
+}
+.ext-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #FAFBFD;
+  text-decoration: none;
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 13.5px;
+}
+.ext-link:hover { border-color: var(--teal); background: var(--teal-light); }
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 24px;
+}
+.footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12.5px;
+  padding: 20px 16px 32px;
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 25, 40, 0.92);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 16px;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 96vw;
+  max-height: 90vh;
+  border-radius: 10px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.5);
+}
+.lightbox-close {
+  position: fixed;
+  top: 14px;
+  right: 18px;
+  background: #fff;
+  color: var(--navy);
+  border: none;
+  border-radius: 999px;
+  width: 40px;
+  height: 40px;
+  font-size: 22px;
+  font-weight: 800;
+  cursor: pointer;
+}
+@media (max-width: 600px) {
+  .section { padding: 15px; }
+  .hero { padding: 22px 14px 26px; }
+}
+</style>
+</head>
+<body>
+<div class="ornament-bar"></div>
+<nav class="topbar">
+  <div class="topbar-inner">
+    <a class="back-link" href="../index.html">← Все дни курса ДО</a>
+    <span style="font-size:13px;font-weight:700;color:var(--muted)">День 01 из 12</span>
+  </div>
+</nav>
+<header class="hero">
+  <div class="hero-inner">
+    <span class="badge-pill">День 01 · Курс директоров ДО</span>
+    <h1>Закон об образовании: основы</h1>
+    <p class="lead">Базовые понятия, структура и ключевые нормы Закона РК «Об образовании» для руководителей ДО</p>
+    <div class="jump-nav"><a href="#video">🎬 Видео</a><a href="#audio">🎧 Аудио</a><a href="#konspekt">📄 Конспект</a><a href="#slides">📊 Презентация</a><a href="#info">🖼 Инфографика</a><a href="#games">🎮 Игры</a><a href="#tests">✅ Тесты и карточки</a></div>
+  </div>
+</header>
+<main class="wrap">
+  <section id="video" class="section"><div class="section-head"><h2>🎬 Видеоразбор</h2></div>
+            <div class="media-card">
+              <div class="media-title"> Закон об образовании</div>
+              <video controls playsinline preload="metadata" src="media/01_Видеоразбор_Закон_об_образовании.mp4"></video>
+              <div class="btn-row">
+                <a class="btn outline" href="media/01_Видеоразбор_Закон_об_образовании.mp4" download>⬇ Скачать видео (8.0 МБ)</a>
+              </div>
+            </div></section><section id="audio" class="section"><div class="section-head"><h2>🎧 Аудиоразбор</h2></div>
+            <div class="media-card">
+              <div class="media-title"> Ловушки Закона для заведующих</div>
+              <audio controls preload="metadata" src="media/02_Аудиоразбор_Ловушки_Закона_для_заведующих.mp3"></audio>
+              <div class="btn-row">
+                <a class="btn outline" href="media/02_Аудиоразбор_Ловушки_Закона_для_заведующих.mp3" download>⬇ Скачать аудио (13.6 МБ)</a>
+              </div>
+            </div></section><section id="konspekt" class="section"><div class="section-head"><h2>📄 Учебный конспект</h2></div>
+            <div class="media-card">
+              <div class="media-title"> Закон об образовании</div>
+              <div class="btn-row">
+                <a class="btn" href="files/03_Конспект_Закон_об_образовании.docx" download>⬇ Скачать конспект DOCX (46 КБ)</a>
+              </div>
+              <details class="konspekt-box">
+                <summary>📖 Читать конспект на странице</summary>
+                <div class="konspekt-body"><h3>День 1. Конспект</h3>
+<p>Закон РК «Об образовании»: основы — понятия, законодательство, цель, задачи и принципы, государственные гарантии, язык обучения и воспитания</p>
+<p>Курс подготовки кандидатов на занятие должности руководителя организации дошкольного воспитания и обученияАвтор: Сагидуллина Надежда Юрьевна</p>
+<h3>Цели дня</h3>
+<p>Знать реквизиты Закона и его место в системе законодательства (ст. 1–2).</p>
+<p>Точно различать понятия, важные для дошкольной организации: воспитанник, дошкольная организация, образовательная программа, качество образования, лица с ООП, инклюзивное образование, государственный образовательный заказ.</p>
+<p>Знать цель, задачи и принципы Закона (ст. 3) и государственные гарантии (ст. 8, 8-1, 8-3), язык обучения и воспитания (ст. 9).</p>
+<p>Видеть «мостик» к следующим темам: уровни образования (ст. 12), ГОСО (ст. 56), предшкольная подготовка (ст. 30).</p>
+<p>Подтема спецификации теста ДО: 01 «Система образования РК. Управление системой образования» (принципы государственной политики, понятие и уровни системы образования); подготовка к подтеме 02. Тест: закрытые задания, один верный ответ из четырёх, 1 балл; 1,5–2 минуты на задание; уровни A/B/C = 26/60/14 %. Число заданий и проходной балл в спецификации не указаны.</p>
+<h3>1. Реквизиты и структура Закона</h3>
+<p>Что</p>
+<p>Норма</p>
+<p>Реквизиты</p>
+<p>Закон РК от 27 июля 2007 года № 319-III «Об образовании»</p>
+<p>Предмет</p>
+<p>Регулирует общественные отношения в области образования, определяет основные принципы государственной политики и обеспечивает конституционное право граждан РК, а также иностранцев и лиц без гражданства, постоянно проживающих в РК, на образование (преамбула)</p>
+<p>Глава 1</p>
+<p>«Общие положения» — ст. 1–3</p>
+<p>Глава 2</p>
+<p>«Управление системой образования» — ст. 4–9-1 (компетенции, гарантии, язык, аккредитация)</p>
+<p>Глава 3</p>
+<p>«Система образования» — ст. 10, 12 (ст. 11 исключена)</p>
+<p>★ ★ Уточнение (действующая редакция)</p>
+<p>• Спецификация НЦТ ссылается на редакцию Закона на 12.01.2023. Конспект составлен по действующей редакции (изменения по 2026 г. включительно). Ст. 3 изложена в новой редакции Законом от 30.12.2024 № 148-VIII; ст. 8-3 добавлена в 2024 г. (Закон № 64-VIII), с 2026 г. распространяется и на дошкольные организации; ст. 11 «Задачи системы образования» исключена (Закон № 148-VIII).</p>
+<h3>2. Ст. 1 и ст. 47: понятия для дошкольной организации</h3>
+<p>Понятие</p>
+<p>Формулировка (кратко, по Закону)</p>
+<p>Образование (пп. 9-1 ст. 1)</p>
+<p>непрерывный процесс воспитания и обучения в целях нравственного, интеллектуального, культурного, физического развития и формирования профессиональной компетентности</p>
+<p>Дошкольная организация (пп. 42-1 ст. 1)</p>
+<p>организация образования, реализующая общеобразовательные, специальные учебные программы дошкольного воспитания и обучения, индивидуально развивающие программы</p>
+<p>Воспитанник (п. 2 ст. 47)</p>
+<p>лица, получающие образование, — обучающиеся или воспитанники; к воспитанникам относятся лица, обучающиеся и воспитывающиеся в дошкольных, интернатных организациях</p>
+<p>Образовательная программа (пп. 9-2)</p>
+<p>единый комплекс основных характеристик образования: цели, результаты и содержание обучения, организация процесса, способы и методы, критерии оценки результатов</p>
+<p>Качество образования (пп. 13-2)</p>
+<p>комплексная характеристика эффективности образовательной деятельности, соответствие подготовки обучающегося и воспитанника требованиям ГОСО, потребностям личности, общества и государства</p>
+<p>Лица (дети) с ООП (пп. 19-2)</p>
+<p>испытывают постоянные или временные потребности в специальных условиях для получения образования</p>
+<p>Инклюзивное образование (пп. 21-7)</p>
+<p>процесс, обеспечивающий равный доступ к образованию для всех с учётом особых образовательных потребностей и индивидуальных возможностей</p>
+<p>Государственный образовательный заказ (пп. 45)</p>
+<p>финансируемый государством объём услуг, в том числе по дошкольному воспитанию и обучению</p>
+<p>Педагог (пп. 50-1)</p>
+<p>лицо с педагогическим или иным профессиональным образованием по профилю, осуществляющее обучение и воспитание обучающихся и (или) воспитанников, методическое сопровождение или организацию образовательной деятельности</p>
+<p>Предшкольная подготовка отдельным подпунктом ст. 1 не определена — её содержание дано в ст. 30: дошкольное воспитание и обучение с пяти лет осуществляется в виде предшкольной подготовки детей к обучению в школе; она обязательна и проводится в семье, дошкольных организациях, предшкольных классах школ, лицеев и гимназий; в государственных организациях образования — бесплатна.</p>
+<p>📌 Запомни</p>
+<p>• Дошкольное воспитание и обучение — в семье или с одного года до приёма в 1 класс в дошкольных организациях (п. 1 ст. 30).</p>
+<p>• Предшкольная подготовка — с 5 лет, обязательна, в госорганизациях бесплатна (п. 2 ст. 30).</p>
+<p>• Воспитанники — дети в дошкольных и интернатных организациях; «обучающиеся» — учащиеся, студенты и т. д. (ст. 47).</p>
+<h3>3. Ст. 2. Законодательство в области образования</h3>
+<p>Основывается на Конституции РК, состоит из Закона «Об образовании» и иных НПА (п. 1).</p>
+<p>Международные договоры, ратифицированные РК, имеют приоритет перед Законом (п. 2).</p>
+<p>Законодательство о государственных закупках не распространяется (п. 3) на: услуги аккредитационного органа; услуги/товары по организации питания в госорганизациях среднего образования и внешкольных организациях, а также товары, связанные с обеспечением питания детей в государственных дошкольных организациях (и ряде других); услуги государственного образовательного заказа (договоры заключаются через веб-портал госзакупок).</p>
+<h3>4. Ст. 3. Цель, задачи, принципы</h3>
+<p>Цель Закона (п. 1): обеспечение права на получение качественного образования.</p>
+<p>Задачи (п. 2) — 14. Для руководителя ДО важнее всего: условия для качественного образования; развитие творческих, духовных и физических возможностей, основ нравственности и здорового образа жизни; воспитание гражданственности и патриотизма, уважения к государственным символам и государственному языку; повышение социального статуса педагогов; расширение автономности организаций образования и демократизация управления; национальная система оценки качества; обучение в течение жизни; специальные условия с учётом индивидуальных особенностей обучающихся и воспитанников.</p>
+<p>Принципы (п. 3) — 10: 1) равенство прав всех на получение качественного образования; 2) приоритетность развития системы образования; 3) доступность образования всех уровней с учётом интеллектуального развития, психофизиологических и индивидуальных особенностей; 4) светский, гуманистический и развивающий характер образования, приоритет гражданских и национальных ценностей, жизни и здоровья человека, свободного развития личности; 5) уважение прав и свобод человека; 6) стимулирование образованности личности и развитие одарённости; 7) непрерывность процесса образования, обеспечивающего преемственность его уровней; 8) единство обучения, воспитания и развития; 9) демократический характер управления, прозрачность системы образования, соблюдение норм академической честности; 10) разнообразие организаций образования по формам собственности, формам обучения и воспитания, направлениям.</p>
+<p>П. 4: в организациях образования запрещаются создание и деятельность организационных структур политических партий и религиозных организаций (объединений).</p>
+<h3>5. Ст. 8. Государственные гарантии</h3>
+<p>Пункт</p>
+<p>Гарантия</p>
+<p>Что это значит для ДО</p>
+<p>п. 1</p>
+<p>право на образование обеспечивается развитием системы, правовой основой и социально-экономическими условиями; контроль качества — через национальную систему оценки качества</p>
+<p>детский сад работает по ГОСО и участвует в оценке качества</p>
+<p>п. 1-1</p>
+<p>лицам (детям) с ООП — условия для самосовершенствования и обучения на всех уровнях, право выбора формы получения образования</p>
+<p>инклюзивные группы, специальные условия</p>
+<p>п. 2</p>
+<p>гражданам РК бесплатно: предшкольное, начальное, основное среднее, общее среднее, ТиПО (с рабочей квалификацией); на конкурсной основе по госзаказу — ТиПО, послесреднее, высшее, послевузовское (если впервые)</p>
+<p>бесплатной гарантией закреплено именно предшкольное образование</p>
+<p>п. 2 ч. 2</p>
+<p>иностранцы и лица без гражданства, постоянно проживающие в РК (и въехавшие для воссоединения семьи), имеют равные права с гражданами на предшкольное, начальное, основное среднее, общее среднее образование</p>
+<p>приём ребёнка-иностранца с ВНЖ в предшкольную группу — на равных</p>
+<p>п. 4</p>
+<p>полная или частичная компенсация расходов на содержание нуждающихся в социальной помощи: дети-сироты и оставшиеся без попечения; дети с ограниченными возможностями и с инвалидностью; дети из многодетных семей; дети из семей с правом на АСП или с доходом ниже прожиточного минимума и др.</p>
+<p>льготные категории детей</p>
+<p>п. 6</p>
+<p>гражданам с ограниченными возможностями — специальные условия для образования, коррекции нарушений развития и социальной адаптации на всех уровнях</p>
+<p>коррекционная работа в ДО</p>
+<p>п. 8</p>
+<p>условия одарённым гражданам для элитарного образования</p>
+<p>—</p>
+<p>Ст. 8-1. Минимальные социальные стандарты дошкольного воспитания и обучения, начального, основного среднего, общего среднего, ТиПО, послесреднего и высшего (на конкурсной основе) образования являются минимальными социальными стандартами в сфере образования (по Закону «О минимальных социальных стандартах и их гарантиях»).</p>
+<p>Ст. 8-3. Штатная численность государственных дошкольных организаций (а также организаций среднего, ТиПО, послесреднего образования) определяется типовыми штатами. Первый руководитель утверждает штатную численность и штатное расписание; в рамках утверждённого лимита вправе изменять численность и расписание управленческого, административного и вспомогательного персонала — не более одного раза в течение финансового года. Штатная численность размещается на интернет-ресурсе организации (с соблюдением законодательства о персональных данных).</p>
+<p>📌 Запомни</p>
+<p>• Бесплатно гарантировано предшкольное образование (п. 2 ст. 8), а не всё дошкольное.</p>
+<p>• Иностранцы — равные права, только если постоянно проживают в РК (или въехали для воссоединения семьи).</p>
+<p>• Штаты госДО — по типовым штатам; менять АУП и вспомогательный персонал — 1 раз в финансовом году (ст. 8-3). Педагогические ставки этой нормой не упомянуты.</p>
+<h3>6. Ст. 9. Язык обучения и воспитания</h3>
+<p>Языковая политика — по Конституции РК и законодательству о языках (п. 1).</p>
+<p>Все организации образования независимо от формы собственности обеспечивают знание казахского языка как государственного, изучение русского и одного из иностранных языков в соответствии с ГОСО соответствующего уровня (п. 2) — для детского сада это ГОСО ДВО.</p>
+<p>Право на образование на родном языке — создание организаций, классов, групп при наличии возможности; приоритет — группы с государственным языком обучения (п. 3).</p>
+<h3>7. Мостик к следующим дням: система, уровни, ГОСО</h3>
+<p>Ст. 10. Система образования — совокупность: ГОСО и образовательных программ; организаций образования; органов управления и инфраструктуры; объединений субъектов образовательной деятельности.</p>
+<p>Ст. 12. Уровни: 1) дошкольное воспитание и обучение; 2) начальное; 3) основное среднее; 4) среднее (общее среднее, ТиПО); 5) послесреднее; 6) высшее; 7) послевузовское.</p>
+<p>Ст. 56. ГОСО устанавливают требования к: содержанию образования с ориентиром на результаты; максимальному объёму учебной нагрузки обучающихся и воспитанников; уровню подготовки обучающихся; сроку обучения. ГОСО обязательны для всех организаций независимо от типов и видов и разрабатываются с учётом инклюзивного образования. → подробно в Дне 8 (ГОСО ДВО).</p>
+<h3>Типичные ловушки теста</h3>
+<p>Ловушка</p>
+<p>Правильно</p>
+<p>«Основная цель Закона — бесплатное образование всех уровней»</p>
+<p>цель — обеспечение права на получение качественного образования (п. 1 ст. 3)</p>
+<p>«Закон имеет приоритет над международными договорами»</p>
+<p>наоборот: ратифицированные международные договоры имеют приоритет (п. 2 ст. 2)</p>
+<p>«Государство гарантирует бесплатное дошкольное образование с 1 года»</p>
+<p>бесплатность гарантирована для предшкольного образования (п. 2 ст. 8; п. 2 ст. 30)</p>
+<p>«ООП — это только инвалидность»</p>
+<p>потребности могут быть постоянными или временными (пп. 19-2 ст. 1)</p>
+<p>«Руководитель может менять штатное расписание сколько угодно»</p>
+<p>АУП и вспомогательный персонал — не более 1 раза в финансовом году в рамках лимита (ст. 8-3)</p>
+<p>«Задачи системы образования — ст. 11»</p>
+<p>★ ст. 11 исключена; задачи — в ст. 3 Закона</p>
+<p>«В частном детском саду можно создать ячейку партии, если учредитель согласен»</p>
+<p>запрет п. 4 ст. 3 действует для всех организаций образования</p>
+<h3>Самопроверка: вопросы и ответы</h3>
+<p>Уровни — как в спецификации НЦТ: A — базовый (воспроизведение нормы), B — средний (применение, сравнение), C — высокий (анализ ситуации, обоснование). Сначала ответьте сами, затем сверьтесь с ответами ниже.</p>
+<p>1. [A] Реквизиты Закона РК «Об образовании»:</p>
+<p>A) 27.07.2007 № 319-III   B) 27.12.2019 № 293-VI   C) 23.11.2015 № 414-V   D) 18.11.2015 № 410-V</p>
+<p>2. [A] Основная цель Закона «Об образовании»:</p>
+<p>A) бесплатность образования всех уровней   B) обеспечение права на получение качественного образования   C) повышение статуса педагога   D) развитие обучения в течение жизни</p>
+<p>3. [A] Кто относится к воспитанникам?</p>
+<p>A) студенты колледжей   B) лица, обучающиеся и воспитывающиеся в дошкольных и интернатных организациях   C) все дети до 18 лет   D) учащиеся предшкольных классов школ</p>
+<p>4. [B] С какого возраста осуществляется обязательная предшкольная подготовка?</p>
+<p>A) с 3 лет   B) с 4 лет   C) с 5 лет   D) с 6 лет</p>
+<p>5. [B] Какое образование государство гарантирует гражданам бесплатно (выберите верное по п. 2 ст. 8)?</p>
+<p>A) дошкольное с 1 года   B) предшкольное, начальное, основное среднее, общее среднее   C) любое высшее   D) дополнительное образование детей</p>
+<p>6. [B] Семья иностранцев с видом на жительство (постоянно проживают в РК) просит место в предшкольной группе госсада. Права ребёнка:</p>
+<p>A) только на платной основе   B) равные с гражданами РК   C) только при наличии квоты   D) не имеет права</p>
+<p>7. [B] Какой акт имеет приоритет перед Законом «Об образовании»?</p>
+<p>A) приказ Министра просвещения   B) ратифицированный международный договор РК   C) постановление акимата   D) устав организации</p>
+<p>8. [B] Руководитель госдетсада хочет второй раз за финансовый год изменить штатное расписание вспомогательного персонала. По ст. 8-3:</p>
+<p>A) вправе без ограничений   B) не вправе: не более одного раза в финансовом году   C) вправе с согласия родителей   D) вправе при наличии экономии</p>
+<p>9. [C] Родительский комитет предлагает открыть в детском саду кружок религиозного объединения «для желающих». Правильное решение руководителя:</p>
+<p>A) разрешить, если родители согласны   B) отказать: структуры религиозных организаций в организациях образования запрещены   C) разрешить вне режима дня   D) согласовать с отделом образования</p>
+<p>10. [C] Какое утверждение о понятиях Закона верно?</p>
+<p>A) ООП — только инвалидность   B) качество образования оценивает соответствие подготовки воспитанника требованиям ГОСО, потребностям личности, общества и государства   C) госзаказ не охватывает дошкольное воспитание   D) дошкольная организация реализует только общеобразовательные программы</p>
+<h4>Ответы</h4>
+<p>1. A — 27 июля 2007 г. № 319-III.</p>
+<p>2. B — п. 1 ст. 3.</p>
+<p>3. B — п. 2 ст. 47.</p>
+<p>4. C — с пяти лет, п. 2 ст. 30.</p>
+<p>5. B — п. 2 ст. 8.</p>
+<p>6. B — равные права, ч. 2 п. 2 ст. 8.</p>
+<p>7. B — п. 2 ст. 2.</p>
+<p>8. B — ст. 8-3.</p>
+<p>9. B — п. 4 ст. 3.</p>
+<p>10. B — пп. 13-2 ст. 1; ООП бывают временными (пп. 19-2), госзаказ включает ДВО (пп. 45), ДО реализует также специальные и индивидуально развивающие программы (пп. 42-1).</p></div>
+              </details>
+            </div></section><section id="slides" class="section"><div class="section-head"><h2>📊 Презентация</h2></div>
+            <div class="media-card">
+              <div class="media-title"> Основы</div>
+              <div class="btn-row">
+                <a class="btn teal" href="files/04_Презентация_Основы.pptx" download>⬇ Скачать презентацию PPTX (392 КБ)</a>
+              </div>
+            </div>
+            <div class="media-card">
+              <div class="media-title"> Для руководителей ДО</div>
+              <div class="btn-row">
+                <a class="btn teal" href="files/04_Презентация_Для_руководителей_ДО.pptx" download>⬇ Скачать презентацию PPTX (11.6 МБ)</a>
+              </div>
+            </div></section><section id="info" class="section"><div class="section-head"><h2>🖼 Инфографика (нажмите для увеличения)</h2></div><div class="info-grid">
+            <div class="info-item">
+              <img src="files/05_Инфографика_Главные_понятия.png" alt="Главные понятия" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+              <div class="info-cap">
+                <span>Главные понятия</span>
+                <a class="btn outline" style="font-size:12.5px;padding:7px 11px" href="files/05_Инфографика_Главные_понятия.png" download>⬇ Скачать PNG (1.6 МБ)</a>
+              </div>
+            </div>
+            <div class="info-item">
+              <img src="files/05_Инфографика_Дошкольное_образование_РК.png" alt="Дошкольное образование РК" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+              <div class="info-cap">
+                <span>Дошкольное образование РК</span>
+                <a class="btn outline" style="font-size:12.5px;padding:7px 11px" href="files/05_Инфографика_Дошкольное_образование_РК.png" download>⬇ Скачать PNG (2.3 МБ)</a>
+              </div>
+            </div></div></section><section id="games" class="section"><div class="section-head"><h2>🎮 Интерактивные игры и тренажёры</h2></div><div class="games-grid">
+            <div class="game-card">
+              <div><h3>День 1 — Интерактивный игровой тренажёр</h3></div>
+              <a class="btn teal" href="game1.html">▶ Открыть тренажёр</a>
+            </div></div></section><section id="tests" class="section"><div class="section-head"><h2>✅ Онлайн-тесты и флешкарточки</h2></div><div class="links-grid">
+            <a class="ext-link" href="https://notebooklm.link.google/noBR9nsUM0Uu" target="_blank" rel="noopener">
+              <span>Тест / Флешкарточки (NotebookLM) #1</span>
+              <span>↗</span>
+            </a>
+            <a class="ext-link" href="https://notebooklm.link.google/AwDUVwcYvwkx" target="_blank" rel="noopener">
+              <span>Тест / Флешкарточки (NotebookLM) #2</span>
+              <span>↗</span>
+            </a>
+            <a class="ext-link" href="https://notebooklm.link.google/2txzyKLWVDDM" target="_blank" rel="noopener">
+              <span>Тест / Флешкарточки (NotebookLM) #3</span>
+              <span>↗</span>
+            </a></div></section>
+  <div class="pager">
+    <span></span>
+    <a class="btn gold" href="../index.html">Все дни курса ДО</a>
+    <a class="btn" href="../day02/index.html">День 02 →</a>
+  </div>
+</main>
+<footer class="footer">
+  Курс директоров дошкольных организаций (ДО) · День 01
+</footer>
+<div id="lb" class="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" aria-label="Закрыть" onclick="closeLightbox()">×</button>
+  <img id="lb-img" src="" alt="">
+</div>
+<script>
+function openLightbox(src, alt) {
+  var lb = document.getElementById('lb');
+  var im = document.getElementById('lb-img');
+  im.src = src; im.alt = alt || '';
+  lb.classList.add('open');
+}
+function closeLightbox() {
+  document.getElementById('lb').classList.remove('open');
+}
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+<\/script>
+</body>
+</html>

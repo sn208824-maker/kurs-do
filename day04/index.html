@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>День 04 — Закон РК «О статусе педагога» · Курс директоров ДО</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0B3C5D;
+  --navy-dark: #072940;
+  --teal: #0FA3B1;
+  --teal-light: #E6F7F8;
+  --gold: #D9A521;
+  --gold-light: #FDF6E3;
+  --bg: #F4F7FA;
+  --card: #FFFFFF;
+  --text: #1E293B;
+  --muted: #5B6B7C;
+  --border: #E2E8F0;
+  --radius: 16px;
+  --shadow: 0 4px 18px rgba(11, 60, 93, 0.08);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: 'Noto Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 {
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  margin: 0;
+}
+a { color: var(--navy); }
+.ornament-bar {
+  height: 6px;
+  background: repeating-linear-gradient(90deg, var(--gold) 0 18px, var(--teal) 18px 36px, var(--navy) 36px 42px);
+}
+.hero {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 60%, #0D4F6B 100%);
+  color: #fff;
+  padding: 28px 18px 32px;
+}
+.hero-inner, .wrap {
+  max-width: 1020px;
+  margin: 0 auto;
+}
+.wrap { padding: 22px 16px 56px; }
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(217, 165, 33, 0.2);
+  border: 1px solid rgba(217, 165, 33, 0.55);
+  color: #FDE68A;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.hero h1 {
+  font-size: clamp(22px, 4.2vw, 34px);
+  font-weight: 800;
+  margin-top: 12px;
+  line-height: 1.2;
+}
+.hero p.lead {
+  margin: 10px 0 0;
+  color: rgba(255,255,255,0.88);
+  font-size: clamp(14px, 2.2vw, 16px);
+  max-width: 760px;
+}
+.topbar {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.topbar-inner {
+  max-width: 1020px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.back-link {
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.back-link:hover { color: var(--teal); }
+.grid-days {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 16px;
+  margin-top: 8px;
+}
+.day-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--shadow);
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.day-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--teal);
+  box-shadow: 0 8px 24px rgba(11, 60, 93, 0.13);
+}
+.day-num {
+  display: inline-block;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 12px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--navy), var(--teal));
+  padding: 4px 10px;
+  border-radius: 999px;
+  align-self: flex-start;
+}
+.day-card h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-top: 10px;
+  line-height: 1.3;
+}
+.day-card p {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin: 8px 0 12px;
+  flex: 1;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: var(--teal-light);
+  color: var(--navy);
+}
+.chip.gold { background: var(--gold-light); color: #8A6100; }
+.jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.jump-nav a {
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.28);
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+.jump-nav a:hover { background: rgba(255,255,255,0.24); }
+.section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--teal-light);
+}
+.section-head h2 {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--navy);
+}
+.media-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 14px;
+  background: #FAFBFD;
+}
+.media-card:last-child { margin-bottom: 0; }
+.media-title {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--navy);
+  margin-bottom: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.sub-tag {
+  font-size: 11px;
+  font-weight: 800;
+  background: var(--gold);
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+video {
+  width: 100%;
+  max-height: 520px;
+  border-radius: 10px;
+  background: #000;
+  display: block;
+}
+audio {
+  width: 100%;
+  display: block;
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13.5px;
+  padding: 9px 15px;
+  border-radius: 10px;
+  background: var(--navy);
+  color: #fff;
+  transition: opacity .15s ease;
+}
+.btn:hover { opacity: 0.9; }
+.btn.teal { background: var(--teal); }
+.btn.gold { background: var(--gold); color: #1E293B; }
+.btn.outline {
+  background: #fff;
+  color: var(--navy);
+  border: 1.5px solid var(--navy);
+}
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+.info-item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #FAFBFD;
+  display: flex;
+  flex-direction: column;
+}
+.info-item img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  cursor: zoom-in;
+  display: block;
+  background: #EEF2F6;
+}
+.info-cap {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.info-cap span { font-size: 13px; font-weight: 700; color: var(--navy); }
+details.konspekt-box {
+  margin-top: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  padding: 10px 14px;
+}
+details.konspekt-box summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--teal);
+  font-size: 14px;
+}
+.konspekt-body {
+  margin-top: 12px;
+  max-height: 460px;
+  overflow-y: auto;
+  font-size: 14px;
+  line-height: 1.6;
+  padding-right: 6px;
+}
+.konspekt-body h3 { font-size: 16px; color: var(--navy); margin: 14px 0 6px; }
+.konspekt-body h4 { font-size: 14.5px; color: var(--teal); margin: 12px 0 4px; }
+.konspekt-body p { margin: 6px 0; }
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+.game-card {
+  border: 1.5px solid var(--teal);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F0FAFB 100%);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+.game-card h3 { font-size: 15px; color: var(--navy); line-height: 1.35; }
+.links-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 10px;
+}
+.ext-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #FAFBFD;
+  text-decoration: none;
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 13.5px;
+}
+.ext-link:hover { border-color: var(--teal); background: var(--teal-light); }
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 24px;
+}
+.footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12.5px;
+  padding: 20px 16px 32px;
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 25, 40, 0.92);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 16px;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 96vw;
+  max-height: 90vh;
+  border-radius: 10px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.5);
+}
+.lightbox-close {
+  position: fixed;
+  top: 14px;
+  right: 18px;
+  background: #fff;
+  color: var(--navy);
+  border: none;
+  border-radius: 999px;
+  width: 40px;
+  height: 40px;
+  font-size: 22px;
+  font-weight: 800;
+  cursor: pointer;
+}
+@media (max-width: 600px) {
+  .section { padding: 15px; }
+  .hero { padding: 22px 14px 26px; }
+}
+</style>
+</head>
+<body>
+<div class="ornament-bar"></div>
+<nav class="topbar">
+  <div class="topbar-inner">
+    <a class="back-link" href="../index.html">← Все дни курса ДО</a>
+    <span style="font-size:13px;font-weight:700;color:var(--muted)">День 04 из 12</span>
+  </div>
+</nav>
+<header class="hero">
+  <div class="hero-inner">
+    <span class="badge-pill">День 04 · Курс директоров ДО</span>
+    <h1>Закон РК «О статусе педагога»</h1>
+    <p class="lead">Права, гарантии, оплата труда, педагогическая этика и защита воспитателей ДО</p>
+    <div class="jump-nav"><a href="#video">🎬 Видео</a><a href="#audio">🎧 Аудио</a><a href="#konspekt">📄 Конспект</a><a href="#slides">📊 Презентация</a><a href="#info">🖼 Инфографика</a><a href="#games">🎮 Игры</a><a href="#tests">✅ Тесты и карточки</a></div>
+  </div>
+</header>
+<main class="wrap">
+  <section id="video" class="section"><div class="section-head"><h2>🎬 Видеоразбор</h2></div>
+            <div class="media-card">
+              <div class="media-title"> Статус педагога</div>
+              <video controls playsinline preload="metadata" src="media/01_Видеоразбор_Статус_педагога.mp4"></video>
+              <div class="btn-row">
+                <a class="btn outline" href="media/01_Видеоразбор_Статус_педагога.mp4" download>⬇ Скачать видео (5.1 МБ)</a>
+              </div>
+            </div></section><section id="audio" class="section"><div class="section-head"><h2>🎧 Аудиоразбор</h2></div>
+            <div class="media-card">
+              <div class="media-title"> Как закон защищает воспитателей</div>
+              <audio controls preload="metadata" src="media/02_Аудиоразбор_Как_закон_защищает_воспитателей.mp3"></audio>
+              <div class="btn-row">
+                <a class="btn outline" href="media/02_Аудиоразбор_Как_закон_защищает_воспитателей.mp3" download>⬇ Скачать аудио (13.9 МБ)</a>
+              </div>
+            </div></section><section id="konspekt" class="section"><div class="section-head"><h2>📄 Учебный конспект</h2></div>
+            <div class="media-card">
+              <div class="media-title"> Статус педагога</div>
+              <div class="btn-row">
+                <a class="btn" href="files/03_Конспект_Статус_педагога.docx" download>⬇ Скачать конспект DOCX (41 КБ)</a>
+              </div>
+              <details class="konspekt-box">
+                <summary>📖 Читать конспект на странице</summary>
+                <div class="konspekt-body"><p>КРАТКИЙ МЕТОДИЧЕСКИЙ КОНСПЕКТ</p>
+<p>Закон РК «О статусе педагога»: оплата труда, социальные гарантии и педагогическая этика</p>
+<p>Практический материал для руководителей и педагогов дошкольных организаций • статьи 8–16</p>
+<p>Назначение конспекта: быстро повторить основные нормы, увидеть взаимосвязи между нагрузкой, выплатами и социальными гарантиями, а также запомнить процедуру рассмотрения вопросов педагогической этики.</p>
+<h3>1. Система оплаты труда и нормативы нагрузки</h3>
+<p>Логика блока: сначала определяется применимая норма нагрузки, затем проверяются основания для расчёта заработной платы и начисления доплат.</p>
+<p>НОРМАТИВНАЯ УЧЕБНАЯ НАГРУЗКА В НЕДЕЛЮ • ст. 8, п. 3</p>
+<p>24 часа</p>
+<p>Для педагогов дошкольных организаций и предшкольных групп/классов — в случаях, предусмотренных законом.</p>
+<p>30 часов</p>
+<p>Для воспитателей интернатных организаций — в соответствии с установленной нормой.</p>
+<p>Далее — проверка доплат и надбавок: квалификационная категория; наставничество при наличии установленных условий; работа с детьми с особыми образовательными потребностями; доплата за профильную степень — если конкретная выплата предусмотрена применимыми нормами.</p>
+<p>Практический алгоритм руководителя: 1) определить должность и тип организации; 2) проверить норматив нагрузки; 3) сверить документы-основания для каждой выплаты; 4) проверить правильность расчёта в соответствии с действующими правилами.</p>
+<h3>2. Социальные гарантии и поощрения</h3>
+<p>Гарантия</p>
+<p>Ключевой показатель</p>
+<p>Что проверить</p>
+<p>Ежегодный оплачиваемый отпуск</p>
+<p>56 календарных дней</p>
+<p>Применимость нормы к должности и категории педагога.</p>
+<p>Пособие на оздоровление</p>
+<p>Не менее 1 должностного оклада; один раз в год при предоставлении отпуска</p>
+<p>Основание, периодичность и корректность расчёта.</p>
+<p>Места в детском саду</p>
+<p>Первоочередной порядок по месту жительства — в установленном законом порядке</p>
+<p>Условия и порядок предоставления места.</p>
+<p>Государственное поощрение</p>
+<p>1000 МРП при присвоении звания «Қазақстанның еңбек сіңірген ұстазы»</p>
+<p>Проверить актуальную редакцию нормы и условия выплаты.</p>
+<p>Важно: перед применением в кадровой или финансовой работе сверяйте размер, условия и круг получателей каждой гарантии с действующей редакцией законодательства и связанными нормативными актами.</p>
+<h3>3. Регламент работы Совета по педагогической этике</h3>
+<p>1. Поступление обращения</p>
+<p>Регистрация обращения или фиксация предполагаемого нарушения этики.</p>
+<p>2. Заседание Совета</p>
+<p>Коллегиальное рассмотрение материалов с соблюдением прав участников.</p>
+<p>3. Рассмотрение и обсуждение</p>
+<p>Изучение материалов, заслушивание сторон и формирование позиции Совета.</p>
+<p>4. Рекомендации Совета</p>
+<p>Подготовка рекомендаций в установленном порядке.</p>
+<p>5. Решение руководителя</p>
+<p>Руководитель принимает решение и оформляет приказ с учётом рекомендаций Совета.</p>
+<p>Запомнить: Совет вырабатывает рекомендации; решение о дисциплинарном взыскании принимает уполномоченный руководитель с соблюдением установленной процедуры.</p>
+<h3>4. «Ловушки на тесте»</h3>
+<p>✗  Утверждение: «Доплату за наставничество можно назначить любому опытному воспитателю по усмотрению заведующего».</p>
+<p>✓  Ответ: неверно. Необходимо проверить установленные законом условия наставничества и документальное закрепление соответствующих обязанностей.</p>
+<p>✗  Утверждение: «Совет по педагогической этике сам издаёт приказ об увольнении».</p>
+<p>✓  Ответ: неверно. Совет вырабатывает рекомендации; решение и приказ оформляет уполномоченный руководитель с учётом рекомендаций и соблюдением трудовой процедуры.</p>
+<p>✗  Утверждение: «Пособие на оздоровление составляет 50% должностного оклада».</p>
+<p>✓  Ответ: неверно в рамках изложенной нормы: пособие обозначено как не менее одного должностного оклада. Перед практическим применением проверьте актуальную редакцию закона.</p>
+<h3>5. Краткий чек-лист руководителя ДО</h3>
+<p>☐  Определить применимую норму нагрузки с учётом должности и типа организации.</p>
+<p>☐  Проверить документальные основания и условия каждой доплаты.</p>
+<p>☐  Проверить правильность начисления отпускных и пособия на оздоровление.</p>
+<p>☐  При рассмотрении вопроса педагогической этики соблюдать установленную процедуру и права педагога.</p>
+<p>☐  Оформлять решение руководителя с учётом рекомендаций Совета и требований трудового законодательства.</p>
+<h3>Нормативная оговорка</h3>
+<p>Материал предназначен для методического повторения и не заменяет официальную правовую консультацию. Перед использованием в кадровых, финансовых или дисциплинарных процедурах необходимо сверить все цифры, условия и формулировки с актуальной редакцией Закона Республики Казахстан «О статусе педагога», Трудового кодекса и подзаконных нормативных актов.</p></div>
+              </details>
+            </div></section><section id="slides" class="section"><div class="section-head"><h2>📊 Презентация</h2></div>
+            <div class="media-card">
+              <div class="media-title"> Статус педагога ДО</div>
+              <div class="btn-row">
+                <a class="btn teal" href="files/04_Презентация_Статус_педагога_ДО.pptx" download>⬇ Скачать презентацию PPTX (2.5 МБ)</a>
+              </div>
+            </div>
+            <div class="media-card">
+              <div class="media-title"> Оплата и этика</div>
+              <div class="btn-row">
+                <a class="btn teal" href="files/04_Презентация_Оплата_и_этика.pptx" download>⬇ Скачать презентацию PPTX (2.8 МБ)</a>
+              </div>
+            </div></section><section id="info" class="section"><div class="section-head"><h2>🖼 Инфографика (нажмите для увеличения)</h2></div><div class="info-grid">
+            <div class="info-item">
+              <img src="files/05_Инфографика_5_запретов_защиты_педагогов.png" alt="5 запретов защиты педагогов" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+              <div class="info-cap">
+                <span>5 запретов защиты педагогов</span>
+                <a class="btn outline" style="font-size:12.5px;padding:7px 11px" href="files/05_Инфографика_5_запретов_защиты_педагогов.png" download>⬇ Скачать PNG (2.4 МБ)</a>
+              </div>
+            </div>
+            <div class="info-item">
+              <img src="files/05_Инфографика_Права_и_гарантии.png" alt="Права и гарантии" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+              <div class="info-cap">
+                <span>Права и гарантии</span>
+                <a class="btn outline" style="font-size:12.5px;padding:7px 11px" href="files/05_Инфографика_Права_и_гарантии.png" download>⬇ Скачать PNG (2.7 МБ)</a>
+              </div>
+            </div>
+            <div class="info-item">
+              <img src="files/05_Инфографика_Правовой_щит_педагога.png" alt="Правовой щит педагога" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+              <div class="info-cap">
+                <span>Правовой щит педагога</span>
+                <a class="btn outline" style="font-size:12.5px;padding:7px 11px" href="files/05_Инфографика_Правовой_щит_педагога.png" download>⬇ Скачать PNG (2.2 МБ)</a>
+              </div>
+            </div></div></section><section id="games" class="section"><div class="section-head"><h2>🎮 Интерактивные игры и тренажёры</h2></div><div class="games-grid">
+            <div class="game-card">
+              <div><h3>День из жизни заведующего ДО: Ситуационный квест</h3></div>
+              <a class="btn teal" href="game1.html">▶ Открыть тренажёр</a>
+            </div>
+            <div class="game-card">
+              <div><h3>Правовой щит педагога: Аудит распоряжений и защита трудовых прав</h3></div>
+              <a class="btn teal" href="game2.html">▶ Открыть тренажёр</a>
+            </div></div></section><section id="tests" class="section"><div class="section-head"><h2>✅ Онлайн-тесты и флешкарточки</h2></div><div class="links-grid">
+            <a class="ext-link" href="https://notebooklm.link.google/Jmd09TvHbawR" target="_blank" rel="noopener">
+              <span>Тест / Флешкарточки (NotebookLM) #1</span>
+              <span>↗</span>
+            </a>
+            <a class="ext-link" href="https://notebooklm.link.google/kRe7vt5rVcUL" target="_blank" rel="noopener">
+              <span>Тест / Флешкарточки (NotebookLM) #2</span>
+              <span>↗</span>
+            </a>
+            <a class="ext-link" href="https://notebooklm.link.google/mJjm4RsgADJ0" target="_blank" rel="noopener">
+              <span>Интерактивный конспект (NotebookLM) #3</span>
+              <span>↗</span>
+            </a>
+            <a class="ext-link" href="https://notebooklm.link.google/RN0ETWSOr1vs" target="_blank" rel="noopener">
+              <span>Онлайн-тестирование (NotebookLM) #4</span>
+              <span>↗</span>
+            </a>
+            <a class="ext-link" href="https://notebooklm.link.google/JvKHZ1INGzYV" target="_blank" rel="noopener">
+              <span>Флешкарточки (NotebookLM) #5</span>
+              <span>↗</span>
+            </a>
+            <a class="ext-link" href="https://notebooklm.link.google/6np9g46PU9Wv" target="_blank" rel="noopener">
+              <span>Онлайн-тестирование (NotebookLM) #6</span>
+              <span>↗</span>
+            </a>
+            <a class="ext-link" href="https://notebooklm.link.google/GXHp30qZPMz5" target="_blank" rel="noopener">
+              <span>Флешкарточки (NotebookLM) #7</span>
+              <span>↗</span>
+            </a></div></section>
+  <div class="pager">
+    <a class="btn outline" href="../day03/index.html">← День 03</a>
+    <a class="btn gold" href="../index.html">Все дни курса ДО</a>
+    <a class="btn" href="../day05/index.html">День 05 →</a>
+  </div>
+</main>
+<footer class="footer">
+  Курс директоров дошкольных организаций (ДО) · День 04
+</footer>
+<div id="lb" class="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" aria-label="Закрыть" onclick="closeLightbox()">×</button>
+  <img id="lb-img" src="" alt="">
+</div>
+<script>
+function openLightbox(src, alt) {
+  var lb = document.getElementById('lb');
+  var im = document.getElementById('lb-img');
+  im.src = src; im.alt = alt || '';
+  lb.classList.add('open');
+}
+function closeLightbox() {
+  document.getElementById('lb').classList.remove('open');
+}
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+<\/script>
+</body>
+</html>

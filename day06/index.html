@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>День 06 — Система, принципы и управление · Курс директоров ДО</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0B3C5D;
+  --navy-dark: #072940;
+  --teal: #0FA3B1;
+  --teal-light: #E6F7F8;
+  --gold: #D9A521;
+  --gold-light: #FDF6E3;
+  --bg: #F4F7FA;
+  --card: #FFFFFF;
+  --text: #1E293B;
+  --muted: #5B6B7C;
+  --border: #E2E8F0;
+  --radius: 16px;
+  --shadow: 0 4px 18px rgba(11, 60, 93, 0.08);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: 'Noto Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 {
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  margin: 0;
+}
+a { color: var(--navy); }
+.ornament-bar {
+  height: 6px;
+  background: repeating-linear-gradient(90deg, var(--gold) 0 18px, var(--teal) 18px 36px, var(--navy) 36px 42px);
+}
+.hero {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 60%, #0D4F6B 100%);
+  color: #fff;
+  padding: 28px 18px 32px;
+}
+.hero-inner, .wrap {
+  max-width: 1020px;
+  margin: 0 auto;
+}
+.wrap { padding: 22px 16px 56px; }
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(217, 165, 33, 0.2);
+  border: 1px solid rgba(217, 165, 33, 0.55);
+  color: #FDE68A;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.hero h1 {
+  font-size: clamp(22px, 4.2vw, 34px);
+  font-weight: 800;
+  margin-top: 12px;
+  line-height: 1.2;
+}
+.hero p.lead {
+  margin: 10px 0 0;
+  color: rgba(255,255,255,0.88);
+  font-size: clamp(14px, 2.2vw, 16px);
+  max-width: 760px;
+}
+.topbar {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.topbar-inner {
+  max-width: 1020px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.back-link {
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.back-link:hover { color: var(--teal); }
+.grid-days {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 16px;
+  margin-top: 8px;
+}
+.day-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--shadow);
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.day-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--teal);
+  box-shadow: 0 8px 24px rgba(11, 60, 93, 0.13);
+}
+.day-num {
+  display: inline-block;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 12px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--navy), var(--teal));
+  padding: 4px 10px;
+  border-radius: 999px;
+  align-self: flex-start;
+}
+.day-card h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-top: 10px;
+  line-height: 1.3;
+}
+.day-card p {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin: 8px 0 12px;
+  flex: 1;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: var(--teal-light);
+  color: var(--navy);
+}
+.chip.gold { background: var(--gold-light); color: #8A6100; }
+.jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.jump-nav a {
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.28);
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+.jump-nav a:hover { background: rgba(255,255,255,0.24); }
+.section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--teal-light);
+}
+.section-head h2 {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--navy);
+}
+.media-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 14px;
+  background: #FAFBFD;
+}
+.media-card:last-child { margin-bottom: 0; }
+.media-title {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--navy);
+  margin-bottom: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.sub-tag {
+  font-size: 11px;
+  font-weight: 800;
+  background: var(--gold);
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+video {
+  width: 100%;
+  max-height: 520px;
+  border-radius: 10px;
+  background: #000;
+  display: block;
+}
+audio {
+  width: 100%;
+  display: block;
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13.5px;
+  padding: 9px 15px;
+  border-radius: 10px;
+  background: var(--navy);
+  color: #fff;
+  transition: opacity .15s ease;
+}
+.btn:hover { opacity: 0.9; }
+.btn.teal { background: var(--teal); }
+.btn.gold { background: var(--gold); color: #1E293B; }
+.btn.outline {
+  background: #fff;
+  color: var(--navy);
+  border: 1.5px solid var(--navy);
+}
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+.info-item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #FAFBFD;
+  display: flex;
+  flex-direction: column;
+}
+.info-item img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  cursor: zoom-in;
+  display: block;
+  background: #EEF2F6;
+}
+.info-cap {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.info-cap span { font-size: 13px; font-weight: 700; color: var(--navy); }
+details.konspekt-box {
+  margin-top: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  padding: 10px 14px;
+}
+details.konspekt-box summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--teal);
+  font-size: 14px;
+}
+.konspekt-body {
+  margin-top: 12px;
+  max-height: 460px;
+  overflow-y: auto;
+  font-size: 14px;
+  line-height: 1.6;
+  padding-right: 6px;
+}
+.konspekt-body h3 { font-size: 16px; color: var(--navy); margin: 14px 0 6px; }
+.konspekt-body h4 { font-size: 14.5px; color: var(--teal); margin: 12px 0 4px; }
+.konspekt-body p { margin: 6px 0; }
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+.game-card {
+  border: 1.5px solid var(--teal);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F0FAFB 100%);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+.game-card h3 { font-size: 15px; color: var(--navy); line-height: 1.35; }
+.links-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 10px;
+}
+.ext-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #FAFBFD;
+  text-decoration: none;
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 13.5px;
+}
+.ext-link:hover { border-color: var(--teal); background: var(--teal-light); }
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 24px;
+}
+.footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12.5px;
+  padding: 20px 16px 32px;
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 25, 40, 0.92);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 16px;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 96vw;
+  max-height: 90vh;
+  border-radius: 10px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.5);
+}
+.lightbox-close {
+  position: fixed;
+  top: 14px;
+  right: 18px;
+  background: #fff;
+  color: var(--navy);
+  border: none;
+  border-radius: 999px;
+  width: 40px;
+  height: 40px;
+  font-size: 22px;
+  font-weight: 800;
+  cursor: pointer;
+}
+@media (max-width: 600px) {
+  .section { padding: 15px; }
+  .hero { padding: 22px 14px 26px; }
+}
+</style>
+</head>
+<body>
+<div class="ornament-bar"></div>
+<nav class="topbar">
+  <div class="topbar-inner">
+    <a class="back-link" href="../index.html">← Все дни курса ДО</a>
+    <span style="font-size:13px;font-weight:700;color:var(--muted)">День 06 из 12</span>
+  </div>
+</nav>
+<header class="hero">
+  <div class="hero-inner">
+    <span class="badge-pill">День 06 · Курс директоров ДО</span>
+    <h1>Система, принципы и управление</h1>
+    <p class="lead">Архитектура системы образования РК, компетенции органов и коллегиальное управление</p>
+    <div class="jump-nav"><a href="#video">🎬 Видео</a><a href="#konspekt">📄 Конспект</a><a href="#slides">📊 Презентация</a><a href="#info">🖼 Инфографика</a><a href="#games">🎮 Игры</a><a href="#tests">✅ Тесты и карточки</a></div>
+  </div>
+</header>
+<main class="wrap">
+  <section id="video" class="section"><div class="section-head"><h2>🎬 Видеоразбор</h2></div>
+            <div class="media-card">
+              <div class="media-title"> Закон об образовании</div>
+              <video controls playsinline preload="metadata" src="media/01_Видеоразбор_Закон_об_образовании.mp4"></video>
+              <div class="btn-row">
+                <a class="btn outline" href="media/01_Видеоразбор_Закон_об_образовании.mp4" download>⬇ Скачать видео (5.2 МБ)</a>
+              </div>
+            </div></section><section id="konspekt" class="section"><div class="section-head"><h2>📄 Учебный конспект</h2></div>
+            <div class="media-card">
+              <div class="media-title"> Система и управление</div>
+              <div class="btn-row">
+                <a class="btn" href="files/03_Конспект_Система_и_управление.docx" download>⬇ Скачать конспект DOCX (25 КБ)</a>
+              </div>
+              <details class="konspekt-box">
+                <summary>📖 Читать конспект на странице</summary>
+                <div class="konspekt-body"><p>Учебный конспект: День 8. Закон РК Об образовании: Система и управление</p>
+<p>Данный учебный конспект разработан для подготовки руководителей и кандидатов на должности первых руководителей дошкольных организаций (ДО) к прохождению аттестации и тестирования. В материале систематизированы ключевые нормативно-правовые основы организации системы образования, распределение государственно-управленческих компетенций, правовой статус и ограничения для персонала, а также проведен детальный разбор типичных тестовых вопросов и правовых ловушек.</p>
+<p>1. Общие положения и принципы государственного регулирования</p>
+<p>Правовые основы и статус организаций образования</p>
+<p>Система образования и управления в Республики Казахстан функционирует на базе взаимодействия общего законодательства (включая Трудовой кодекс РК) и специального законодательства в сфере образования.</p>
+<p>Гражданская служба в сфере образования: Профессиональная деятельность гражданских служащих (работников государственных учреждений и казенных предприятий дошкольного воспитания и обучения) направлена на реализацию задач и функций государства по воспитанию, обучению и развитию детей.</p>
+<p>Гражданский служащий: Лицо, занимающее в установленном законодательством порядка оплачиваемую штатную должность в казенных предприятиях и государственных учреждениях сферы образования.</p>
+<p>Принципы регулирования:</p>
+<p>Недопустимость ограничения прав человека и гражданина в сфере труда и образования.</p>
+<p>Запрещение дискриминации, принудительного труда и наихудших форм детского труда.</p>
+<p>Обеспечение права на условия труда и обучения, отвечающие требованиям безопасности и гигиены.</p>
+<p>Приоритет жизни и здоровья воспитанников и работников.</p>
+<p>Равенство прав и возможностей работников и обучающихся.</p>
+<p>2. Разграничение компетенций органов государственного управления</p>
+<p>Система управления дошкольным образованием строится на чётком разделении полномочий между Правительством РК, центральным уполномоченным органом (Министерством просвещения РК / уполномоченными государственными органами) и местными исполнительными органами (акиматами).</p>
+<p>Таблица. Распределение компетенций по уровням управления</p>
+<p>Уровень управления</p>
+<p>Орган</p>
+<p>Ключевые компетенции и полномочия</p>
+<p>Республиканский (Исполнительный)</p>
+<p>Правительство РК</p>
+<p>• Разработка основных направлений и обеспечение реализации государственной политики.&lt;br&gt;• Утверждение системы оплаты труда гражданских служащих, работников организаций, содержащихся за счет средств государственного бюджета, и казенных предприятий.&lt;br&gt;• Утверждение методики определения минимального размера месячной заработной платы.</p>
+<p>Центральный уполномоченный орган</p>
+<p>Министерство просвещения / Уполномоченный орган</p>
+<p>• Формирование и реализация государственной политики в соответствующей сфере.&lt;br&gt;• Методическое руководство и координация местных исполнительных органов.&lt;br&gt;• Разработка и утверждение квалификационных характеристик отдельных должностей, правил обучения и проверки знаний по безопасности и охране труда.&lt;br&gt;• Установление порядка разработки и утверждения типовых норм и нормативов по труду.&lt;br&gt;• Особенность: Определение порядка поступления на гражданскую службу (при этом конкурсный порядок уполномоченного органа по труду не распространяется на педагогов государственных организаций образования, чьи правила утверждаются профильным законодательством).</p>
+<p>Местный исполнительный орган (Областной / Районный уровень)</p>
+<p>Акиматы (МИО)</p>
+<p>• Реализация государственной политики в области образования и труда на соответствующей территории.&lt;br&gt;• Определяют перечень должностей специалистов образования, здравоохранения, социальной сферы, являющихся гражданскими служащими и работающих в сельской местности (обязательно по согласованию с местным представительным органом — маслихатом).&lt;br&gt;• Заключение региональных соглашений и организация социального партнерства.&lt;br&gt;• Установление квот для трудоустройства отдельных категорий населения.</p>
+<p>Контрольно-надзорный орган</p>
+<p>Территориальные подразделения государственного инспектора труда</p>
+<p>• Осуществление государственного контроля за соблюдением законодательства.&lt;br&gt;• Расследование и учет несчастных случаев, связанных с трудовой деятельностью.&lt;br&gt;• Проведение процедуры декларирования деятельности работодателя.&lt;br&gt;• Мониторинг коллективных договоров и условий безопасности.</p>
+<p>3. Требования к кадрам, ограничения и порядок приема на работу в ДО</p>
+<p>Руководитель дошкольной организации обязан строго соблюдать нормативные ограничения при подборе и расстановке кадров.</p>
+<p>Запреты и ограничения на трудоустройство (ст. 26)</p>
+<p>В организации в сфере образования, воспитания и развития, организации отдыха и оздоровления, физической культуры и спорта, медицинского обеспечения, оказания социальных услуг, культуры и искусства с участием несовершеннолетних НЕ ДОПУСКАЮТСЯ лица:</p>
+<p>Имеющие или имевшие судимость.</p>
+<p>Подвергающиеся или подвергавшиеся уголовному преследованию (за исключением лиц, уголовное преследование в отношении которых прекращено на основании пп. 1 и 2 ч. 1 ст. 35 Уголовно-процессуального кодекса РК).</p>
+<p>Перечень составов уголовных правонарушений, закрывающих доступ к работе в ДО:</p>
+<p>Убийство;</p>
+<p>Умышленное причинение вреда здоровью;</p>
+<p>Правонарушения против здоровья населения и нравственности;</p>
+<p>Правонарушения против половой неприкосновенности;</p>
+<p>Экстремистские или террористические преступления;</p>
+<p>Торговля людьми.</p>
+<p>Обязательный перечень документов при приеме на работу в ДО (ст. 32)</p>
+<p>При заключении трудового договора кандидат в обязательном порядке представляет:</p>
+<p>Удостоверение личности или паспорт.</p>
+<p>Документ об образовании, наличии специальных знаний или профессиональной подготовки.</p>
+<p>Документ, подтверждающий трудовую деятельность (при наличии стажа).</p>
+<p>Документ о прохождении предварительного медицинского освидетельствования.</p>
+<p>Специальная справка: Справка о наличии либо отсутствии сведений о совершении уголовного правонарушения (по указанному выше перечню: убийство, вред здоровью, против половой неприкосновенности, экстремизм, торговля людьми и др.).</p>
+<p>4. Организация деятельности дошкольной организации и кадровое делопроизводство</p>
+<p>Оформление трудовых отношений и ЕИСУТД</p>
+<p>Форма договора: Трудовой договор заключается в письменной форме не менее чем в двух экземплярах либо в форме электронного документа, удостоверенного ЭЦП.</p>
+<p>Учет в цифровой системе: Работодатель обязан вносить информацию о заключении и прекращении с работником трудового договора, вносимых изменениях, а также о предоставлении отпусков по беременности, родам и уходу за ребенком в Единую систему учета трудовых договоров (ЕИСУТД).</p>
+<p>Акт работодателя: Прием на работу оформляется приказом/распоряжением на основании заключенного трудового договора.</p>
+<p>Испытательный срок (ст. 36)</p>
+<p>Стандартная продолжительность: Не более 3 месяцев.</p>
+<p>Для руководящего состава: Для первых руководителей организаций, их заместителей, главных бухгалтеров и их заместителей испытательный срок может быть увеличен до 6 месяцев.</p>
+<p>Испытательный срок засчитывается в трудовой стаж и приостанавливается на период фактического отсутствия работника на работе.</p>
+<p>Режим рабочего времени и времени отдыха</p>
+<p>Нормальная продолжительность: Не более 40 часов в неделю (ст. 68).</p>
+<p>Сокращенная продолжительность: Для работников с инвалидностью I и II групп — не более 36 часов в неделю (ст. 69).</p>
+<p>Ночное время: Период с 22:00 до 06:00 (ст. 76). Беременные женщины и лица до 18 лет к работе в ночное время не допускаются.</p>
+<p>Основной оплачиваемый ежегодный трудовой отпуск: Предоставляется продолжительностью не менее 24 календарных дней (ст. 88).</p>
+<p>Социальные отпуска (ст. 87, 97–100):</p>
+<p>Отпуск без сохранения заработной платы: До 5 календарных дней обязателен при регистрации брака, рождении ребенка, смерти близких родственников.</p>
+<p>Отпуск для прохождения скрининговых исследований: В количестве не более 3 рабочих дней в течение года с сохранением места работы и средней заработной платы.</p>
+<p>Отпуск на постановку на учет по беременности (до 12 недель): Не менее 3 рабочих дней.</p>
+<p>Отпуск по уходу за ребенком до 3 лет: Предоставляется без сохранения заработной платы с сохранением места работы (должности).</p>
+<p>5. Дисциплинарная ответственность и порядок применения взысканий</p>
+<p>Первый руководитель ДО имеет право применять дисциплинарные взыскания за совершение работником дисциплинарного проступка (ст. 64).</p>
+<p>Виды дисциплинарных взысканий:</p>
+<p>Замечание.</p>
+<p>Выговор.</p>
+<p>Строгий выговор.</p>
+<p>Расторжение трудового договора по инициативе работодателя (в предусмотренных законом случаях).</p>
+<p>Процедура и сроки (ст. 65, 66)</p>
+<p>Затребование объяснения: До применения взыскания работодатель обязан затребовать от работника письменное объяснение. При отказе или уклонении составляется акт. По истечении 2 рабочих дней непредставление объяснения не препятствует наложению взыскания.</p>
+<p>Сроки наложения:</p>
+<p>Не позднее 1 месяца со дня обнаружения проступка.</p>
+<p>Не позднее 6 месяцев со дня совершения проступка (по результатам ревизии или проверки финансово-хозяйственной деятельности — не позднее 1 года).</p>
+<p>Ограничения на издание акта: Запрещено издавать акт о взыскании в период временной нетрудоспособности, отпуска, командировки или выполнения государственных обязанностей.</p>
+<p>Срок действия взыскания: Не может превышать 6 месяцев со дня применения (может быть снято досрочно актом работодателя).</p>
+<p>6. Разбор типичных ловушек и сложных вопросов на тестировании</p>
+<p>При прохождении квалификационного тестирования руководителям дошкольных организаций следует обращать особое внимание на сформулированные законодателем исключения и специфические условия.</p>
+<p>Ловушка № 1. Порядок проведения конкурса и назначения педагогов</p>
+<p>Вопрос/Утверждение: «Уполномоченный орган по труду определяет порядок поступления на гражданскую службу и проведения конкурса для всех без исключения работников казенных предприятий и госучреждений».</p>
+<p>Разъяснение (Ошибочно): В соответствии с пп. 23) ст. 16 Трудового кодекса РК, уполномоченный орган по труду определяет порядок конкурса на гражданскую службу, за исключением педагога государственной организации образования. Назначение педагогов регулируется профильным законодательством в сфере образования.</p>
+<p>Ловушка № 2. Объем ограничений по судимости в организациях образования</p>
+<p>Вопрос/Утверждение: «Запрет на работу лиц, имевших судимость за умышленное причинение вреда здоровью или преступления против нравственности, распространяется только на педагогических работников, непосредственно осуществляющих воспитательный процесс».</p>
+<p>Разъяснение (Ошибочно): Согласно пп. 3) п. 2 ст. 26, к работе в организациях в сфере образования, воспитания и развития с участием несовершеннолетних не допускаются любые лица (включая вспомогательный, технический и административный персонал), имеющие или имевшие судимость по указанным статьям. При приеме обязательна справка об отсутствии судимости (ст. 32).</p>
+<p>Ловушка № 3. Предельный испытательный срок для руководящих кадров</p>
+<p>Вопрос/Утверждение: «Испытательный срок при приеме на работу не может превышать трех месяцев ни для каких категорий работников».</p>
+<p>Разъяснение (Ошибочно): На основании п. 2 ст. 36, стандартный испытательный срок составляет до 3 месяцев, однако для руководителей организаций, их заместителей, главных бухгалтеров и их заместителей он может быть увеличен до 6 месяцев.</p>
+<p>Ловушка № 4. Утверждение льгот и списка сельских специалистов</p>
+<p>Вопрос/Утверждение: «Акимат района/области единолично утверждает перечень должностей специалистов образования в сельской местности, являющихся гражданскими служащими».</p>
+<p>Разъяснение (Ошибочно): Согласно пп. 2) ст. 18, местный исполнительный орган определяет данный перечень исключительно по согласованию с местным представительным органом (маслихатом).</p>
+<p>Ловушка № 5. Учет времени на предоставление объяснения при дисциплинарном взыскании</p>
+<p>Вопрос/Утверждение: «Работодатель имеет право применить дисциплинарное взыскание на следующий день после вручения требования о предоставлении письменного объяснения, если работник отказался его писать».</p>
+<p>Разъяснение (Ошибочно): По п. 2 ст. 65, работодатель обязан выждать 2 рабочих дня с даты получения требования или составления акта об уклонении/отказе, и только после этого составлять акт о непредставлении объяснения и издавать приказ о взыскании.</p>
+<p>Ловушка № 6. Сохранение места работы при длительной нетрудоспособности</p>
+<p>Вопрос/Утверждение: «Работодатель имеет право расторгнуть трудовой договор с работником, отсутствующим более двух месяцев подряд по причине временной нетрудоспособности, в любых обстоятельствах».</p>
+<p>Разъяснение (Ошибочно): По пп. 20) п. 1 ст. 52, увольнение разрешено при неявке более 2 месяцев подряд, ОДНАКО за работником, утратившим трудоспособность в связи с производственной травмой или профессиональным заболеванием, место работы (должность) сохраняется до восстановления трудоспособности или установления инвалидности.</p>
+<p>7. Контрольные вопросы для самопроверки</p>
+<p>Какие органы государственной власти утверждают методику расчета МРЗП и систему оплаты труда гражданских служащих?</p>
+<p>Каков исчерпывающий перечень уголовных правонарушений, наличие судимости за которые полностью блокирует трудоустройство в дошкольную организацию?</p>
+<p>Какова максимальная продолжительность испытательного срока для главного бухгалтера и заместителя директора ДО?</p>
+<p>В каких случаях отпуск без сохранения заработной платы продолжительностью до 5 календарных дней предоставляется в обязательном уведомительном порядке?</p>
+<p>Каков порядок и сроки рассмотрения вопроса о дисциплинарном проступке с момента его фактического обнаружения и совершения?</p></div>
+              </details>
+            </div></section><section id="slides" class="section"><div class="section-head"><h2>📊 Презентация</h2></div>
+            <div class="media-card">
+              <div class="media-title"> Архитектура образования РК</div>
+              <div class="btn-row">
+                <a class="btn teal" href="files/04_Презентация_Архитектура_образования_РК.pptx" download>⬇ Скачать презентацию PPTX (22.2 МБ)</a>
+              </div>
+            </div></section><section id="info" class="section"><div class="section-head"><h2>🖼 Инфографика (нажмите для увеличения)</h2></div><div class="info-grid">
+            <div class="info-item">
+              <img src="files/05_Инфографика_Архитектура_образовательного_права.png" alt="Архитектура образовательного права" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+              <div class="info-cap">
+                <span>Архитектура образовательного права</span>
+                <a class="btn outline" style="font-size:12.5px;padding:7px 11px" href="files/05_Инфографика_Архитектура_образовательного_права.png" download>⬇ Скачать PNG (5.2 МБ)</a>
+              </div>
+            </div>
+            <div class="info-item">
+              <img src="files/05_Инфографика_Закон_об_образовании.png" alt="Закон об образовании" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+              <div class="info-cap">
+                <span>Закон об образовании</span>
+                <a class="btn outline" style="font-size:12.5px;padding:7px 11px" href="files/05_Инфографика_Закон_об_образовании.png" download>⬇ Скачать PNG (2.0 МБ)</a>
+              </div>
+            </div></div></section><section id="games" class="section"><div class="section-head"><h2>🎮 Интерактивные игры и тренажёры</h2></div><div class="games-grid">
+            <div class="game-card">
+              <div><h3>Кабинет директора: Управление, автономия и коллегиальные органы</h3></div>
+              <a class="btn teal" href="game1.html">▶ Открыть тренажёр</a>
+            </div></div></section><section id="tests" class="section"><div class="section-head"><h2>✅ Онлайн-тесты и флешкарточки</h2></div><div class="links-grid">
+            <a class="ext-link" href="https://notebooklm.link.google/Roeu9gaMStq1" target="_blank" rel="noopener">
+              <span>Тест / Флешкарточки (NotebookLM) #1</span>
+              <span>↗</span>
+            </a>
+            <a class="ext-link" href="https://notebooklm.link.google/E7EE9jKI4L48" target="_blank" rel="noopener">
+              <span>Тест / Флешкарточки (NotebookLM) #2</span>
+              <span>↗</span>
+            </a>
+            <a class="ext-link" href="https://notebooklm.link.google/xe5tKVp3abQS" target="_blank" rel="noopener">
+              <span>Тест / Флешкарточки (NotebookLM) #3</span>
+              <span>↗</span>
+            </a>
+            <a class="ext-link" href="https://notebooklm.link.google/tAwBnv0KQ2wm" target="_blank" rel="noopener">
+              <span>Тест / Флешкарточки (NotebookLM) #4</span>
+              <span>↗</span>
+            </a>
+            <a class="ext-link" href="https://notebooklm.link.google/AEQPV8xVWD3A" target="_blank" rel="noopener">
+              <span>Тест / Флешкарточки (NotebookLM) #5</span>
+              <span>↗</span>
+            </a>
+            <a class="ext-link" href="https://notebooklm.link.google/AZ01qDbqTTVK" target="_blank" rel="noopener">
+              <span>Тест / Флешкарточки (NotebookLM) #6</span>
+              <span>↗</span>
+            </a>
+            <a class="ext-link" href="https://notebooklm.link.google/JJUJ09R6Yriv" target="_blank" rel="noopener">
+              <span>Интерактивный конспект (NotebookLM) #7</span>
+              <span>↗</span>
+            </a></div></section>
+  <div class="pager">
+    <a class="btn outline" href="../day05/index.html">← День 05</a>
+    <a class="btn gold" href="../index.html">Все дни курса ДО</a>
+    <a class="btn" href="../day07/index.html">День 07 →</a>
+  </div>
+</main>
+<footer class="footer">
+  Курс директоров дошкольных организаций (ДО) · День 06
+</footer>
+<div id="lb" class="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" aria-label="Закрыть" onclick="closeLightbox()">×</button>
+  <img id="lb-img" src="" alt="">
+</div>
+<script>
+function openLightbox(src, alt) {
+  var lb = document.getElementById('lb');
+  var im = document.getElementById('lb-img');
+  im.src = src; im.alt = alt || '';
+  lb.classList.add('open');
+}
+function closeLightbox() {
+  document.getElementById('lb').classList.remove('open');
+}
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+<\/script>
+</body>
+</html>

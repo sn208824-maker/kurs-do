@@ -1,0 +1,2613 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="handbook">
+  <title>Кабинет директора: Прием и режим труда (ТК РК)</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces - Handbook Style */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      /* Semantic status */
+      --positive: #00703c;
+      --on-positive: #ffffff;
+      --warning: #b25900;
+      --on-warning: #ffffff;
+      --positive-container: #e6f5ec;
+      --warning-container: #fff4e5;
+      --error-container: #fcedeb;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Typography */
+      --font-headline: 'Public Sans', sans-serif;
+      --font-body: 'Public Sans', sans-serif;
+      --font-label: 'Public Sans', sans-serif;
+
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape & Borders */
+      --rounded: 0px;
+      --rounded-lg: 0px;
+      --rounded-full: 0px;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-rule-error: 5px solid var(--error);
+      --inset-rule-success: 5px solid var(--positive);
+      --inset-rule-warning: 5px solid var(--warning);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --button-ground-error: 0 2px 0 #6e1c0e;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Transitions */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 200ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; background-color: var(--background); color: var(--on-surface); font-family: var(--font-body); font-size: 16px; line-height: 1.5; }
+    header { position: static !important; }
+
+    .page-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg) var(--space-2xl);
+    }
+
+    /* Handbook Top Index Rule */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: var(--space-md);
+    }
+
+    .index-tag {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: 3px 8px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Title Block */
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    .hero-lead {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      max-width: 80ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+
+    /* KPI Board */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+
+    .kpi-card {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .kpi-card--warning { border-left-color: var(--warning); }
+    .kpi-card--error { border-left-color: var(--error); }
+    .kpi-card--positive { border-left-color: var(--positive); }
+
+    .kpi-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: var(--space-xs);
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.75rem;
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-desc {
+      font-size: 0.8125rem;
+      color: var(--on-surface);
+      line-height: 1.35;
+    }
+
+    /* Navigation Tabs */
+    .tabs-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px;
+      border-bottom: 2px solid var(--primary);
+      margin-bottom: var(--space-lg);
+    }
+
+    .tab-btn {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-bottom: none;
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: none;
+    }
+
+    .tab-btn:focus-visible {
+      outline: var(--focus-ring);
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Views */
+    .tab-view {
+      display: none;
+    }
+    .tab-view.active {
+      display: block;
+    }
+
+    /* Cases Interface Layout */
+    .cases-layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .cases-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Cases Sidebar */
+    .cases-sidebar {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+    }
+
+    .sidebar-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 0 0 var(--space-sm) 0;
+      padding-bottom: var(--space-xs);
+      border-bottom: 2px solid var(--on-surface);
+    }
+
+    .case-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .case-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: var(--space-sm);
+      background: #ffffff;
+      border: 1px solid var(--outline-variant);
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+      font-family: var(--font-body);
+      border-radius: var(--rounded);
+      transition: border-color var(--dur-micro) var(--ease-out), background var(--dur-micro) var(--ease-out);
+    }
+
+    .case-nav-item:hover {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+
+    .case-nav-item.active {
+      border: 2px solid var(--primary);
+      background: #ffffff;
+      box-shadow: inset 4px 0 0 var(--primary);
+    }
+
+    .case-nav-item:focus-visible {
+      outline: var(--focus-ring);
+      box-shadow: var(--focus-bar);
+    }
+
+    .case-nav-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      margin-bottom: 2px;
+    }
+
+    .case-nav-title {
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      line-height: 1.25;
+    }
+
+    .case-nav-sub {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      line-height: 1.2;
+    }
+
+    .status-badge {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 6px;
+      margin-top: 4px;
+    }
+
+    .status-badge--neutral {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .status-badge--success {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .status-badge--error {
+      background: var(--error-container);
+      color: var(--error);
+    }
+    .status-badge--warning {
+      background: var(--warning-container);
+      color: var(--warning);
+    }
+
+    /* Case Main Panel */
+    .case-content-panel {
+      border: 1px solid var(--on-surface);
+      background: #ffffff;
+      padding: var(--space-lg);
+    }
+
+    .document-header {
+      border-bottom: 2px solid var(--on-surface);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .doc-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .doc-number {
+      font-family: var(--font-label);
+      font-weight: 800;
+      font-size: 0.8125rem;
+      color: var(--tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .doc-type {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.25rem;
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .doc-date {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .doc-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .doc-tag {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 6px;
+      color: var(--on-surface);
+    }
+
+    /* Document Inset Box */
+    .document-body-box {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    .doc-applicant {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .doc-text-p {
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .doc-text-p:last-child {
+      margin-bottom: 0;
+    }
+
+    .doc-memo {
+      margin-top: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px dashed var(--outline-variant);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      font-style: italic;
+    }
+
+    /* Decisions Selection */
+    .decisions-section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .decisions-options-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .decision-option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      border: 2px solid var(--outline-variant);
+      background: #ffffff;
+      cursor: pointer;
+      transition: all var(--dur-micro) var(--ease-out);
+    }
+
+    .decision-option-label:hover {
+      border-color: var(--on-surface);
+      background: var(--surface-container-low);
+    }
+
+    .decision-option-label.selected {
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+      box-shadow: inset 4px 0 0 var(--primary);
+    }
+
+    .decision-radio {
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .decision-option-content {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      width: 100%;
+    }
+
+    .decision-title {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    .decision-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+    }
+
+    /* Action Buttons - Handbook Grounded */
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-top: var(--space-md);
+    }
+
+    .btn {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+      padding: 10px 18px;
+      border: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      border-radius: var(--rounded);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: none !important;
+    }
+
+    .btn:focus-visible {
+      outline: var(--focus-ring);
+      box-shadow: var(--focus-bar);
+    }
+
+    .btn--primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--button-ground);
+    }
+    .btn--primary:hover {
+      background: #10223d;
+    }
+
+    .btn--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      box-shadow: var(--button-ground-secondary);
+    }
+    .btn--secondary:hover {
+      background: var(--surface-container);
+    }
+
+    .btn--error {
+      background: var(--error);
+      color: var(--on-error);
+      box-shadow: var(--button-ground-error);
+    }
+
+    /* Feedback / Result Banner */
+    .verdict-box {
+      margin-top: var(--space-lg);
+      padding: var(--space-md) var(--space-lg);
+      border-left: 6px solid var(--primary);
+      background: var(--surface-container-low);
+    }
+
+    .verdict-box--success {
+      border-left-color: var(--positive);
+      background: var(--positive-container);
+    }
+
+    .verdict-box--error {
+      border-left-color: var(--error);
+      background: var(--error-container);
+    }
+
+    .verdict-box--warning {
+      border-left-color: var(--warning);
+      background: var(--warning-container);
+    }
+
+    .verdict-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-sm);
+    }
+
+    .verdict-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.125rem;
+      margin: 0;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .verdict-p {
+      margin: 0 0 var(--space-sm) 0;
+      font-size: 0.9375rem;
+      line-height: 1.55;
+    }
+
+    /* Risk Breakdown Table */
+    .risk-breakdown {
+      margin-top: var(--space-md);
+      background: #ffffff;
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .risk-breakdown-title {
+      font-family: var(--font-label);
+      font-weight: 800;
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--error);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .risk-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+      font-size: 0.875rem;
+      border-bottom: 1px solid var(--surface-container);
+    }
+    .risk-row:last-child {
+      border-bottom: none;
+    }
+
+    .legal-quote {
+      margin-top: var(--space-md);
+      background: #ffffff;
+      border: 1px solid var(--outline-variant);
+      border-left: 4px solid var(--tertiary);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      line-height: 1.45;
+    }
+
+    .legal-quote-title {
+      font-weight: 700;
+      color: var(--tertiary);
+      margin-bottom: 3px;
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* Calculator View */
+    .calc-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .calc-card {
+      border: 1px solid var(--on-surface);
+      background: #ffffff;
+      padding: var(--space-lg);
+    }
+
+    .calc-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.125rem;
+      margin: 0 0 var(--space-xs) 0;
+      padding-bottom: var(--space-xs);
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .calc-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    .form-group {
+      margin-bottom: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-label {
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+
+    .form-hint {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      padding: 8px 12px;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      border: 2px solid var(--outline);
+      background: #ffffff;
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+    }
+
+    .form-input:focus, .form-select:focus {
+      outline: var(--focus-ring);
+      box-shadow: var(--focus-bar);
+    }
+
+    .calc-result-panel {
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .calc-result-panel--error {
+      border-left-color: var(--error);
+      background: var(--error-container);
+    }
+
+    .calc-result-panel--success {
+      border-left-color: var(--positive);
+      background: var(--positive-container);
+    }
+
+    .calc-result-num {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: var(--on-surface);
+      margin: 4px 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .calc-result-note {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      line-height: 1.35;
+    }
+
+    /* Legal Reference View */
+    .reference-search-bar {
+      margin-bottom: var(--space-md);
+      display: flex;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .search-input-box {
+      flex: 1 1 280px;
+      position: relative;
+    }
+
+    .filter-tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: var(--space-md);
+    }
+
+    .filter-chip {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: 4px 10px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: var(--rounded);
+    }
+
+    .filter-chip.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .laws-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--outline);
+    }
+
+    .laws-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.875rem;
+    }
+
+    .laws-table th {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 700;
+      padding: 10px 14px;
+      border-right: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .laws-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    .laws-table tr:hover td {
+      background: var(--surface-container-low);
+    }
+
+    .article-badge {
+      font-weight: 800;
+      color: var(--tertiary);
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .fine-tag {
+      font-weight: 700;
+      color: var(--error);
+      white-space: nowrap;
+    }
+
+    /* Final Audit View */
+    .audit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-lg);
+    }
+
+    @media (max-width: 768px) {
+      .audit-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .audit-card {
+      border: 1px solid var(--on-surface);
+      background: #ffffff;
+      padding: var(--space-lg);
+    }
+
+    .score-circle-box {
+      display: flex;
+      align-items: center;
+      gap: var(--space-lg);
+      margin-bottom: var(--space-lg);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+    }
+
+    .score-big {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: 2.75rem;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+
+    .score-details-p {
+      font-size: 0.875rem;
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    .competency-item {
+      margin-bottom: var(--space-md);
+    }
+
+    .comp-name-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.875rem;
+      margin-bottom: 4px;
+    }
+
+    .comp-bar-bg {
+      height: 10px;
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      position: relative;
+    }
+
+    .comp-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .comp-bar-fill--error { background: var(--error); }
+    .comp-bar-fill--warning { background: var(--warning); }
+    .comp-bar-fill--positive { background: var(--positive); }
+
+    /* Footer Note */
+    .handbook-footer {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Print / Utility */
+    @media print {
+      .tabs-nav, .button-row, .reference-search-bar { display: none !important; }
+      .tab-view { display: block !important; }
+    }
+  </style>
+</head>
+<body><div id="do-back-bar" style="position:sticky;top:0;z-index:99999;background:#0B3C5D;color:#fff;padding:8px 14px;font-family:system-ui,-apple-system,sans-serif;font-size:14px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 6px rgba(0,0,0,.2)"><a href="index.html" style="color:#fff;text-decoration:none;font-weight:600">← День 02 · Курс ДО</a><span style="opacity:.85;font-size:12px">Интерактивный тренажёр</span></div>
+
+  <div class="page-container">
+    <!-- Top Index Header (Handbook defining treatment 1) -->
+    <div class="index-header">
+      <div class="index-tag">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span>ПРОГРАММА ПОДГОТОВКИ РУКОВОДИТЕЛЕЙ ОРГАНИЗАЦИЙ ОБРАЗОВАНИЯ • ДЕНЬ 1</span>
+      </div>
+      <div>НОРМАТИВНЫЙ БАЗИС: ТК РК &bull; КОАП РК &bull; СТАТУС ПЕДАГОГА</div>
+    </div>
+
+    <!-- Main Title -->
+    <h1 class="hero-title">Кабинет директора: Прием и режим труда</h1>
+    <p class="hero-lead">
+      Интерактивный ситуационный симулятор для директоров школ и колледжей Казахстана. Разбор реальных обращений, правовая оценка приказов и предотвращение рисков персональной административной ответственности по ст. 86–90 КоАП РК.
+    </p>
+
+    <!-- KPI Dashboard Panel -->
+    <div class="kpi-grid">
+      <div class="kpi-card" id="kpiCardScore">
+        <div>
+          <div class="kpi-label">Комплаенс-рейтинг</div>
+          <div class="kpi-value" id="kpiScoreVal">100%</div>
+        </div>
+        <div class="kpi-desc" id="kpiScoreDesc">Решения соответствуют законодательству</div>
+      </div>
+
+      <div class="kpi-card kpi-card--positive" id="kpiCardRisk">
+        <div>
+          <div class="kpi-label">Риск штрафов (КоАП РК)</div>
+          <div class="kpi-value" id="kpiRiskVal">0 ₸</div>
+        </div>
+        <div class="kpi-desc" id="kpiRiskDesc">Административных составов не выявлено</div>
+      </div>
+
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-label">Рассмотрено дел</div>
+          <div class="kpi-value" id="kpiCasesCount">0 / 5</div>
+        </div>
+        <div class="kpi-desc">Кейсы первого дня аттестационного цикла</div>
+      </div>
+
+      <div class="kpi-card" id="kpiCardErrors">
+        <div>
+          <div class="kpi-label">Нарушений допущено</div>
+          <div class="kpi-value" id="kpiErrorsVal">0</div>
+        </div>
+        <div class="kpi-desc" id="kpiErrorsDesc">Критических замечаний нет</div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs-nav" role="tablist">
+      <button class="tab-btn active" id="tabBtnCases" onclick="switchMainTab('cases')" role="tab" aria-selected="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Папка входящих дел (5 кейсов)
+      </button>
+      <button class="tab-btn" id="tabBtnCalc" onclick="switchMainTab('calc')" role="tab" aria-selected="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="0"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+        Калькулятор норм и гарантий
+      </button>
+      <button class="tab-btn" id="tabBtnReference" onclick="switchMainTab('reference')" role="tab" aria-selected="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        Правовой навигатор ТК РК & КоАП
+      </button>
+      <button class="tab-btn" id="tabBtnAudit" onclick="switchMainTab('audit')" role="tab" aria-selected="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        Аттестационный аудит директора
+      </button>
+    </div>
+
+    <!-- TAB 1: CASES SIMULATOR -->
+    <div id="viewCases" class="tab-view active">
+      <div class="cases-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="cases-sidebar">
+          <div class="sidebar-heading">Документы на подпись</div>
+          <div class="case-nav-list" id="caseNavList">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div style="margin-top: var(--space-lg); padding-top: var(--space-md); border-top: 1px solid var(--outline-variant);">
+            <div style="font-size: 0.8125rem; font-weight: 700; text-transform: uppercase; margin-bottom: 6px; color: var(--on-surface);">Памятка дня 1:</div>
+            <p style="font-size: 0.75rem; color: var(--on-surface-variant); margin: 0; line-height: 1.4;">
+              Принимайте решения от лица директора школы. Каждое решение отражается в табеле проверок госинспекции труда.
+            </p>
+          </div>
+        </aside>
+
+        <!-- Main Case Card -->
+        <main class="case-content-panel" id="caseMainPanel">
+          <div class="document-header">
+            <div class="doc-meta">
+              <span class="doc-number" id="docNumber">ДЕЛО № 101/КД</span>
+              <h2 class="doc-type" id="docTitle">Заявление о приеме и совмещении должностей</h2>
+              <span class="doc-date" id="docDate">Вх. № 412 от 05.09.2026 г.</span>
+            </div>
+            <div class="doc-tags" id="docTags">
+              <span class="doc-tag">ст. 111 ТК РК</span>
+              <span class="doc-tag">ст. 26 ТК РК</span>
+            </div>
+          </div>
+
+          <!-- Document Inset (Handbook defining treatment 2) -->
+          <div class="document-body-box" id="docBodyBox">
+            <div class="doc-applicant" id="docApplicant">Заявитель: Ахметова Г.К., учитель физики высшей категории</div>
+            <div id="docFullText">
+              <!-- Content inserted by JS -->
+            </div>
+            <div class="doc-memo" id="docMemo">
+              <!-- Department commentary -->
+            </div>
+          </div>
+
+          <!-- Decision Options -->
+          <div class="decisions-section-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            <span>Выберите резолюцию руководителя:</span>
+          </div>
+
+          <div class="decisions-options-list" id="decisionOptionsContainer">
+            <!-- Options dynamically rendered -->
+          </div>
+
+          <div class="button-row">
+            <button class="btn btn--primary" id="btnSubmitResolution" onclick="submitCaseResolution()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Утвердить резолюцию директора
+            </button>
+            <button class="btn btn--secondary" id="btnResetCase" onclick="resetCurrentCase()" style="display: none;">
+              Изменить решение
+            </button>
+            <button class="btn btn--secondary" id="btnNextCase" onclick="goToNextCase()" style="display: none;">
+              Следующее дело &rarr;
+            </button>
+          </div>
+
+          <!-- Feedback Verdict Section -->
+          <div id="caseFeedbackContainer" style="display: none;">
+            <!-- Rendered after resolution -->
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- TAB 2: CALCULATORS & LIMIT AUDITOR -->
+    <div id="viewCalc" class="tab-view">
+      <div style="margin-bottom: var(--space-lg);">
+        <h2 style="font-family: var(--font-headline); font-weight: 800; font-size: var(--headline-size); margin: 0 0 var(--space-xs) 0;">
+          Калькулятор трудовых норм, гарантий и ограничений
+        </h2>
+        <p style="color: var(--on-surface-variant); margin: 0; font-size: var(--body-size);">
+          Инструмент экспресс-проверки соблюдения предельных нормативов Трудового кодекса РК при составлении приказов, табелей и графиков сменности.
+        </p>
+      </div>
+
+      <div class="calc-container">
+        <!-- Calc 1: Сверхурочные и ночные работы -->
+        <div class="calc-card">
+          <div class="calc-title">1. Аудит сверхурочной работы (ст. 77, 78 ТК РК)</div>
+          <div class="calc-desc">Проверка допустимости привлечения, пределов часов и расчет минимальной оплаты по ст. 108 ТК РК.</div>
+
+          <div class="form-group">
+            <label class="form-label" for="calcOvertimeCategory">Категория привлекаемого работника:</label>
+            <select class="form-select" id="calcOvertimeCategory" onchange="runOvertimeAudit()">
+              <option value="regular">Штатный учитель / специалист (без ограничений)</option>
+              <option value="pregnant">Беременная женщина (со справкой о беременности)</option>
+              <option value="disabled">Работник с инвалидностью (I, II или III группы)</option>
+              <option value="minor">Работник до 18 лет</option>
+              <option value="child_under_7">Женщина с ребенком до 7 лет (требуется согласие)</option>
+            </select>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm);">
+            <div class="form-group">
+              <label class="form-label" for="calcOvertimeDayHours">Часов в сутки:</label>
+              <input type="number" class="form-input" id="calcOvertimeDayHours" value="2" min="1" max="10" oninput="runOvertimeAudit()">
+              <span class="form-hint">Норма: не более 2 ч/сутки (ст. 78)</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="calcOvertimeMonthHours">Часов в месяц:</label>
+              <input type="number" class="form-input" id="calcOvertimeMonthHours" value="10" min="1" max="40" oninput="runOvertimeAudit()">
+              <span class="form-hint">Норма: не более 12 ч/мес</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="calcBaseSalary">Должностной оклад работника (₸):</label>
+            <input type="number" class="form-input" id="calcBaseSalary" value="280000" step="5000" oninput="runOvertimeAudit()">
+          </div>
+
+          <div class="calc-result-panel" id="overtimeResultPanel">
+            <div class="kpi-label" id="overtimeStatusLabel">СТАТУС СОГЛАСОВАНИЯ</div>
+            <div class="calc-result-num" id="overtimePayVal">6 562 ₸</div>
+            <div class="calc-result-note" id="overtimeAuditNote">Привлечение правомерно. Мин. оплата в 1,5-кратном размере дневной (часовой) ставки.</div>
+          </div>
+        </div>
+
+        <!-- Calc 2: Аудит отпуска и отзыва -->
+        <div class="calc-card">
+          <div class="calc-title">2. Аудит отзыва из отпуска (ст. 88, 92, 95 ТК РК)</div>
+          <div class="calc-desc">Проверка запретов на отзыв, соблюдения 14-дневной неделимой части и прав педагога.</div>
+
+          <div class="form-group">
+            <label class="form-label" for="calcLeaveStaffType">Должность работника:</label>
+            <select class="form-select" id="calcLeaveStaffType" onchange="runLeaveAudit()">
+              <option value="pedagogue">Педагог (основной отпуск 56 дней, ст. 12 Закона)</option>
+              <option value="admin">Административно-технический персонал (24 дня, ст. 88)</option>
+              <option value="pregnant_teacher">Беременная учительница (любой срок)</option>
+              <option value="harmful_tech">Работник на тяжелых/вредных работах (кочегар, дезинфектор)</option>
+            </select>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm);">
+            <div class="form-group">
+              <label class="form-label" for="calcLeaveDaysUsed">Использовано дней:</label>
+              <input type="number" class="form-input" id="calcLeaveDaysUsed" value="18" min="1" max="56" oninput="runLeaveAudit()">
+              <span class="form-hint">Минимум 1 часть &ge; 14 дней</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="calcRecallDays">Дней отзыва:</label>
+              <input type="number" class="form-input" id="calcRecallDays" value="10" min="1" max="40" oninput="runLeaveAudit()">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="calcRecallConsent">Наличие письменного согласия работника:</label>
+            <select class="form-select" id="calcRecallConsent" onchange="runLeaveAudit()">
+              <option value="yes">Да, получено личное письменное заявление</option>
+              <option value="no">Нет, приказ издан в одностороннем порядке</option>
+            </select>
+          </div>
+
+          <div class="calc-result-panel" id="leaveResultPanel">
+            <div class="kpi-label" id="leaveStatusLabel">СТАТУС ОТЗЫВА</div>
+            <div class="calc-result-num" id="leaveRemainingDays">28 дней</div>
+            <div class="calc-result-note" id="leaveAuditNote">Отзыв допускается только по производственной необходимости и с согласия. Неделимая часть 14 дней соблюдена.</div>
+          </div>
+        </div>
+
+        <!-- Calc 3: Неполное время и нагрузка -->
+        <div class="calc-card">
+          <div class="calc-title">3. Неполное время и тарификация (ст. 70 ТК РК)</div>
+          <div class="calc-desc">Расчет оплаты при неполной неделе и проверка социальных гарантий работника.</div>
+
+          <div class="form-group">
+            <label class="form-label" for="calcPartCategory">Основание заявления работника:</label>
+            <select class="form-select" id="calcPartCategory" onchange="runPartTimeAudit()">
+              <option value="pregnant">Беременная женщина (ст. 70 п. 3 — ОБЯЗАТЕЛЬНО)</option>
+              <option value="child_under_3">Родитель ребенка до 3 лет (ст. 70 п. 3 — ОБЯЗАТЕЛЬНО)</option>
+              <option value="sick_family">Уход за больным членом семьи по медзаключению (ОБЯЗАТЕЛЬНО)</option>
+              <option value="general">Обычный работник (по соглашению сторон)</option>
+            </select>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm);">
+            <div class="form-group">
+              <label class="form-label" for="calcPartHoursWeek">Недельная нагрузка (ч):</label>
+              <input type="number" class="form-input" id="calcPartHoursWeek" value="12" min="4" max="16" oninput="runPartTimeAudit()">
+              <span class="form-hint">Базовая ставка педагога: 16 ч</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="calcPartBaseSalary">Оклад на полную ставку (₸):</label>
+              <input type="number" class="form-input" id="calcPartBaseSalary" value="260000" step="5000" oninput="runPartTimeAudit()">
+            </div>
+          </div>
+
+          <div class="calc-result-panel" id="partTimeResultPanel">
+            <div class="kpi-label">НАЧИСЛЕНИЕ И ГАРАНТИИ</div>
+            <div class="calc-result-num" id="partTimeSalaryVal">195 000 ₸</div>
+            <div class="calc-result-note" id="partTimeGuaranteeNote">Отпуск НЕ сокращается (56 дней). Обязанность директора удовлетворить заявление!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: LEGAL NAVIGATOR & COAP -->
+    <div id="viewReference" class="tab-view">
+      <div style="margin-bottom: var(--space-lg);">
+        <h2 style="font-family: var(--font-headline); font-weight: 800; font-size: var(--headline-size); margin: 0 0 var(--space-xs) 0;">
+          Правовой навигатор первого дня: ТК РК & КоАП РК
+        </h2>
+        <p style="color: var(--on-surface-variant); margin: 0; font-size: var(--body-size);">
+          Справочник ключевых статей трудового и административного законодательства, регламентирующих наем, рабочее время, отпуска и ответственность руководителя.
+        </p>
+      </div>
+
+      <div class="reference-search-bar">
+        <div class="search-input-box">
+          <input type="text" class="form-input" id="refSearchInput" placeholder="Поиск по статьям, терминам (напр. сверхурочные, беременная, штраф, совместительство)..." oninput="filterLegalArticles()">
+        </div>
+      </div>
+
+      <div class="filter-tags-row" id="legalFilterTags">
+        <button class="filter-chip active" onclick="setLegalCategory('all', this)">Все нормы (12)</button>
+        <button class="filter-chip" onclick="setLegalCategory('contract', this)">Трудовой договор и прием</button>
+        <button class="filter-chip" onclick="setLegalCategory('hours', this)">Рабочее время и сверхурочные</button>
+        <button class="filter-chip" onclick="setLegalCategory('vacation', this)">Отпуска и отдых</button>
+        <button class="filter-chip" onclick="setLegalCategory('fines', this)">Штрафы КоАП РК</button>
+      </div>
+
+      <div class="laws-table-wrap">
+        <table class="laws-table">
+          <thead>
+            <tr>
+              <th style="width: 140px;">Статья НПА</th>
+              <th style="width: 220px;">Институт / Тематика</th>
+              <th>Содержание нормы и правила применения</th>
+              <th style="width: 200px;">Риск нарушения (КоАП РК)</th>
+            </tr>
+          </thead>
+          <tbody id="legalTableBody">
+            <!-- Dynamically populated -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 4: AUDIT REPORT & CERTIFICATION RESULT -->
+    <div id="viewAudit" class="tab-view">
+      <div style="margin-bottom: var(--space-lg);">
+        <h2 style="font-family: var(--font-headline); font-weight: 800; font-size: var(--headline-size); margin: 0 0 var(--space-xs) 0;">
+          Протокол готовности руководителя к аттестации
+        </h2>
+        <p style="color: var(--on-surface-variant); margin: 0; font-size: var(--body-size);">
+          Итоговый аналитический срез управленческой правовой грамотности по материалам Дня 1 подготовки.
+        </p>
+      </div>
+
+      <div class="audit-grid">
+        <!-- Audit Summary -->
+        <div class="audit-card">
+          <h3 style="font-family: var(--font-headline); font-size: 1.125rem; font-weight: 800; margin: 0 0 var(--space-md) 0;">
+            Экспертная оценка решений директора
+          </h3>
+
+          <div class="score-circle-box" id="auditScoreBox">
+            <div class="score-big" id="auditScoreBig">100%</div>
+            <div>
+              <div style="font-weight: 800; font-size: 1.0625rem; color: var(--on-surface);" id="auditVerdictTitle">
+                Высший уровень правового комплаенса
+              </div>
+              <p class="score-details-p" id="auditVerdictDetails">
+                Все решения приняты в строгом соответствии с нормами ТК РК. Рисков персонального штрафа по КоАП не допущено.
+              </p>
+            </div>
+          </div>
+
+          <div class="competency-item">
+            <div class="comp-name-row">
+              <span>Прием на работу и совместительство (ст. 26, 32, 111)</span>
+              <span id="compScore1">100%</span>
+            </div>
+            <div class="comp-bar-bg"><div class="comp-bar-fill" id="compBar1" style="width: 100%;"></div></div>
+          </div>
+
+          <div class="competency-item">
+            <div class="comp-name-row">
+              <span>Режим неполного рабочего времени (ст. 70 ТК РК)</span>
+              <span id="compScore2">100%</span>
+            </div>
+            <div class="comp-bar-bg"><div class="comp-bar-fill" id="compBar2" style="width: 100%;"></div></div>
+          </div>
+
+          <div class="competency-item">
+            <div class="comp-name-row">
+              <span>Сверхурочные и охрана труда (ст. 77, 78 ТК РК)</span>
+              <span id="compScore3">100%</span>
+            </div>
+            <div class="comp-bar-bg"><div class="comp-bar-fill" id="compBar3" style="width: 100%;"></div></div>
+          </div>
+
+          <div class="competency-item">
+            <div class="comp-name-row">
+              <span>Предоставление и отзыв из отпуска (ст. 88, 95 ТК РК)</span>
+              <span id="compScore4">100%</span>
+            </div>
+            <div class="comp-bar-bg"><div class="comp-bar-fill" id="compBar4" style="width: 100%;"></div></div>
+          </div>
+
+          <div class="competency-item">
+            <div class="comp-name-row">
+              <span>Запреты при приеме и судимость (ст. 26 ТК РК, Закон о статусе)</span>
+              <span id="compScore5">100%</span>
+            </div>
+            <div class="comp-bar-bg"><div class="comp-bar-fill" id="compBar5" style="width: 100%;"></div></div>
+          </div>
+
+          <div class="button-row">
+            <button class="btn btn--primary" onclick="exportAuditReport()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Экспорт протокола аттестации (TXT)
+            </button>
+            <button class="btn btn--secondary" onclick="resetAllCases()">
+              Сбросить результаты и пройти заново
+            </button>
+          </div>
+        </div>
+
+        <!-- Protocol of Breaches -->
+        <div class="audit-card">
+          <h3 style="font-family: var(--font-headline); font-size: 1.125rem; font-weight: 800; margin: 0 0 var(--space-md) 0;">
+            Аудиторский журнал выявленных рисков
+          </h3>
+
+          <div id="auditLogContainer">
+            <div class="inset" style="background: var(--positive-container); border-left-color: var(--positive);">
+              <div style="font-weight: 800; color: var(--positive); margin-bottom: 4px;">НАРУШЕНИЙ НЕ ЗАФИКСИРОВАНО</div>
+              <p style="margin: 0; font-size: 0.875rem;">
+                Вы еще не допустили ни одной правовой коллизии. Продолжайте рассмотрение дел в папке входящих документов.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Handbook Footer -->
+    <footer class="handbook-footer">
+      <div>
+        <strong>Учебный тренажер руководителей образования</strong> &bull; Трудовой кодекс Республики Казахстан (с изменениями 2026 г.)
+      </div>
+      <div>
+        Расчет санкций основан на нормах ст. 86–90 КоАП РК (МРП = 3 932 ₸)
+      </div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       DATA STRUCTURES: CASES, LEGAL REFERENCE, ADMINISTRATIVE FINES
+       ========================================================================= */
+
+    const MRP_VALUE = 3932; // МРП РК
+
+    const CASES_DATA = [
+      {
+        id: "case1",
+        num: "ДЕЛО № 101/КД",
+        category: "Совместительство и совмещение",
+        title: "Заявление о приеме и совмещении должностей",
+        date: "05 сентября 2026 г.",
+        applicant: "Ахметова Гульнар Касымовна, учитель физики высшей категории (нагрузка 16 часов)",
+        text: `«В связи с наличием в штатном расписании школы вакантной должности лаборанта кабинета физики (0,5 ставки, 20 часов в неделю) прошу разрешить мне выполнять работу лаборанта в течение моего основного рабочего дня учителя физики с начислением соответствующей доплаты».
+        
+        Одновременно поступило заявление от Серикова Д.А., учителя физики соседней средней школы: «Прошу принять меня в вашу школу по совместительству на 0,5 ставки лаборанта физики в вечернее время (с 17:00 до 20:00)». К заявлению Сериков приложил только копию удостоверения личности и диплом.`,
+        memo: "Заместитель директора по УР докладывает: лаборант нужен срочно перед началом практических работ, но учителя часто путают совмещение должностей и работу по совместительству.",
+        tags: ["ст. 111 ТК РК", "ст. 32 ТК РК", "ст. 26 ТК РК"],
+        competencyIdx: 0,
+        options: [
+          {
+            id: "opt1",
+            title: "Вариант А: Оформить Ахметовой совмещение должностей в учебное время, а Серикову отказать",
+            desc: "Издать приказ об установлении Ахметовой доплаты за совмещение должности лаборанта прямо во время проведения ею уроков физики. Серикова не принимать, ссылаясь на то, что внешние совместители создают путаницу в табеле.",
+            isCorrect: false,
+            verdictType: "error",
+            penaltyArticle: "ст. 87 КоАП РК (Нарушение требований по оплате труда)",
+            fineMRP: 30,
+            analysis: `По ст. 111 п. 1 ТК РК совмещение должностей осуществляется без освобождения от основной работы, однако выполнение функций лаборанта (подготовка реактивов, приборов) непосредственно во время проведения уроков невозможно без ущерба учебному процессу. Кроме того, необоснованный отказ Серикову без разъяснения перечня документов нарушает принцип равенства возможностей (ст. 25 ТК РК).`,
+            recommendation: "Нельзя оплачивать полноценную ставку лаборанта внутри астрономического часа урока. Дополнительные обязанности лаборанта должны выполняться в свободное от преподавания время либо оформляться как внутреннее совместительство."
+          },
+          {
+            id: "opt2",
+            title: "Вариант Б: Принять Серикова без справки с основной работы, а Ахметовой запретить подработку",
+            desc: "Заключить с Сериковым трудовой договор по совместительству на 0,5 ставки лаборанта сразу на основе диплома. Ахметовой отказать, заявив, что закон запрещает учителю вести что-либо свыше 16 часов.",
+            isCorrect: false,
+            verdictType: "error",
+            penaltyArticle: "ст. 86 КоАП РК (Нарушение порядка заключения трудового договора)",
+            fineMRP: 30,
+            analysis: `Грубейшее процессуальное нарушение! Согласно пункту 4 статьи 32 ТК РК: «Для заключения трудового договора о работе по совместительству с другим работодателем работник представляет справку о характере и условиях труда по основному месту работы (место работы, должность, условия труда)». Без этой справки работодатель не имеет права допускать внешнего совместителя к работе (необходимо убедиться в отсутствии вредных условий и запретов по ст. 26 ТК РК).`,
+            recommendation: "Работодатель обязан затребовать у Серикова справку с основного места работы. До ее предоставления трудовой договор по совместительству заключать запрещено."
+          },
+          {
+            id: "opt3",
+            title: "Вариант В: Законная резолюция: Оформить внутреннее совмещение Ахметовой (вне уроков) и запросить справку у Серикова",
+            desc: "1) Заключить с Ахметовой письменное допсоглашение о совмещении должности лаборанта с доплатой за счет экономии фонда (ст. 111 ТК РК), определив график подготовки кабинета до/после уроков; 2) Серикову направить письменный запрос о предоставлении обязательной справки с основного места работы о характере и условиях труда согласно ст. 32 п. 4 ТК РК для последующего рассмотрения вопроса о внешнем совместительстве.",
+            isCorrect: true,
+            verdictType: "success",
+            penaltyArticle: "Состав правонарушения отсутствует",
+            fineMRP: 0,
+            analysis: `Идеальное решение компетентного директора! 
+            1. В соответствии со ст. 111 ТК РК работнику, выполняющему в той же организации дополнительную работу по другой должности без освобождения от основной работы, производится доплата по соглашению сторон. Обязанности разведены во времени с преподаванием.
+            2. В отношении Серикова в точности соблюдено императивное требование п. 4 ст. 32 ТК РК о необходимости подтверждения условий по основному месту работы (исключение вредных факторов по ст. 26 п. 2 пп. 5).`,
+            recommendation: "Издайте приказ о поручении дополнительной работы в порядке ст. 111 ТК РК с согласия работника, подписав дополнительное соглашение с фиксированным размером доплаты."
+          }
+        ]
+      },
+      {
+        id: "case2",
+        num: "ДЕЛО № 102/КД",
+        category: "Неполное рабочее время",
+        title: "Заявление о сокращении графика беременной учительнице",
+        date: "12 октября 2026 г.",
+        applicant: "Ибраева Асель Сериковна, учитель английского языка (беременность 14 недель)",
+        text: `«В связи с состоянием здоровья, подтвержденным прилагаемой справкой врачебной консультационной комиссии поликлиники № 4 о беременности (срок 14 недель), прошу установить мне режим неполного рабочего времени: 4-дневную рабочую неделю (понедельник–четверг) с учебной нагрузкой 12 часов в неделю вместо 16 часов».
+        
+        Заместитель по учебной части возражает: «Если мы урежем ей часы, у нас сорвется сквозное расписание по параллели 7-х классов. А если и урезать, то предупредите ее: отпуск летом у нее будет не 56 календарных дней, а пропорционально меньше — 42 дня, потому что она не полностью работает учебный год! Предлагаю отказать или отправить ее в отпуск без сохранения зарплаты».`,
+        memo: "В школе не хватает преподавателей английского языка, завуч опасается нехватки часов.",
+        tags: ["ст. 70 ТК РК", "ст. 88 ТК РК", "ст. 90 КоАП РК"],
+        competencyIdx: 1,
+        options: [
+          {
+            id: "opt1",
+            title: "Вариант А: Отказать в заявлении, сославшись на производственную необходимость и срыв учебного плана",
+            desc: "Наложить резолюцию: «Отказать в связи с невозможностью изменения тарификационного плана и отсутствием замещающего педагога. Предложить оформить больничный лист либо отпуск без сохранения заработной платы по ст. 97 ТК РК».",
+            isCorrect: false,
+            verdictType: "error",
+            penaltyArticle: "ст. 90 КоАП РК (Дискриминация в сфере труда / нарушение трудовых прав беременных)",
+            fineMRP: 30,
+            analysis: `Прямое и грубейшее нарушение трудового законодательства!
+            Согласно пункту 3 статьи 70 ТК РК: «Работодатель по письменному заявлению беременной женщины... ОБЯЗАН установить ей режим неполного рабочего времени».
+            Установление данного режима для беременной женщины — это императивная обязанность работодателя, а не его право или предмет усмотрения! Ссылки на нехватку кадров или производственную необходимость юридически ничтожны.`,
+            recommendation: "При наличии медицинской справки о беременности директор обязан издать приказ о неполном рабочем времени с даты, указанной в заявлении."
+          },
+          {
+            id: "opt2",
+            title: "Вариант Б: Согласиться на 4-дневную неделю, но в приказе сократить длительность летнего отпуска",
+            desc: "Издать приказ о переводе на 12 часов и 4 дня в неделю, но указать пункт: «В связи с работой на условиях неполного рабочего времени продолжительность ежегодного оплачиваемого трудового отпуска в текущем рабочем году сократить пропорционально до 42 календарных дней».",
+            isCorrect: false,
+            verdictType: "error",
+            penaltyArticle: "ст. 88 КоАП РК (Нарушение порядка предоставления трудовых отпусков)",
+            fineMRP: 20,
+            analysis: `Грубейшая правовая ошибка руководителей!
+            Согласно пункту 2 статьи 70 ТК РК: «Работа на условиях неполного рабочего времени НЕ ВЛЕЧЕТ для работника ограничений в продолжительности оплачиваемого ежегодного трудового отпуска, исчисления трудового стажа и других прав в сфере труда, установленных настоящим Кодексом».
+            Педагог сохраняет полное право на 56 календарных дней оплачиваемого трудового отпуска (ст. 12 Закона РК «О статусе педагога»)! Сокращение дней отпуска признается незаконным ухудшением положения работника (ст. 10 ТК РК).`,
+            recommendation: "Никакие формулы пропорционального уменьшения дней отпуска при неполном рабочем времени не применяются. Оплачиваются все 56 календарных дней отпуска (из расчета фактически начисленной средней зарплаты)."
+          },
+          {
+            id: "opt3",
+            title: "Вариант В: Законная резолюция: Издать приказ о режиме неполного времени с сохранением полного отпуска 56 дней",
+            desc: "Удовлетворить заявление в полном объеме: издать приказ об установлении 4-дневной недели и 12-часовой нагрузки с оплатой пропорционально отработанному времени (ст. 70, 106 ТК РК), заключить допсоглашение к ТД. Подтвердить сохранение гарантии отпуска 56 календарных дней. Перераспределить 4 часа английского языка другому учителю через доплату за замещение.",
+            isCorrect: true,
+            verdictType: "success",
+            penaltyArticle: "Состав правонарушения отсутствует",
+            fineMRP: 0,
+            analysis: `Безупречное управленческое решение:
+            1. В точности исполнена императивная норма ст. 70 п. 3 ТК РК (обязанность работодателя).
+            2. Не нарушена норма ст. 70 п. 2 ТК РК: трудовой отпуск сохраняется в объеме 56 календарных дней, стаж идет в полном объеме.
+            3. Оплата труда корректно скорректирована в допсоглашении за фактически отработанное время (ст. 106 ТК РК).`,
+            recommendation: "Заключите дополнительное соглашение к трудовому договору с указанием нового графика (пн-чт), 12 часов в неделю и порядка оплаты, а оставшиеся часы передайте на замещение по ст. 111 ТК РК."
+          }
+        ]
+      },
+      {
+        id: "case3",
+        num: "ДЕЛО № 103/КД",
+        category: "Сверхурочные работы и дежурства",
+        title: "Служебная записка о подготовке к аттестации школы в выходные",
+        date: "19 ноября 2026 г.",
+        applicant: "Заместитель директора по административно-хозяйственной части (АХЧ) и зав. канцелярией",
+        text: `«В связи с внеплановым визитом комиссии Департамента по обеспечению качества в сфере образования в понедельник утром, необходимо в пятницу продлить рабочий день для всех ответственных сотрудников до 22:00 (на 4 часа сверхурочно), а в субботу организовать генеральную подготовку архива и противопожарного инвентаря силами следующих работников:
+        1. Сторож-дворник Каримов Т.С. (имеет инвалидность II группы по зрению);
+        2. Учитель начальных классов Берекетова Н. (беременность 20 недель);
+        3. Лаборант химического кабинета Даутов Е. (17 лет).
+        
+        Сотрудники устно согласны поработать за отгулы в период каникул, оплату производить не планируется в связи с отсутствием средств по фонду оплаты труда».`,
+        memo: "Директор хочет подписать распоряжение немедленно, чтобы успеть опечатать кабинеты.",
+        tags: ["ст. 77 ТК РК", "ст. 78 ТК РК", "ст. 108 ТК РК", "ст. 89 КоАП РК"],
+        competencyIdx: 2,
+        options: [
+          {
+            id: "opt1",
+            title: "Вариант А: Подписать распоряжение: привлечь всех троих на 4 часа и в субботу за отгулы",
+            desc: "Утвердить график сверхурочных работ и дежурства в субботу для Каримова (инвалид II гр.), Берекетовой (беременная) и Даутова (17 лет) на основании их устного согласия без дополнительной оплаты, предоставив отгулы в дни осенних каникул.",
+            isCorrect: false,
+            verdictType: "error",
+            penaltyArticle: "ст. 89 КоАП РК (Незаконное привлечение к сверхурочным работам) + ст. 87 КоАП РК",
+            fineMRP: 40,
+            analysis: `Массивный букет грубейших правонарушений:
+            1. Согласно п. 3 ст. 77 ТК РК к сверхурочной работе КАТЕГОРИЧЕСКИ НЕ ДОПУСКАЮТСЯ:
+               • беременные женщины;
+               • лица, не достигшие 18 лет;
+               • лица с инвалидностью!
+            Даже при наличии их личного письменного согласия привлечение этих категорий образует состав правонарушения по ст. 89 КоАП РК (штраф 40 МРП)!
+            2. Лимит сверхурочных (ст. 78 п. 1 ТК РК) — НЕ БОЛЕЕ 2 часов в сутки! Привлечение на 4 часа в день противозаконно.
+            3. Подготовка к проверке комиссии НЕ является ликвидацией ЧС (ст. 77 п. 2), поэтому требуется строго письменное согласие правомочных лиц и обязательная оплата не ниже 1,5 размера либо оформление часов отдыха по соглашению сторон (ст. 108 ТК РК).`,
+            recommendation: "Ни при каких обстоятельствах не включайте в графики сверхурочных беременных, несовершеннолетних и лиц с инвалидностью. Это прямо запрещено законом."
+          },
+          {
+            id: "opt2",
+            title: "Вариант Б: Исключить только беременную, а инвалида II группы и 17-летнего допустить с расписками",
+            desc: "Берекетову отпустить домой, а Каримова (инвалид II гр.) и Даутова (17 лет) привлечь на 2 часа сверхурочно, взяв с них письменные расписки о том, что они не имеют претензий к школе.",
+            isCorrect: false,
+            verdictType: "error",
+            penaltyArticle: "ст. 89 КоАП РК (Привлечение запрещенных категорий к сверхурочной работе)",
+            fineMRP: 40,
+            analysis: `Позиция юридически ничтожна!
+            Пункт 3 статьи 77 ТК РК содержит абсолютный запрет: расписки и заявления несовершеннолетних (до 18 лет) и лиц с инвалидностью не имеют юридической силы при допуске к сверхурочным работам. Более того, для инвалидов I и II групп установлена сокращенная продолжительность рабочей недели (не более 36 часов, ст. 69 ТК РК). Штраф инспектора труда составит 40 МРП.`,
+            recommendation: "Закон защищает здоровье уязвимых категорий работников императивным запретом, который нельзя обойти никакими заявлениями."
+          },
+          {
+            id: "opt3",
+            title: "Вариант В: Законная резолюция: Категорически исключить льготные категории, привлечь штатных сотрудников с соблюдением лимитов",
+            desc: "Издать письменный приказ: 1) Категорически запретить привлечение к сверхурочным работам Берекетовой (беременность), Даутова (несовершеннолетний) и Каримова (инвалидность); 2) Для подготовки привлечь совершеннолетних штатных сотрудников БЕЗ медицинских противопоказаний ТОЛЬКО с их предварительного письменного согласия; 3) Ограничить сверхурочную работу пределом до 2 часов в сутки (ст. 78 ТК РК) с гарантированной оплатой не ниже 1,5 размера по ст. 108 ТК РК (либо предоставлением часов отдыха по выбору работника).",
+            isCorrect: true,
+            verdictType: "success",
+            penaltyArticle: "Состав правонарушения отсутствует",
+            fineMRP: 0,
+            analysis: `Образцовое исполнение требований охраны труда:
+            1. В точности соблюдены запреты ст. 77 п. 3 ТК РК в отношении беременных, несовершеннолетних и лиц с инвалидностью.
+            2. Соблюден суточный максимум (не более 2 часов в сутки, ст. 78 ТК РК).
+            3. Обеспечены нормы оплаты ст. 108 ТК РК (полуторная оплата или 1:1 часы отдыха с фиксацией в табеле учета рабочего времени по ст. 79 ТК РК).`,
+            recommendation: "Всегда ведите табель учета сверхурочных часов. Общая сумма сверхурочных не должна превышать 12 часов в месяц и 120 часов в год на работника."
+          }
+        ]
+      },
+      {
+        id: "case4",
+        num: "ДЕЛО № 104/КД",
+        category: "Отпуска и отзыв",
+        title: "Докладная записка об аварии в пищеблоке и отзыве работников из отпуска",
+        date: "20 июля 2026 г.",
+        applicant: "Инженер по технике безопасности и завхоз школы",
+        text: `«В период летних каникул (20 июля) в результате прорыва магистральной трубы горячего водоснабжения затопило склад пищеблока и электрощитовую. Требуется срочная ликвидация последствий, сушка оборудования и составление дефектного акта.
+        
+        Находится в очередном оплачиваемом отпуске (с 1 июля по 15 августа):
+        1. Заведующий хозяйством Омаров Б.К. (отгулял 20 дней из 24 положенных);
+        2. Учитель биологии Нуртазина М. (беременность 16 недель, ответственная за сохранение биологических культур и оранжереи школы).
+        
+        Завхоз Омаров заявил: «Я нахожусь в санатории в Боровом, приехать не могу и согласия на отзыв не дам».
+        Предлагается: издать приказ о принудительном отзыве Омарова из отпуска без его согласия в связи с чрезвычайной ситуацией, а также отозвать Нуртазину на 5 дней для спасения оранжереи».`,
+        memo: "Директор считает, что авария трубы позволяет отозвать любого работника в приказном порядке.",
+        tags: ["ст. 95 ТК РК", "ст. 92 ТК РК", "ст. 88 КоАП РК"],
+        competencyIdx: 3,
+        options: [
+          {
+            id: "opt1",
+            title: "Вариант А: Издать приказ о принудительном отзыве обоих сотрудников со ссылкой на аварию",
+            desc: "Оформить приказ об отзыве из отпуска Омарова (завхоза) и Нуртазиной (учителя), указав: в связи с аварией согласие работников не требуется, неявка на работу будет расценена как прогул и дисциплинарный проступок по ст. 64 ТК РК.",
+            isCorrect: false,
+            verdictType: "error",
+            penaltyArticle: "ст. 88 КоАП РК (Нарушение порядка предоставления и непредоставление трудового отпуска)",
+            fineMRP: 20,
+            analysis: `Двойное грубейшее нарушение закона!
+            1. Пункт 1 статьи 95 ТК РК гласит: «Оплачиваемый ежегодный трудовой отпуск может быть прерван работодателем в случае производственной необходимости ТОЛЬКО С ПИСЬМЕННОГО СОГЛАСИЯ работника». Принудительный отзыв без согласия незаконен даже при аварии! Отказ работника от выхода из отпуска НЕ является нарушением трудовой дисциплины.
+            2. Пункт 4 статьи 95 ТК РК устанавливает прямой императивный запрет: «НЕ ДОПУСКАЕТСЯ отзыв из оплачиваемого ежегодного трудового отпуска работника, не достигшего восемнадцатилетнего возраста, БЕРЕМЕННЫХ ЖЕНЩИН...». Отзыв Нуртазиной не допускается ни при каких обстоятельствах!`,
+            recommendation: "Никогда не угрожайте увольнением за отказ выйти из отпуска. Это грубейшее нарушение, влекущее штраф инспекции и признание приказа незаконным."
+          },
+          {
+            id: "opt2",
+            title: "Вариант Б: Завхоза не трогать, но Нуртазину обязать выйти на 3 дня, так как она рядом",
+            desc: "Посчитать, что раз завхоз далеко, трогать его не стоит, а Нуртазину вызвать на работу без оформления приказа, пообещав «добавить дни к осенним каникулам неофициально».",
+            isCorrect: false,
+            verdictType: "error",
+            penaltyArticle: "ст. 88 КоАП РК + ст. 86 КоАП РК (Фактический допуск без надлежащего оформления)",
+            fineMRP: 30,
+            analysis: `Попытка «неофициального» вызова беременной работницы из отпуска прямо нарушает ст. 95 п. 4 ТК РК и ст. 33 п. 3 ТК РК. Если с беременной учительницей во время ликвидации аварии произойдет несчастный случай, директор понесет персональную уголовную и административную ответственность!`,
+            recommendation: "Беременную женщину нельзя привлекать к работе в период ее законного трудового отпуска."
+          },
+          {
+            id: "opt3",
+            title: "Вариант В: Законная резолюция: Запретить отзыв беременной, запросить согласие завхоза, задействовать аварийную службу",
+            desc: "1) Категорически запретить отзыв из отпуска Нуртазиной (императивный запрет ст. 95 п. 4 ТК РК); 2) Принять к сведению отказ завхоза Омарова (ст. 95 п. 1 ТК РК гарантирует право отказаться); 3) Заключить срочный гражданско-правовой договор со специализированной аварийной службой либо привлечь дежурный технический персонал, находящийся на смене; 4) В случае если бы Омаров дал согласие, обеспечить соблюдение 14-дневной неделимой части отпуска (ст. 92 п. 3 ТК РК) и выплатить компенсацию по его выбору.",
+            isCorrect: true,
+            verdictType: "success",
+            penaltyArticle: "Состав правонарушения отсутствует",
+            fineMRP: 0,
+            analysis: `Грамотное решение опытного управленца:
+            1. В отношении беременной работницы исполнен категорический запрет п. 4 ст. 95 ТК РК.
+            2. Полностью уважено право работника на отдых: по закону работник имеет полное право не соглашаться на отзыв (ст. 95 п. 1).
+            3. Производственная проблема решается штатным привлечением аварийных служб без создания правовых рисков для школы.`,
+            recommendation: "При отзыве (если согласие получено) неиспользованная часть отпуска предоставляется в текущем рабочем году, присоединяется к следующему году либо за нее выплачивается компенсация (ст. 95 п. 3 ТК РК)."
+          }
+        ]
+      },
+      {
+        id: "case5",
+        num: "ДЕЛО № 105/КД",
+        category: "Прием на работу и ограничения",
+        title: "Личное дело кандидата на должность учителя математики",
+        date: "28 августа 2026 г.",
+        applicant: "Отдел кадров школы (досье кандидата Бекова Т.А.)",
+        text: `«На вакантную должность учителя математики 8–11 классов претендует гражданин Беков Т.А., стаж педагогической работы 6 лет. Все профессиональные документы в порядке (диплом с отличием, сертификат педагога-исследователя).
+        
+        Однако в представленной справке о наличии/отсутствии судимости из Комитета по правовой статистике и специальным учетам ГП РК указано:
+        "В 2017 году привлекался к уголовной ответственности по ст. 106 УК РК (Умышленное причинение тяжкого вреда здоровью). Судимость погашена в 2021 году в связи с истечением срока".
+        
+        Кандидат заявляет: "Судимость юридически аннулирована и погашена 5 лет назад. Согласно закону я считаюсь несудимым, отказ в приеме на работу будет дискриминацией!". Заместитель директора предлагает: "Принять Бекова с испытательным сроком 6 месяцев — если проявит себя агрессивно, сразу уволим по ст. 37 ТК РК"».`,
+        memo: "В школе острая нехватка преподавателей математики перед 1 сентября.",
+        tags: ["ст. 26 ТК РК", "ст. 36 ТК РК", "Закон о статусе педагога", "ст. 86 КоАП РК"],
+        competencyIdx: 4,
+        options: [
+          {
+            id: "opt1",
+            title: "Вариант А: Принять Бекова с испытательным сроком 6 месяцев для подстраховки",
+            desc: "Заключить трудовой договор с условием максимального испытательного срока 6 месяцев. Мотивировать тем, что погашенная судимость формально снимает все ограничения, а долгий испытательный срок защитит школу.",
+            isCorrect: false,
+            verdictType: "error",
+            penaltyArticle: "ст. 86 КоАП РК + ст. 26 ТК РК (Незаконный допуск лица с уголовным прошлым к детям)",
+            fineMRP: 30,
+            analysis: `Катастрофическая ошибка, влекущая немедленное расторжение договора по ст. 60 ТК РК и представление прокуратуры!
+            1. Согласно подпункту 3 пункта 2 статьи 26 ТК РК (а также ст. 11 Закона РК «О статусе педагога» и ст. 45 Закона «Об образовании»):
+            «К педагогической деятельности в организациях образования с участием несовершеннолетних НЕ ДОПУСКАЮТСЯ лица, имеющие ИЛИ ИМЕВШИЕ СУДИМОСТЬ, подвергающиеся или подвергавшиеся уголовному преследованию... за уголовные правонарушения: убийство, УМЫШЛЕННОЕ ПРИЧИНЕНИЕ ВРЕДА ЗДОРОВЬЮ, против половой неприкосновенности и т.д.».
+            Запрет носит ПОЖИЗНЕННЫЙ характер! Факт погашения судимости значения не имеет!
+            2. По испытательному сроку (ст. 36 ТК РК): для рядового педагога испытательный срок не может превышать 3 месяцев (до 6 месяцев — только для руководителей организаций, их заместителей и главных бухгалтеров).`,
+            recommendation: "Прием кандидата с судимостью за причинение вреда здоровью в школу категорически незаконен. Трудовой договор с таким лицом подлежит прекращению по ст. 60 ТК РК как заключенный в нарушение запретов."
+          },
+          {
+            id: "opt2",
+            title: "Вариант Б: Принять Бекова только лаборантом или завхозом без права входа в классы",
+            desc: "Отказать в должности учителя, но заключить трудовой договор на должность лаборанта математики или сторожа, полагая, что запрет ст. 26 ТК РК распространяется только на тех, кто непосредственно ведет уроки.",
+            isCorrect: false,
+            verdictType: "error",
+            penaltyArticle: "ст. 26 ТК РК (Нарушение ограничений на допуск в организации образования)",
+            fineMRP: 30,
+            analysis: `Норма ст. 26 п. 2 пп. 3 ТК РК прямо формулирует запрет для всей организации:
+            «...в организации в сфере образования, воспитания и развития, отдыха и оздоровления, физической культуры и спорта С УЧАСТИЕМ НЕСОВЕРШЕННОЛЕТНИХ не допускаются лица, имеющие или имевшие судимость за умышленное причинение вреда здоровью...».
+            Запрет касается ВСЕХ работников организации образования (включая технический, административный и вспомогательный персонал), где обучаются несовершеннолетние дети!`,
+            recommendation: "Нельзя принимать таких лиц ни на какие штатные должности в среднюю общеобразовательную школу."
+          },
+          {
+            id: "opt3",
+            title: "Вариант В: Законная резолюция: Оформить мотивированный отказ в приеме на работу со ссылкой на ст. 26 ТК РК",
+            desc: "Направить Бекову официальное письменное уведомление с мотивированным отказом в заключении трудового договора на основании подпункта 3 пункта 2 статьи 26 ТК РК, пункта 1 статьи 11 Закона РК «О статусе педагога» в связи с наличием в прошлом уголовного преследования за умышленное причинение вреда здоровью. Разъяснить, что данное ограничение обусловлено специальной заботой государства о защите жизни и безопасности несовершеннолетних (ст. 6 п. 3, ст. 25 п. 2 ТК РК) и не является дискриминацией.",
+            isCorrect: true,
+            verdictType: "success",
+            penaltyArticle: "Состав правонарушения отсутствует",
+            fineMRP: 0,
+            analysis: `Единственно законное и мудрое решение руководителя!
+            1. Строго соблюден пожизненный запрет на допуск к несовершеннолетним лиц с уголовным прошлым по насильственным преступлениям (ст. 26 п. 2 пп. 3 ТК РК, ст. 11 Закона о статусе педагога).
+            2. Письменный мотивированный отказ оформлен в полном соответствии с требованиями ст. 25 п. 2 ТК РК.
+            3. По ст. 6 п. 3 ТК РК установленные законом ограничения для защиты детей не признаются дискриминацией. Руководитель полностью защитил безопасность учеников и школы.`,
+            recommendation: "Всегда требуйте справку о судимости до подписания трудового договора (ст. 32 ТК РК) и внимательно проверяйте графу о прекращенных или погашенных делах по насильственным статьям."
+          }
+        ]
+      }
+    ];
+
+    const LEGAL_ARTICLES = [
+      {
+        article: "ст. 26 ТК РК",
+        category: "contract",
+        theme: "Запреты и ограничения на трудоустройство",
+        content: "Запрет приема в организации образования с участием несовершеннолетних лиц, имеющих ИЛИ ИМЕВШИХ судимость за убийство, умышленный вред здоровью, половую неприкосновенность (пожизненный запрет!). Запрет работы по совместительству до 18 лет и на тяжелых/вредных работах.",
+        penalty: "ст. 86 КоАП (штраф 30 МРП) + немедленное расторжение по ст. 60 ТК РК"
+      },
+      {
+        article: "ст. 32 ТК РК",
+        category: "contract",
+        theme: "Документы при приеме и совместительстве",
+        content: "Исчерпывающий перечень документов. Для внешнего совместительства работник ОБЯЗАН представить справку о характере и условиях труда по основному месту работы (п. 4). Запрет требовать непредусмотренные документы (п. 6).",
+        penalty: "ст. 86 КоАП (штраф 30 МРП)"
+      },
+      {
+        article: "ст. 36 ТК РК",
+        category: "contract",
+        theme: "Испытательный срок",
+        content: "Устанавливается до 3 месяцев для рядовых работников. Срок до 6 месяцев разрешен ТОЛЬКО для руководителей организаций, их заместителей и главных бухгалтеров.",
+        penalty: "Признание условия договора недействительным (ст. 10 ТК РК)"
+      },
+      {
+        article: "ст. 68 ТК РК",
+        category: "hours",
+        theme: "Нормальная продолжительность рабочего времени",
+        content: "Нормальная продолжительность — не более 40 часов в неделю. Для педагогов нормативная недельная учебная нагрузка устанавливается отдельным законом (16 ч в средних школах, 24 ч в детсадах).",
+        penalty: "ст. 89 КоАП (штраф 40 МРП)"
+      },
+      {
+        article: "ст. 69 ТК РК",
+        category: "hours",
+        theme: "Сокращенная продолжительность рабочего времени",
+        content: "Для работников 14–16 лет — не более 24 часов в неделю; 16–18 лет — не более 36 часов; для инвалидов I и II групп — не более 36 часов в неделю; во вредных условиях — не более 36 часов.",
+        penalty: "ст. 89 КоАП (штраф 40 МРП)"
+      },
+      {
+        article: "ст. 70 ТК РК",
+        category: "hours",
+        theme: "Неполное рабочее время",
+        content: "Работодатель ОБЯЗАН установить неполное время по письменному заявлению: 1) беременной женщины; 2) родителя ребенка до 3 лет; 3) лица, ухаживающего за больным родственником. Неполное время НЕ сокращает отпуск и стаж!",
+        penalty: "ст. 90 КоАП (дискриминация 30 МРП) + ст. 88 КоАП"
+      },
+      {
+        article: "ст. 77 ТК РК",
+        category: "hours",
+        theme: "Сверхурочные работы (допуск и запреты)",
+        content: "Только с письменного согласия работника. КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО привлекать: 1) беременных женщин; 2) несовершеннолетних до 18 лет; 3) лиц с инвалидностью (даже при наличии согласия!).",
+        penalty: "ст. 89 КоАП (штраф 40 МРП на должностных лиц)"
+      },
+      {
+        article: "ст. 78 ТК РК",
+        category: "hours",
+        theme: "Предельное количество сверхурочных работ",
+        content: "Не более 2 часов в сутки (1 час на тяжелых работах). Не более 12 часов в месяц и не более 120 часов в год при суммированном учете.",
+        penalty: "ст. 89 КоАП (штраф 40 МРП)"
+      },
+      {
+        article: "ст. 88, 92 ТК РК",
+        category: "vacation",
+        theme: "Оплачиваемые ежегодные отпуска",
+        content: "Основной отпуск не менее 24 календарных дней (для педагогов по Закону о статусе — 56 дней!). При разделении отпуска на части одна из частей должна быть НЕ МЕНЕЕ 14 календарных дней.",
+        penalty: "ст. 88 КоАП (штраф 20 МРП)"
+      },
+      {
+        article: "ст. 95 ТК РК",
+        category: "vacation",
+        theme: "Отзыв из оплачиваемого ежегодного отпуска",
+        content: "Допускается только при производственной необходимости и ТОЛЬКО С ПИСЬМЕННОГО СОГЛАСИЯ работника! КАТЕГОРИЧЕСКИ ЗАПРЕЩЕН отзыв: несовершеннолетних и беременных женщин (п. 4).",
+        penalty: "ст. 88 КоАП (штраф 20 МРП)"
+      },
+      {
+        article: "ст. 108 ТК РК",
+        category: "hours",
+        theme: "Оплата сверхурочной работы",
+        content: "Оплата не ниже чем в полуторном (1,5) размере от часовой ставки работника. По соглашению сторон допускается замена на часы отдыха (не менее 1:1).",
+        penalty: "ст. 87 КоАП (штраф 30 МРП)"
+      },
+      {
+        article: "ст. 111 ТК РК",
+        category: "contract",
+        theme: "Совмещение должностей и расширение зон",
+        content: "Выполнение в той же организации дополнительной работы без освобождения от основной с доплатой по соглашению. Работник/работодатель вправе отменить за 3 рабочих дня.",
+        penalty: "ст. 87 КоАП (при неоплате или незаконном возложении)"
+      },
+      {
+        article: "ст. 86–90 КоАП",
+        category: "fines",
+        theme: "Административные штрафы должностных лиц (директора)",
+        content: "ст. 86 (допуск без договора) — 30 МРП (117 960 ₸); ст. 87 (нарушение оплаты/компенсаций) — 30 МРП; ст. 88 (нарушение отпусков/отзыв) — 20 МРП (78 640 ₸); ст. 89 (сверхурочные, время) — 40 МРП (157 280 ₸); ст. 90 (дискриминация) — 30 МРП.",
+        penalty: "Персональная ответственность первого руководителя"
+      }
+    ];
+
+    /* =========================================================================
+       APPLICATION STATE
+       ========================================================================= */
+
+    let appState = {
+      currentCaseIndex: 0,
+      userDecisions: {}, // { case1: { optionId: "opt1", isCorrect: false, fineMRP: 30 } }
+      activeTab: "cases",
+      legalCategoryFilter: "all",
+      legalSearchQuery: ""
+    };
+
+    /* =========================================================================
+       INITIALIZATION & SHIM PERSISTENCE
+       ========================================================================= */
+
+    async function initApp() {
+      // Try restoring state from NotebookAppApi shim
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const savedState = await window.notebookAppApi.getAppState();
+          if (savedState && typeof savedState === 'object') {
+            appState.currentCaseIndex = savedState.currentCaseIndex || 0;
+            appState.userDecisions = savedState.userDecisions || {};
+            appState.activeTab = savedState.activeTab || "cases";
+          }
+        }
+      } catch (err) {
+        console.warn("State restore error:", err);
+      }
+
+      renderCaseSidebar();
+      renderCurrentCase();
+      updateKPISummary();
+      renderLegalArticlesTable();
+
+      // Run calculators with initial values
+      runOvertimeAudit();
+      runLeaveAudit();
+      runPartTimeAudit();
+
+      // Switch to active tab
+      switchMainTab(appState.activeTab || "cases");
+
+      // Notify host that app is ready
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState({
+            currentCaseIndex: appState.currentCaseIndex,
+            userDecisions: appState.userDecisions,
+            activeTab: appState.activeTab
+          });
+        }
+      } catch (err) {
+        console.warn("State save error:", err);
+      }
+    }
+
+    /* =========================================================================
+       TAB NAVIGATION
+       ========================================================================= */
+
+    function switchMainTab(tabId) {
+      appState.activeTab = tabId;
+      persistState();
+
+      // Buttons
+      const tabBtns = [
+        { id: "tabBtnCases", view: "cases" },
+        { id: "tabBtnCalc", view: "calc" },
+        { id: "tabBtnReference", view: "reference" },
+        { id: "tabBtnAudit", view: "audit" }
+      ];
+
+      tabBtns.forEach(t => {
+        const btn = document.getElementById(t.id);
+        if (btn) {
+          if (t.view === tabId) {
+            btn.classList.add("active");
+            btn.setAttribute("aria-selected", "true");
+          } else {
+            btn.classList.remove("active");
+            btn.setAttribute("aria-selected", "false");
+          }
+        }
+      });
+
+      // Views
+      const views = ["viewCases", "viewCalc", "viewReference", "viewAudit"];
+      views.forEach(v => {
+        const el = document.getElementById(v);
+        if (el) {
+          el.classList.remove("active");
+        }
+      });
+
+      if (tabId === "cases") document.getElementById("viewCases")?.classList.add("active");
+      if (tabId === "calc") document.getElementById("viewCalc")?.classList.add("active");
+      if (tabId === "reference") document.getElementById("viewReference")?.classList.add("active");
+      if (tabId === "audit") {
+        document.getElementById("viewAudit")?.classList.add("active");
+        renderAuditReportView();
+      }
+    }
+
+    /* =========================================================================
+       CASES MODULE LOGIC
+       ========================================================================= */
+
+    function renderCaseSidebar() {
+      const container = document.getElementById("caseNavList");
+      if (!container) return;
+
+      container.innerHTML = "";
+
+      CASES_DATA.forEach((c, idx) => {
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = "case-nav-item" + (idx === appState.currentCaseIndex ? " active" : "");
+        item.onclick = function() { selectCase(idx); };
+
+        let statusBadgeHtml = '<span class="status-badge status-badge--neutral">Не рассмотрено</span>';
+        if (appState.userDecisions[c.id]) {
+          const dec = appState.userDecisions[c.id];
+          if (dec.isCorrect) {
+            statusBadgeHtml = '<span class="status-badge status-badge--success">Решено верно</span>';
+          } else {
+            statusBadgeHtml = `<span class="status-badge status-badge--error">Риск КоАП (${dec.fineMRP} МРП)</span>`;
+          }
+        }
+
+        item.innerHTML = `
+          <div class="case-nav-header">
+            <span class="case-nav-title">Кейс ${idx + 1}</span>
+            <span style="font-size: 0.75rem; font-weight: 700; color: var(--tertiary);">${c.category}</span>
+          </div>
+          <div class="case-nav-sub">${c.title}</div>
+          ${statusBadgeHtml}
+        `;
+
+        container.appendChild(item);
+      });
+    }
+
+    function selectCase(index) {
+      appState.currentCaseIndex = index;
+      persistState();
+      renderCaseSidebar();
+      renderCurrentCase();
+    }
+
+    function renderCurrentCase() {
+      const c = CASES_DATA[appState.currentCaseIndex];
+      if (!c) return;
+
+      // Meta
+      const docNumberEl = document.getElementById("docNumber");
+      if (docNumberEl) docNumberEl.textContent = c.num;
+
+      const docTitleEl = document.getElementById("docTitle");
+      if (docTitleEl) docTitleEl.textContent = c.title;
+
+      const docDateEl = document.getElementById("docDate");
+      if (docDateEl) docDateEl.textContent = `Вх. от ${c.date}`;
+
+      const docApplicantEl = document.getElementById("docApplicant");
+      if (docApplicantEl) docApplicantEl.textContent = `Заявитель: ${c.applicant}`;
+
+      const docFullTextEl = document.getElementById("docFullText");
+      if (docFullTextEl) {
+        docFullTextEl.innerHTML = c.text.split("\n\n").map(p => `<p class="doc-text-p">${p.trim()}</p>`).join("");
+      }
+
+      const docMemoEl = document.getElementById("docMemo");
+      if (docMemoEl) docMemoEl.textContent = `Служебная справка: ${c.memo}`;
+
+      const docTagsEl = document.getElementById("docTags");
+      if (docTagsEl) {
+        docTagsEl.innerHTML = c.tags.map(t => `<span class="doc-tag">${t}</span>`).join("");
+      }
+
+      // Options
+      const optionsContainer = document.getElementById("decisionOptionsContainer");
+      if (!optionsContainer) return;
+
+      optionsContainer.innerHTML = "";
+
+      const currentDecision = appState.userDecisions[c.id];
+      const isResolved = !!currentDecision;
+
+      c.options.forEach((opt, optIdx) => {
+        const isSelected = currentDecision && currentDecision.optionId === opt.id;
+        const label = document.createElement("label");
+        label.className = "decision-option-label" + (isSelected ? " selected" : "");
+        label.id = `label_opt_${opt.id}`;
+
+        const radioInput = document.createElement("input");
+        radioInput.type = "radio";
+        radioInput.name = `case_option_${c.id}`;
+        radioInput.value = opt.id;
+        radioInput.className = "decision-radio";
+        radioInput.checked = isSelected;
+        radioInput.disabled = isResolved;
+        radioInput.onchange = function() {
+          document.querySelectorAll(".decision-option-label").forEach(l => l.classList.remove("selected"));
+          label.classList.add("selected");
+        };
+
+        const contentDiv = document.createElement("div");
+        contentDiv.className = "decision-option-content";
+        contentDiv.innerHTML = `
+          <div class="decision-title">${opt.title}</div>
+          <div class="decision-desc">${opt.desc}</div>
+        `;
+
+        label.appendChild(radioInput);
+        label.appendChild(contentDiv);
+        optionsContainer.appendChild(label);
+      });
+
+      // Buttons visibility
+      const btnSubmit = document.getElementById("btnSubmitResolution");
+      const btnReset = document.getElementById("btnResetCase");
+      const btnNext = document.getElementById("btnNextCase");
+
+      if (btnSubmit) btnSubmit.style.display = isResolved ? "none" : "inline-flex";
+      if (btnReset) btnReset.style.display = isResolved ? "inline-flex" : "none";
+      if (btnNext) {
+        btnNext.style.display = (isResolved && appState.currentCaseIndex < CASES_DATA.length - 1) ? "inline-flex" : "none";
+      }
+
+      // Feedback Box
+      const feedbackContainer = document.getElementById("caseFeedbackContainer");
+      if (!feedbackContainer) return;
+
+      if (isResolved) {
+        const selectedOpt = c.options.find(o => o.id === currentDecision.optionId);
+        feedbackContainer.style.display = "block";
+        feedbackContainer.className = "verdict-box " + (selectedOpt.isCorrect ? "verdict-box--success" : "verdict-box--error");
+
+        let riskHtml = "";
+        if (!selectedOpt.isCorrect) {
+          const fineTenge = selectedOpt.fineMRP * MRP_VALUE;
+          riskHtml = `
+            <div class="risk-breakdown">
+              <div class="risk-breakdown-title">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:inline; vertical-align:middle; margin-right:4px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                Протокол нарушения инспекции труда:
+              </div>
+              <div class="risk-row">
+                <span>Квалификация по КоАП РК:</span>
+                <span class="fine-tag">${selectedOpt.penaltyArticle}</span>
+              </div>
+              <div class="risk-row">
+                <span>Размер штрафа на директора (должностное лицо):</span>
+                <span style="font-weight: 800; color: var(--error);">${selectedOpt.fineMRP} МРП (${fineTenge.toLocaleString('ru-RU')} ₸)</span>
+              </div>
+              <div class="risk-row">
+                <span>Меры реагирования:</span>
+                <span>Предписание об отмене приказа по ст. 195 ТК РК</span>
+              </div>
+            </div>
+          `;
+        }
+
+        feedbackContainer.innerHTML = `
+          <div class="verdict-header">
+            <h3 class="verdict-title">
+              ${selectedOpt.isCorrect 
+                ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--positive)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Решение законно и обосновано'
+                : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--error)" stroke-width="3"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg> Допущена правовая ошибка руководителя'}
+            </h3>
+            <span class="status-badge ${selectedOpt.isCorrect ? 'status-badge--success' : 'status-badge--error'}">
+              ${selectedOpt.isCorrect ? 'Соответствует ТК РК' : 'Риск штрафа'}
+            </span>
+          </div>
+
+          <p class="verdict-p"><strong>Правовая оценка ситуации:</strong></p>
+          <p class="verdict-p">${selectedOpt.analysis}</p>
+
+          ${riskHtml}
+
+          <div class="legal-quote">
+            <div class="legal-quote-title">Рекомендация кадровой службе школы:</div>
+            <div>${selectedOpt.recommendation}</div>
+          </div>
+        `;
+      } else {
+        feedbackContainer.style.display = "none";
+        feedbackContainer.innerHTML = "";
+      }
+    }
+
+    function submitCaseResolution() {
+      const c = CASES_DATA[appState.currentCaseIndex];
+      if (!c) return;
+
+      const checkedRadio = document.querySelector(`input[name="case_option_${c.id}"]:checked`);
+      if (!checkedRadio) {
+        alert("Пожалуйста, выберите один из вариантов управленческой резолюции директора!");
+        return;
+      }
+
+      const selectedOptId = checkedRadio.value;
+      const opt = c.options.find(o => o.id === selectedOptId);
+      if (!opt) return;
+
+      appState.userDecisions[c.id] = {
+        optionId: opt.id,
+        isCorrect: opt.isCorrect,
+        fineMRP: opt.fineMRP,
+        competencyIdx: c.competencyIdx
+      };
+
+      persistState();
+      renderCaseSidebar();
+      renderCurrentCase();
+      updateKPISummary();
+    }
+
+    function resetCurrentCase() {
+      const c = CASES_DATA[appState.currentCaseIndex];
+      if (!c) return;
+
+      delete appState.userDecisions[c.id];
+      persistState();
+      renderCaseSidebar();
+      renderCurrentCase();
+      updateKPISummary();
+    }
+
+    function goToNextCase() {
+      if (appState.currentCaseIndex < CASES_DATA.length - 1) {
+        selectCase(appState.currentCaseIndex + 1);
+      }
+    }
+
+    function resetAllCases() {
+      if (confirm("Вы уверены, что хотите сбросить все принятые решения и начать симуляцию заново?")) {
+        appState.userDecisions = {};
+        appState.currentCaseIndex = 0;
+        persistState();
+        renderCaseSidebar();
+        renderCurrentCase();
+        updateKPISummary();
+        switchMainTab("cases");
+      }
+    }
+
+    /* =========================================================================
+       KPI DASHBOARD UPDATE
+       ========================================================================= */
+
+    function updateKPISummary() {
+      const totalCases = CASES_DATA.length;
+      const solvedKeys = Object.keys(appState.userDecisions);
+      const solvedCount = solvedKeys.length;
+
+      let correctCount = 0;
+      let totalFineMRP = 0;
+      let errorCount = 0;
+
+      solvedKeys.forEach(k => {
+        const d = appState.userDecisions[k];
+        if (d.isCorrect) {
+          correctCount++;
+        } else {
+          errorCount++;
+          totalFineMRP += (d.fineMRP || 0);
+        }
+      });
+
+      // Compliance Score
+      let scorePercent = 100;
+      if (solvedCount > 0) {
+        scorePercent = Math.round((correctCount / solvedCount) * 100);
+      }
+
+      const kpiScoreVal = document.getElementById("kpiScoreVal");
+      const kpiScoreDesc = document.getElementById("kpiScoreDesc");
+      const kpiCardScore = document.getElementById("kpiCardScore");
+
+      if (kpiScoreVal) kpiScoreVal.textContent = `${scorePercent}%`;
+      if (kpiScoreDesc) {
+        if (scorePercent === 100) {
+          kpiScoreDesc.textContent = "Полное соблюдение ТК РК";
+          kpiCardScore?.classList.remove("kpi-card--error", "kpi-card--warning");
+          kpiCardScore?.classList.add("kpi-card--positive");
+        } else if (scorePercent >= 60) {
+          kpiScoreDesc.textContent = "Требуется корректировка приказов";
+          kpiCardScore?.classList.remove("kpi-card--error", "kpi-card--positive");
+          kpiCardScore?.classList.add("kpi-card--warning");
+        } else {
+          kpiScoreDesc.textContent = "Высокий риск предписаний инспекции";
+          kpiCardScore?.classList.remove("kpi-card--warning", "kpi-card--positive");
+          kpiCardScore?.classList.add("kpi-card--error");
+        }
+      }
+
+      // Fine Risk
+      const totalFineTenge = totalFineMRP * MRP_VALUE;
+      const kpiRiskVal = document.getElementById("kpiRiskVal");
+      const kpiRiskDesc = document.getElementById("kpiRiskDesc");
+      const kpiCardRisk = document.getElementById("kpiCardRisk");
+
+      if (kpiRiskVal) kpiRiskVal.textContent = `${totalFineTenge.toLocaleString('ru-RU')} ₸`;
+      if (kpiRiskDesc) {
+        if (totalFineMRP > 0) {
+          kpiRiskDesc.textContent = `Сумма санкций: ${totalFineMRP} МРП`;
+          kpiCardRisk?.classList.remove("kpi-card--positive");
+          kpiCardRisk?.classList.add("kpi-card--error");
+        } else {
+          kpiRiskDesc.textContent = "Административных составов не выявлено";
+          kpiCardRisk?.classList.remove("kpi-card--error");
+          kpiCardRisk?.classList.add("kpi-card--positive");
+        }
+      }
+
+      // Cases Count
+      const kpiCasesCount = document.getElementById("kpiCasesCount");
+      if (kpiCasesCount) kpiCasesCount.textContent = `${solvedCount} / ${totalCases}`;
+
+      // Errors
+      const kpiErrorsVal = document.getElementById("kpiErrorsVal");
+      const kpiErrorsDesc = document.getElementById("kpiErrorsDesc");
+      const kpiCardErrors = document.getElementById("kpiCardErrors");
+
+      if (kpiErrorsVal) kpiErrorsVal.textContent = `${errorCount}`;
+      if (kpiErrorsDesc) {
+        kpiErrorsDesc.textContent = errorCount > 0 ? "Ошибок в решениях директора" : "Критических замечаний нет";
+        if (errorCount > 0) {
+          kpiCardErrors?.classList.add("kpi-card--error");
+        } else {
+          kpiCardErrors?.classList.remove("kpi-card--error");
+        }
+      }
+    }
+
+    /* =========================================================================
+       CALCULATOR MODULE LOGIC
+       ========================================================================= */
+
+    function runOvertimeAudit() {
+      const catEl = document.getElementById("calcOvertimeCategory");
+      const dayHoursEl = document.getElementById("calcOvertimeDayHours");
+      const monthHoursEl = document.getElementById("calcOvertimeMonthHours");
+      const salaryEl = document.getElementById("calcBaseSalary");
+
+      const panel = document.getElementById("overtimeResultPanel");
+      const statusLabel = document.getElementById("overtimeStatusLabel");
+      const payVal = document.getElementById("overtimePayVal");
+      const note = document.getElementById("overtimeAuditNote");
+
+      if (!catEl || !dayHoursEl || !monthHoursEl || !salaryEl || !panel) return;
+
+      const category = catEl.value;
+      const dayHours = parseFloat(dayHoursEl.value) || 0;
+      const monthHours = parseFloat(monthHoursEl.value) || 0;
+      const salary = parseFloat(salaryEl.value) || 0;
+
+      // Check categorical bans (ст. 77 п. 3 ТК РК)
+      if (category === "pregnant") {
+        panel.className = "calc-result-panel calc-result-panel--error";
+        statusLabel.textContent = "КАТЕГОРИЧЕСКИЙ ЗАПРЕТ (ст. 77 п. 3)";
+        payVal.textContent = "НЕДОПУСТИМО";
+        note.textContent = "Беременные женщины со справкой НЕ ДОПУСКАЮТСЯ к сверхурочным работам даже при наличии их согласия! Штраф ст. 89 КоАП РК — 40 МРП.";
+        return;
+      }
+
+      if (category === "minor") {
+        panel.className = "calc-result-panel calc-result-panel--error";
+        statusLabel.textContent = "КАТЕГОРИЧЕСКИЙ ЗАПРЕТ (ст. 77 п. 3)";
+        payVal.textContent = "НЕДОПУСТИМО";
+        note.textContent = "Лица до 18 лет категорически запрещены к сверхурочной работе! Штраф ст. 89 КоАП РК — 40 МРП.";
+        return;
+      }
+
+      if (category === "disabled") {
+        panel.className = "calc-result-panel calc-result-panel--error";
+        statusLabel.textContent = "КАТЕГОРИЧЕСКИЙ ЗАПРЕТ (ст. 77 п. 3)";
+        payVal.textContent = "НЕДОПУСТИМО";
+        note.textContent = "Лица с инвалидностью не допускаются к сверхурочным работам по ст. 77 п. 3 ТК РК. Кроме того, норма рабочей недели для I–II гр. ограничена 36 часами (ст. 69).";
+        return;
+      }
+
+      // Check Limits (ст. 78 ТК РК)
+      let violations = [];
+      if (dayHours > 2) {
+        violations.push(`Превышен суточный лимит: ${dayHours} ч (макс. 2 часа в сутки по ст. 78 п. 1)`);
+      }
+      if (monthHours > 12) {
+        violations.push(`Превышен месячный лимит: ${monthHours} ч (макс. 12 часов в месяц по ст. 78 п. 2)`);
+      }
+
+      // Calculate minimal 1.5x pay (ст. 108 ТК РК)
+      // Среднемесячный баланс рабочего времени при 40-часовой неделе ~168 часов
+      const hourlyRate = salary / 168;
+      const minOvertimeRate = hourlyRate * 1.5;
+      const totalOvertimePay = Math.round(minOvertimeRate * monthHours);
+
+      if (violations.length > 0) {
+        panel.className = "calc-result-panel calc-result-panel--error";
+        statusLabel.textContent = "НАРУШЕНИЕ ЛИМИТОВ (ст. 78 ТК РК)";
+        payVal.textContent = `${totalOvertimePay.toLocaleString('ru-RU')} ₸`;
+        note.textContent = violations.join(". ") + ". Привлечение влечет штраф по ст. 89 КоАП РК (40 МРП).";
+      } else {
+        panel.className = "calc-result-panel calc-result-panel--success";
+        statusLabel.textContent = "ПРИВЛЕЧЕНИЕ ПРАВОМЕРНО";
+        payVal.textContent = `${totalOvertimePay.toLocaleString('ru-RU')} ₸`;
+        note.textContent = `Нормы соблюдены. Оплата сверхурочных за ${monthHours} ч — не ниже полуторного размера (1,5) либо предоставление ${monthHours} ч отдыха по соглашению.`;
+      }
+    }
+
+    function runLeaveAudit() {
+      const staffTypeEl = document.getElementById("calcLeaveStaffType");
+      const usedDaysEl = document.getElementById("calcLeaveDaysUsed");
+      const recallDaysEl = document.getElementById("calcRecallDays");
+      const consentEl = document.getElementById("calcRecallConsent");
+
+      const panel = document.getElementById("leaveResultPanel");
+      const statusLabel = document.getElementById("leaveStatusLabel");
+      const remainingVal = document.getElementById("leaveRemainingDays");
+      const note = document.getElementById("leaveAuditNote");
+
+      if (!staffTypeEl || !usedDaysEl || !recallDaysEl || !consentEl || !panel) return;
+
+      const staffType = staffTypeEl.value;
+      const usedDays = parseInt(usedDaysEl.value, 10) || 0;
+      const recallDays = parseInt(recallDaysEl.value, 10) || 0;
+      const consent = consentEl.value;
+
+      const totalLeaveDays = (staffType === "pedagogue" || staffType === "pregnant_teacher") ? 56 : 24;
+
+      // Absolute ban for pregnant women & harmful jobs (ст. 95 п. 4)
+      if (staffType === "pregnant_teacher") {
+        panel.className = "calc-result-panel calc-result-panel--error";
+        statusLabel.textContent = "ЗАПРЕТ НА ОТЗЫВ (ст. 95 п. 4)";
+        remainingVal.textContent = "ЗАПРЕЩЕНО";
+        note.textContent = "Беременных женщин КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО отзывать из оплачиваемого ежегодного отпуска! Штраф ст. 88 КоАП РК — 20 МРП.";
+        return;
+      }
+
+      if (staffType === "harmful_tech") {
+        panel.className = "calc-result-panel calc-result-panel--error";
+        statusLabel.textContent = "ЗАПРЕТ НА ОТЗЫВ (ст. 95 п. 4)";
+        remainingVal.textContent = "ЗАПРЕЩЕНО";
+        note.textContent = "Работников, занятых на тяжелых/вредных работах, отзывать из отпуска запрещено законом!";
+        return;
+      }
+
+      // Check Consent (ст. 95 п. 1)
+      if (consent === "no") {
+        panel.className = "calc-result-panel calc-result-panel--error";
+        statusLabel.textContent = "ОТКАЗ РАБОТНИКА (ст. 95 п. 1)";
+        remainingVal.textContent = "НЕДОПУСТИМО";
+        note.textContent = "Отзыв возможен ТОЛЬКО С ПИСЬМЕННОГО СОГЛАСИЯ работника. Принудительный отзыв незаконен (ст. 88 КоАП РК — 20 МРП).";
+        return;
+      }
+
+      // Check 14-day indivisible part (ст. 92 п. 3)
+      if (usedDays < 14) {
+        panel.className = "calc-result-panel calc-result-panel--error";
+        statusLabel.textContent = "НАРУШЕНИЕ 14 ДНЕЙ (ст. 92 п. 3)";
+        remainingVal.textContent = "НЕДОПУСТИМО";
+        note.textContent = `До отзыва работник должен непрерывно отгулять не менее 14 календарных дней неделимой части отпуска. Текущие отгулянные дни: ${usedDays}.`;
+        return;
+      }
+
+      const leftoverDays = totalLeaveDays - usedDays;
+      panel.className = "calc-result-panel calc-result-panel--success";
+      statusLabel.textContent = "ОТЗЫВ ЗАКОНЕН";
+      remainingVal.textContent = `${recallDays} дн. компенсации`;
+      note.textContent = `Согласие получено, неделимая часть ${usedDays} дн. соблюдена. Неиспользованные ${recallDays} дн. компенсируются деньгами либо переносятся на следующий период. Остаток планового отпуска: ${Math.max(0, leftoverDays)} дн.`;
+    }
+
+    function runPartTimeAudit() {
+      const catEl = document.getElementById("calcPartCategory");
+      const hoursEl = document.getElementById("calcPartHoursWeek");
+      const salaryEl = document.getElementById("calcPartBaseSalary");
+
+      const panel = document.getElementById("partTimeResultPanel");
+      const salaryVal = document.getElementById("partTimeSalaryVal");
+      const note = document.getElementById("partTimeGuaranteeNote");
+
+      if (!catEl || !hoursEl || !salaryEl || !panel) return;
+
+      const category = catEl.value;
+      const hours = parseFloat(hoursEl.value) || 0;
+      const baseSalary = parseFloat(salaryEl.value) || 0;
+
+      // Норма ставки учителя в неделю = 16 часов (Закон о статусе педагога)
+      const standardHours = 16;
+      const calculatedPay = Math.round((hours / standardHours) * baseSalary);
+
+      salaryVal.textContent = `${calculatedPay.toLocaleString('ru-RU')} ₸`;
+
+      if (category === "pregnant" || category === "child_under_3" || category === "sick_family") {
+        note.innerHTML = `<strong>ОБЯЗАННОСТЬ ДИРЕКТОРА:</strong> По ст. 70 п. 3 ТК РК работодатель ОБЯЗАН установить данный режим по заявлению! 
+        <br><strong>ГАРАНТИЯ:</strong> Ежегодный отпуск сохраняется полностью (56 дней). Урезание отпуска влечет штраф ст. 88 и ст. 90 КоАП РК.`;
+      } else {
+        note.innerHTML = `Режим устанавливается по письменному соглашению сторон (ст. 70 п. 1 ТК РК). Ежегодный отпуск сохраняется в полном объеме (56 дней).`;
+      }
+    }
+
+    /* =========================================================================
+       LEGAL REFERENCE MODULE
+       ========================================================================= */
+
+    function setLegalCategory(cat, btnEl) {
+      appState.legalCategoryFilter = cat;
+      document.querySelectorAll(".filter-chip").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      renderLegalArticlesTable();
+    }
+
+    function filterLegalArticles() {
+      const searchInput = document.getElementById("refSearchInput");
+      if (searchInput) {
+        appState.legalSearchQuery = searchInput.value.toLowerCase().trim();
+      }
+      renderLegalArticlesTable();
+    }
+
+    function renderLegalArticlesTable() {
+      const tbody = document.getElementById("legalTableBody");
+      if (!tbody) return;
+
+      tbody.innerHTML = "";
+
+      const query = appState.legalSearchQuery || "";
+      const filterCat = appState.legalCategoryFilter || "all";
+
+      const filtered = LEGAL_ARTICLES.filter(item => {
+        const matchesCat = (filterCat === "all") || (item.category === filterCat);
+        const matchesQuery = !query || 
+          item.article.toLowerCase().includes(query) ||
+          item.theme.toLowerCase().includes(query) ||
+          item.content.toLowerCase().includes(query) ||
+          item.penalty.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding: 20px; color: var(--on-surface-variant);">Статей по запросу не найдено. Попробуйте изменить фильтр.</td></tr>`;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><span class="article-badge">${item.article}</span></td>
+          <td><strong>${item.theme}</strong></td>
+          <td style="line-height: 1.45;">${item.content}</td>
+          <td><span class="fine-tag">${item.penalty}</span></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    /* =========================================================================
+       AUDIT REPORT MODULE
+       ========================================================================= */
+
+    function renderAuditReportView() {
+      const solvedKeys = Object.keys(appState.userDecisions);
+      const solvedCount = solvedKeys.length;
+      let correctCount = 0;
+      let totalFineMRP = 0;
+
+      solvedKeys.forEach(k => {
+        const d = appState.userDecisions[k];
+        if (d.isCorrect) correctCount++;
+        else totalFineMRP += (d.fineMRP || 0);
+      });
+
+      const scorePercent = solvedCount > 0 ? Math.round((correctCount / solvedCount) * 100) : 100;
+
+      const scoreBigEl = document.getElementById("auditScoreBig");
+      const titleEl = document.getElementById("auditVerdictTitle");
+      const detailsEl = document.getElementById("auditVerdictDetails");
+      const scoreBoxEl = document.getElementById("auditScoreBox");
+
+      if (scoreBigEl) scoreBigEl.textContent = `${scorePercent}%`;
+
+      if (titleEl && detailsEl && scoreBoxEl) {
+        if (scorePercent === 100 && solvedCount === 5) {
+          titleEl.textContent = "Аттестация пройдена: Высшая категория руководителя";
+          detailsEl.textContent = "Все 5 управленческих дел рассмотрены в безупречном соответствии с нормами ТК РК. Рисков персонального штрафа по КоАП нет.";
+          scoreBoxEl.style.borderLeftColor = "var(--positive)";
+          scoreBigEl.style.color = "var(--positive)";
+        } else if (scorePercent >= 60) {
+          titleEl.textContent = "Условно аттестован: Имеются правовые риски";
+          detailsEl.textContent = `Допущены ошибки при рассмотрении дел. Потенциальная сумма административных санкций составляет ${totalFineMRP} МРП (${(totalFineMRP * MRP_VALUE).toLocaleString('ru-RU')} ₸).`;
+          scoreBoxEl.style.borderLeftColor = "var(--warning)";
+          scoreBigEl.style.color = "var(--warning)";
+        } else {
+          titleEl.textContent = "Аттестация не пройдена: Критические нарушения";
+          detailsEl.textContent = `Издание приказов в таком виде повлечет предписания инспекции труда и персональные штрафы по ст. 86–90 КоАП РК. Требуется повторное изучение Дня 1.`;
+          scoreBoxEl.style.borderLeftColor = "var(--error)";
+          scoreBigEl.style.color = "var(--error)";
+        }
+      }
+
+      // Update 5 competency bars
+      CASES_DATA.forEach((c, idx) => {
+        const compScoreEl = document.getElementById(`compScore${idx + 1}`);
+        const compBarEl = document.getElementById(`compBar${idx + 1}`);
+        const userDec = appState.userDecisions[c.id];
+
+        if (compScoreEl && compBarEl) {
+          if (!userDec) {
+            compScoreEl.textContent = "Не оценивалось";
+            compBarEl.style.width = "0%";
+            compBarEl.className = "comp-bar-fill";
+          } else if (userDec.isCorrect) {
+            compScoreEl.textContent = "100% (Законно)";
+            compBarEl.style.width = "100%";
+            compBarEl.className = "comp-bar-fill comp-bar-fill--positive";
+          } else {
+            compScoreEl.textContent = `0% (${userDec.fineMRP} МРП)`;
+            compBarEl.style.width = "100%";
+            compBarEl.className = "comp-bar-fill comp-bar-fill--error";
+          }
+        }
+      });
+
+      // Breaches Journal
+      const logContainer = document.getElementById("auditLogContainer");
+      if (!logContainer) return;
+
+      const breaches = [];
+      CASES_DATA.forEach(c => {
+        const d = appState.userDecisions[c.id];
+        if (d && !d.isCorrect) {
+          const opt = c.options.find(o => o.id === d.optionId);
+          breaches.push({
+            caseTitle: c.title,
+            penaltyArticle: opt.penaltyArticle,
+            fineMRP: opt.fineMRP,
+            recommendation: opt.recommendation
+          });
+        }
+      });
+
+      if (breaches.length === 0) {
+        logContainer.innerHTML = `
+          <div class="inset" style="background: var(--positive-container); border-left-color: var(--positive);">
+            <div style="font-weight: 800; color: var(--positive); margin-bottom: 4px;">НАРУШЕНИЙ НЕ ВЫЯВЛЕНО</div>
+            <p style="margin: 0; font-size: 0.875rem;">
+              В текущих решениях руководителя отсутствуют составы правонарушений по ст. 86–90 КоАП РК.
+            </p>
+          </div>
+        `;
+      } else {
+        logContainer.innerHTML = breaches.map(b => `
+          <div style="border-left: 4px solid var(--error); background: var(--error-container); padding: var(--space-sm) var(--space-md); margin-bottom: var(--space-sm);">
+            <div style="font-weight: 700; color: var(--error); font-size: 0.875rem;">${b.caseTitle}</div>
+            <div style="font-size: 0.8125rem; margin: 3px 0; font-weight: 600;">
+              Санкция: ${b.penaltyArticle} — Штраф ${b.fineMRP} МРП (${(b.fineMRP * MRP_VALUE).toLocaleString('ru-RU')} ₸)
+            </div>
+            <div style="font-size: 0.75rem; color: var(--on-surface-variant);">${b.recommendation}</div>
+          </div>
+        `).join("");
+      }
+    }
+
+    function exportAuditReport() {
+      const solvedKeys = Object.keys(appState.userDecisions);
+      let summaryText = `ПРОТОКОЛ АТТЕСТАЦИОННОЙ ПРОВЕРКИ РУКОВОДИТЕЛЯ ОРГАНИЗАЦИИ ОБРАЗОВАНИЯ\n`;
+      summaryText += `Тема: День 1. Нормы Трудового кодекса РК и предотвращение рисков КоАП РК\n`;
+      summaryText += `Дата формирования: ${new Date().toLocaleDateString('ru-RU')}\n`;
+      summaryText += `----------------------------------------------------------------------\n\n`;
+
+      let totalFineMRP = 0;
+      let correctCount = 0;
+
+      CASES_DATA.forEach((c, idx) => {
+        const d = appState.userDecisions[c.id];
+        summaryText += `КЕЙС ${idx + 1}: ${c.title}\n`;
+        if (!d) {
+          summaryText += `Статус: Решение не принималось\n\n`;
+        } else {
+          const opt = c.options.find(o => o.id === d.optionId);
+          summaryText += `Выбранная резолюция: ${opt.title}\n`;
+          summaryText += `Вердикт: ${opt.isCorrect ? "ЗАКОННО И ВЕРНО" : "НАРУШЕНИЕ ТК РК"}\n`;
+          if (!opt.isCorrect) {
+            summaryText += `Административная ответственность: ${opt.penaltyArticle} (${opt.fineMRP} МРП)\n`;
+            totalFineMRP += opt.fineMRP;
+          } else {
+            correctCount++;
+          }
+          summaryText += `Рекомендация: ${opt.recommendation}\n\n`;
+        }
+      });
+
+      const scorePercent = solvedKeys.length > 0 ? Math.round((correctCount / solvedKeys.length) * 100) : 0;
+      summaryText += `----------------------------------------------------------------------\n`;
+      summaryText += `ИТОГОВЫЙ КОМПЛАЕНС-БАЛЛ: ${scorePercent}%\n`;
+      summaryText += `СУММАРНЫЙ РИСК ШТРАФОВ ПО КОАП РК: ${totalFineMRP} МРП (${(totalFineMRP * MRP_VALUE).toLocaleString('ru-RU')} тенге)\n`;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: summaryText,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'director-attestation-day1-report.txt'
+        });
+      } else {
+        // Fallback alert
+        alert("Протокол сформирован:\n\n" + summaryText);
+      }
+    }
+
+    // Run on document load
+    document.addEventListener("DOMContentLoaded", function() {
+      initApp();
+    });
+  </script>
+</body>
+</html>

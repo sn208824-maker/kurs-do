@@ -1,0 +1,2344 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="briefing">
+  <title>Инспектор по труду: Экспертиза трудового договора</title>
+  
+  <!-- Pre-approved Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Pre-approved Lucide Icons -->
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --positive: #2b6e52;
+      --on-positive: #ffffff;
+      --warning: #d99000;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Type scale for focused tools */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1380px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Briefing Style Elements */
+    .dossier-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .dossier-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .dossier-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .header-content {
+      margin-bottom: var(--space-sm);
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--secondary);
+      margin: 0;
+      max-width: 90ch;
+    }
+
+    /* Scoreboard & Metric Tiles */
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      position: relative;
+    }
+    .figure-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--outline);
+      border-radius: var(--rounded-lg) var(--rounded-lg) 0 0;
+    }
+    .figure-card.warn::before { background: var(--error); }
+    .figure-card.accent::before { background: var(--primary-container); }
+    .figure-card.success::before { background: var(--positive); }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-size: 1.65rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+      line-height: 1.1;
+    }
+    .figure-subtext {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      line-height: 1.35;
+    }
+
+    /* Progress bar */
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-container-high);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      width: 0%;
+      transition: width var(--dur-long) var(--ease-out), background-color var(--dur-short);
+    }
+    .progress-fill.done {
+      background: var(--positive);
+    }
+
+    /* Main Workspace Layout: 2 Columns */
+    .workspace-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Document Sheet container */
+    .doc-wrapper {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: 0 4px 16px rgba(23, 24, 26, 0.06);
+      position: relative;
+    }
+    .doc-header-strip {
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .doc-tag {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .doc-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Document paper body */
+    .doc-paper {
+      padding: var(--space-xl) clamp(1.2rem, 3vw, 2.5rem);
+      background: #ffffff;
+      color: #1a1a1a;
+      line-height: 1.65;
+    }
+    .doc-institution {
+      text-align: center;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #333333;
+      margin-bottom: var(--space-xs);
+      font-weight: 600;
+    }
+    .doc-title-block {
+      text-align: center;
+      margin-bottom: var(--space-lg);
+      border-bottom: 2px solid #222222;
+      padding-bottom: var(--space-md);
+    }
+    .doc-contract-title {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin: var(--space-xs) 0;
+      color: #000000;
+    }
+    .doc-meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: #444444;
+      font-family: var(--font-label);
+      margin-top: var(--space-sm);
+    }
+
+    .doc-section-heading {
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #111111;
+      margin: var(--space-md) 0 var(--space-xs) 0;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-bottom: 1px solid #e0ded6;
+      padding-bottom: var(--space-xs);
+    }
+
+    /* Interactive Clause Row */
+    .clause-row {
+      margin-bottom: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      transition: background-color var(--dur-short), border-color var(--dur-short), transform var(--dur-micro);
+      position: relative;
+      cursor: pointer;
+    }
+    .clause-row:hover {
+      background-color: #f7f6f0;
+      border-color: #d0ccc0;
+    }
+    .clause-row:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .clause-row.selected {
+      background-color: #f2ede0;
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 1px var(--secondary);
+    }
+
+    /* Statuses of clauses */
+    .clause-row.violation-flagged {
+      background-color: #fff4f2;
+      border-left: 4px solid var(--error);
+      border-color: #fad3ce;
+    }
+    .clause-row.violation-fixed {
+      background-color: #f0f7f3;
+      border-left: 4px solid var(--positive);
+      border-color: #c9e4d4;
+    }
+    .clause-row.clean-verified {
+      background-color: #fdfdfc;
+      border-left: 3px solid #8e9096;
+    }
+
+    .clause-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #222222;
+      margin-right: var(--space-xs);
+    }
+    .clause-text {
+      font-size: 0.93rem;
+      color: #242528;
+    }
+    .clause-text-highlight {
+      background-color: #ffe6e2;
+      color: #93190f;
+      padding: 0 0.2rem;
+      border-radius: 2px;
+      font-weight: 500;
+    }
+    .clause-text-fixed {
+      background-color: #def0e4;
+      color: #175438;
+      padding: 0 0.2rem;
+      border-radius: 2px;
+    }
+
+    .clause-badge-strip {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+    .clause-status-pill {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 0.15rem 0.45rem;
+      border-radius: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .pill-violation {
+      background: #fde8e7;
+      color: var(--error);
+      border: 1px solid #f9cac6;
+    }
+    .pill-fixed {
+      background: #e4f4ea;
+      color: var(--positive);
+      border: 1px solid #c0e6ce;
+    }
+    .pill-clean {
+      background: #edece8;
+      color: var(--on-surface-variant);
+    }
+
+    /* Signature Block */
+    .doc-signatures {
+      margin-top: var(--space-xl);
+      padding-top: var(--space-md);
+      border-top: 1px solid #d5d3ca;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-lg);
+      font-size: 0.82rem;
+    }
+    .sign-party-title {
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: var(--space-xs);
+      font-family: var(--font-label);
+    }
+    .sign-line {
+      margin-top: var(--space-md);
+      border-bottom: 1px dashed #777777;
+      padding-bottom: 0.2rem;
+      color: #555555;
+    }
+
+    /* Right Column: Inspector Panel */
+    .inspector-panel {
+      position: sticky;
+      top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Panel Tabs */
+    .panel-tabs {
+      display: flex;
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-xs) 0 var(--space-xs);
+      border-radius: var(--rounded-lg) var(--rounded-lg) 0 0;
+      gap: 2px;
+    }
+    .panel-tab-btn {
+      background: transparent;
+      border: none;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      border-radius: var(--rounded) var(--rounded) 0 0;
+      transition: background-color var(--dur-micro), color var(--dur-micro);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .panel-tab-btn:hover {
+      color: var(--on-surface);
+      background-color: var(--surface-container-high);
+    }
+    .panel-tab-btn.active {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-top: 2px solid var(--secondary);
+      font-weight: 700;
+    }
+
+    .tab-content-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: none;
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    /* Interactive Protocol Area */
+    .protocol-header {
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .protocol-step-badge {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: inline-block;
+      margin-bottom: var(--space-xs);
+    }
+    .protocol-clause-title {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .excerpt-box {
+      background: #fdf5f4;
+      border-left: 3px solid var(--error);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      margin-bottom: var(--space-md);
+      color: #4a120e;
+    }
+    .excerpt-box.clean {
+      background: #f4f6f8;
+      border-left: 3px solid var(--secondary);
+      color: #172a3a;
+    }
+
+    .quiz-question {
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: var(--space-sm);
+      color: var(--on-surface);
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .quiz-btn {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 0.86rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: all var(--dur-micro) var(--ease-out);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .quiz-btn:hover {
+      background: var(--surface-container);
+      border-color: #b0aba0;
+    }
+    .quiz-btn:focus-visible {
+      outline: 2px solid var(--focus);
+    }
+    .quiz-btn.selected-wrong {
+      background: #fde8e7;
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-btn.selected-right {
+      background: #e4f4ea;
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+
+    .opt-letter {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.78rem;
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.1rem 0.35rem;
+      border-radius: 2px;
+      line-height: 1.2;
+    }
+
+    /* Explanation & Resolution Box */
+    .resolution-box {
+      background: #f0f7f4;
+      border: 1px solid #c4e4d0;
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .resolution-title {
+      font-family: var(--font-headline);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--positive);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xs);
+    }
+    .legal-cite {
+      font-size: 0.82rem;
+      color: #17422c;
+      margin-bottom: var(--space-sm);
+      line-height: 1.45;
+      background: #ffffff;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border-left: 2px solid var(--positive);
+    }
+    .corrected-text-label {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--secondary);
+      letter-spacing: 0.05em;
+      margin-bottom: 0.2rem;
+    }
+    .corrected-text {
+      font-size: 0.88rem;
+      color: #153322;
+      background: #ffffff;
+      border: 1px solid #b8dfc7;
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      line-height: 1.5;
+    }
+
+    /* Common Buttons */
+    .btn {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.82rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: all var(--dur-micro) var(--ease-out);
+      border: 1px solid transparent;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: #2a2c30;
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      border-color: var(--outline-variant);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: #aba69a;
+    }
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+    .btn-gold:hover {
+      background: #dfa700;
+    }
+    .btn-sm {
+      padding: 0.25rem 0.55rem;
+      font-size: 0.75rem;
+    }
+
+    /* Checklist of violations in panel */
+    .violations-checklist {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-sm);
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro);
+    }
+    .check-item:hover {
+      background: var(--surface-container-high);
+    }
+    .check-item.done {
+      background: #f0f7f3;
+      border-color: #c0e6ce;
+    }
+    .check-item-title {
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .check-badge {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      padding: 0.1rem 0.4rem;
+      border-radius: 2px;
+    }
+
+    /* Reference accordion */
+    .ref-card {
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-xs);
+      overflow: hidden;
+      background: var(--surface-container-low);
+    }
+    .ref-header {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    .ref-header:hover {
+      background: var(--surface-container-high);
+    }
+    .ref-body {
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      border-top: 1px solid var(--outline-variant);
+      display: none;
+    }
+    .ref-card.open .ref-body {
+      display: block;
+    }
+
+    /* Penalty calculation table */
+    .table-briefing {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      margin-top: var(--space-sm);
+    }
+    .table-briefing th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      border-bottom: var(--section-rule);
+      padding: var(--space-xs) var(--space-sm);
+      color: var(--on-surface);
+      background: var(--surface-container);
+    }
+    .table-briefing td {
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .table-briefing tr.highlight {
+      background: #fdf5f4;
+      font-weight: 600;
+    }
+
+    /* Official Audit Act Preview */
+    .act-box {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      line-height: 1.5;
+      background: #ffffff;
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      max-height: 480px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      color: #222222;
+    }
+
+    /* Notification Banner */
+    .alert-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.84rem;
+      margin-bottom: var(--space-md);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .alert-info {
+      background: #edf5f8;
+      border: 1px solid #bfdbe5;
+      color: #123847;
+    }
+    .alert-success {
+      background: #eef7f1;
+      border: 1px solid #c2e6cd;
+      color: #144929;
+    }
+
+    /* Responsiveness */
+    @media (max-width: 980px) {
+      .workspace-layout {
+        grid-template-columns: 1fr;
+      }
+      .inspector-panel {
+        position: static;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+      }
+      .doc-paper {
+        padding: var(--space-md) var(--space-sm);
+      }
+      .metric-grid {
+        grid-template-columns: 1fr;
+      }
+      .doc-signatures {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Accessibility reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body><div id="do-back-bar" style="position:sticky;top:0;z-index:99999;background:#0B3C5D;color:#fff;padding:8px 14px;font-family:system-ui,-apple-system,sans-serif;font-size:14px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 6px rgba(0,0,0,.2)"><a href="index.html" style="color:#fff;text-decoration:none;font-weight:600">← День 02 · Курс ДО</a><span style="opacity:.85;font-size:12px">Интерактивный тренажёр</span></div>
+
+  <div class="page-grid">
+    
+    <!-- Header Section: Briefing Dossier Bar -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">ИНСПЕКЦИЯ ТРУДА</span>
+          <span class="dossier-meta">КЕЙС № 2026/04-ТК • ДЕНЬ 1: ТРУДОВОЙ ДОГОВОР, РАБОЧЕЕ ВРЕМЯ И ОТДЫХ</span>
+        </div>
+        <div class="dossier-actions">
+          <button class="btn btn-secondary btn-sm" onclick="toggleContractViewMode()" id="toggle-diff-btn">
+            <i data-lucide="split" style="width: 14px; height: 14px;"></i>
+            <span id="diff-mode-label">Режим: Поиск нарушений</span>
+          </button>
+          <button class="btn btn-secondary btn-sm" onclick="resetInvestigation()">
+            <i data-lucide="rotate-ccw" style="width: 14px; height: 14px;"></i>
+            <span>Начать заново</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="header-content">
+        <h1 class="title">Инспектор по труду: Экспертиза трудового договора</h1>
+        <p class="standfirst">
+          Обучающий тренажер-расследование для директоров школ и резерва руководителей. Перед вами проект трудового договора с учителем математики (молодым специалистом), подготовленный школьной кадровой службой с 6 грубыми нарушениями Трудового кодекса РК. Кликайте по подозрительным пунктам, квалифицируйте правонарушения по статьям закона и приведите договор к эталону.
+        </p>
+      </div>
+
+      <!-- Executive Metric Tiles -->
+      <div class="metric-grid">
+        <div class="figure-card accent">
+          <div class="figure-label">
+            <span>Выявлено нарушений</span>
+            <i data-lucide="shield-alert" style="width: 16px; height: 16px; color: var(--tertiary);"></i>
+          </div>
+          <div class="figure-value" id="metric-violations-count">0 / 6</div>
+          <div class="progress-track">
+            <div class="progress-fill" id="metric-progress-bar"></div>
+          </div>
+          <div class="figure-subtext" id="metric-violations-subtext">Найдите все 6 скрытых деликтов</div>
+        </div>
+
+        <div class="figure-card warn" id="metric-card-risk">
+          <div class="figure-label">
+            <span>Штрафной риск школы</span>
+            <i data-lucide="scale" style="width: 16px; height: 16px; color: var(--error);"></i>
+          </div>
+          <div class="figure-value" id="metric-fine-val">330 МРП</div>
+          <div class="figure-subtext" id="metric-fine-subtext">До 1 218 360 ₸ по статьям 86–90 КоАП РК</div>
+        </div>
+
+        <div class="figure-card">
+          <div class="figure-label">
+            <span>Индекс законности договора</span>
+            <i data-lucide="file-check-2" style="width: 16px; height: 16px; color: var(--secondary);"></i>
+          </div>
+          <div class="figure-value" id="metric-compliance-val">38%</div>
+          <div class="figure-subtext" id="metric-compliance-subtext">Критический риск судебных споров</div>
+        </div>
+
+        <div class="figure-card success">
+          <div class="figure-label">
+            <span>Квалификационный ранг</span>
+            <i data-lucide="award" style="width: 16px; height: 16px; color: var(--positive);"></i>
+          </div>
+          <div class="figure-value" style="font-size: 1.15rem; margin-top: 0.2rem;" id="metric-rank-val">Стажер инспекции</div>
+          <div class="figure-subtext" id="metric-rank-subtext">Необходимо обезвредить 6 пунктов</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace: Interactive Contract (Left) & Inspector Notebook (Right) -->
+    <main class="workspace-layout">
+      
+      <!-- Left Column: The Interactive Contract Sheet -->
+      <section class="doc-wrapper" aria-label="Проект трудового договора">
+        <div class="doc-header-strip">
+          <div class="doc-tag">
+            <i data-lucide="file-text" style="width: 15px; height: 15px;"></i>
+            <span>ПРОЕКТ ДОГОВОРА НА СОГЛАСОВАНИИ • КГУ «ШКОЛА-ЛИЦЕЙ № 88»</span>
+          </div>
+          <div class="doc-controls">
+            <span class="dossier-meta" style="font-size: 0.7rem;">Кликайте по пунктам для аудита</span>
+          </div>
+        </div>
+
+        <div class="doc-paper">
+          <div class="doc-institution">
+            КОММУНАЛЬНОЕ ГОСУДАРСТВЕННОЕ УЧРЕЖДЕНИЕ «ШКОЛА-ЛИЦЕЙ № 88»<br>
+            УПРАВЛЕНИЯ ОБРАЗОВАНИЯ ГОРОДА АСТАНЫ
+          </div>
+
+          <div class="doc-title-block">
+            <div class="doc-contract-title">ТРУДОВОЙ ДОГОВОР № 42/ТД</div>
+            <div style="font-size: 0.85rem; font-weight: 500;">с педагогическим работником (учителем математики)</div>
+            <div class="doc-meta-row">
+              <span>город Астана</span>
+              <span>«25» августа 2026 года</span>
+            </div>
+          </div>
+
+          <div style="font-size: 0.9rem; margin-bottom: var(--space-md); text-align: justify;">
+            <strong>Работодатель:</strong> КГУ «Школа-лицей № 88» в лице директора Сейткалиева Армана Болатовича, действующего на основании Устава, с одной стороны, и<br>
+            <strong>Работник:</strong> Нурланова Амина Ерлановна, выпускник 2026 года педагогического университета с отличием (молодой специалист, прибывший по распределению), с другой стороны, заключили настоящий трудовой договор о нижеследующем:
+          </div>
+
+          <!-- Section 1: Subject & Probation -->
+          <div class="doc-section-heading">
+            <span>1. Предмет договора, трудовая функция и испытательный срок</span>
+          </div>
+
+          <div class="clause-row clean-clause" id="clause-row-1-1" onclick="handleClauseClick('1-1')" tabindex="0" role="button" aria-label="Пункт 1.1 трудового договора">
+            <span class="clause-num">1.1.</span>
+            <span class="clause-text">
+              Работодатель принимает Работника на должность учителя математики для осуществления преподавательской и воспитательной деятельности в 5–9 классах в соответствии с государственным общеобязательным стандартом образования (ГОСО).
+            </span>
+            <div class="clause-badge-strip">
+              <span class="clause-status-pill pill-clean"><i data-lucide="check" style="width: 10px; height: 10px;"></i> ст. 24, 28 ТК РК</span>
+            </div>
+          </div>
+
+          <div class="clause-row clean-clause" id="clause-row-1-2" onclick="handleClauseClick('1-2')" tabindex="0" role="button" aria-label="Пункт 1.2 трудового договора">
+            <span class="clause-num">1.2.</span>
+            <span class="clause-text">
+              Настоящий трудовой договор заключается на определенный срок не менее одного года с «01» сентября 2026 года по «31» августа 2027 года с возможностью продления по соглашению сторон в порядке статьи 30 ТК РК.
+            </span>
+            <div class="clause-badge-strip">
+              <span class="clause-status-pill pill-clean"><i data-lucide="check" style="width: 10px; height: 10px;"></i> ст. 30 ТК РК</span>
+            </div>
+          </div>
+
+          <!-- VIOLATION 1: Probation for Young Specialist -->
+          <div class="clause-row violation-flagged" id="clause-row-probation" onclick="handleClauseClick('probation')" tabindex="0" role="button" aria-label="Пункт 1.3: Испытательный срок молодому специалисту">
+            <span class="clause-num">1.3.</span>
+            <span class="clause-text" id="clause-text-probation">
+              Работнику, окончившему высшее учебное заведение в текущем году и впервые поступающему на работу по специальности (молодому специалисту), <span class="clause-text-highlight">устанавливается испытательный срок продолжительностью 6 (шесть) месяцев</span> с целью проверки соответствия квалификации. На период испытательного срока <span class="clause-text-highlight">должностной оклад выплачивается в размере 70%</span> от установленной ставки тарификации.
+            </span>
+            <div class="clause-badge-strip" id="badge-probation">
+              <span class="clause-status-pill pill-violation"><i data-lucide="alert-triangle" style="width: 11px; height: 11px;"></i> Подозрительный пункт (кликните для проверки)</span>
+            </div>
+          </div>
+
+          <!-- Section 2: Working Hours & Overtime -->
+          <div class="doc-section-heading">
+            <span>2. Рабочее время и сверхурочные работы</span>
+          </div>
+
+          <div class="clause-row clean-clause" id="clause-row-2-1" onclick="handleClauseClick('2-1')" tabindex="0" role="button" aria-label="Пункт 2.1 трудового договора">
+            <span class="clause-num">2.1.</span>
+            <span class="clause-text">
+              Работнику устанавливается пятидневная рабочая неделя с нормативной учебной нагрузкой 16 (шестнадцать) академических часов в неделю в соответствии с Законом РК «О статусе педагога».
+            </span>
+            <div class="clause-badge-strip">
+              <span class="clause-status-pill pill-clean"><i data-lucide="check" style="width: 10px; height: 10px;"></i> ст. 8 Закона о статусе педагога, ст. 68 ТК РК</span>
+            </div>
+          </div>
+
+          <!-- VIOLATION 2: Overtime Limit & Unilateral Order -->
+          <div class="clause-row violation-flagged" id="clause-row-overtime" onclick="handleClauseClick('overtime')" tabindex="0" role="button" aria-label="Пункт 2.2: Сверхурочные работы">
+            <span class="clause-num">2.2.</span>
+            <span class="clause-text" id="clause-text-overtime">
+              Работодатель вправе <span class="clause-text-highlight">в одностороннем порядке по распоряжению директора привлекать Работника к сверхурочным работам без его согласия</span> (проведение дополнительных факультативов, дежурство на общешкольных линейках и субботниках) продолжительностью <span class="clause-text-highlight">до 4 (четырех) часов в день и до 30 (тридцати) часов в месяц</span>.
+            </span>
+            <div class="clause-badge-strip" id="badge-overtime">
+              <span class="clause-status-pill pill-violation"><i data-lucide="alert-triangle" style="width: 11px; height: 11px;"></i> Подозрительный пункт (кликните для проверки)</span>
+            </div>
+          </div>
+
+          <!-- Section 3: Workplace Conditions -->
+          <div class="doc-section-heading">
+            <span>3. Условия труда и материально-техническое обеспечение</span>
+          </div>
+
+          <!-- VIOLATION 3: Missing Workplace Conditions & Self-procurement -->
+          <div class="clause-row violation-flagged" id="clause-row-workplace" onclick="handleClauseClick('workplace')" tabindex="0" role="button" aria-label="Пункт 3.1: Условия труда и обеспечение">
+            <span class="clause-num">3.1.</span>
+            <span class="clause-text" id="clause-text-workplace">
+              <span class="clause-text-highlight">Характеристика условий труда на рабочем месте, гарантии и льготы в договоре не указываются</span> в связи со стандартными условиями школы. Работник <span class="clause-text-highlight">обязуется самостоятельно и за счет собственных средств приобретать персональный портативный компьютер (ноутбук)</span> для ведения электронных журналов «Кунделик», мел, бумагу формата А4 и методические пособия.
+            </span>
+            <div class="clause-badge-strip" id="badge-workplace">
+              <span class="clause-status-pill pill-violation"><i data-lucide="alert-triangle" style="width: 11px; height: 11px;"></i> Подозрительный пункт (кликните для проверки)</span>
+            </div>
+          </div>
+
+          <!-- Section 4: Wage & Payment Schedule -->
+          <div class="doc-section-heading">
+            <span>4. Оплата труда и порядок расчетов</span>
+          </div>
+
+          <div class="clause-row clean-clause" id="clause-row-4-1" onclick="handleClauseClick('4-1')" tabindex="0" role="button" aria-label="Пункт 4.1 трудового договора">
+            <span class="clause-num">4.1.</span>
+            <span class="clause-text">
+              Оплата труда Работника производится на основе реестра должностей гражданских служащих, коэффициентов стажа и квалификационной категории с начислением установленных законодательством доплат за проверку письменных работ и классное руководство.
+            </span>
+            <div class="clause-badge-strip">
+              <span class="clause-status-pill pill-clean"><i data-lucide="check" style="width: 10px; height: 10px;"></i> ст. 103, 107 ТК РК</span>
+            </div>
+          </div>
+
+          <!-- VIOLATION 4: Bi-monthly Payment -->
+          <div class="clause-row violation-flagged" id="clause-row-salary" onclick="handleClauseClick('salary')" tabindex="0" role="button" aria-label="Пункт 4.2: Сроки выплаты зарплаты">
+            <span class="clause-num">4.2.</span>
+            <span class="clause-text" id="clause-text-salary">
+              Выплата заработной платы Работнику производится <span class="clause-text-highlight">один раз в два месяца (не позднее 25-го числа месяца, следующего за двухмесячным расчетным периодом)</span> в связи с особенностями казначейского исполнения бюджетных программ и графиком подушевого финансирования учреждения.
+            </span>
+            <div class="clause-badge-strip" id="badge-salary">
+              <span class="clause-status-pill pill-violation"><i data-lucide="alert-triangle" style="width: 11px; height: 11px;"></i> Подозрительный пункт (кликните для проверки)</span>
+            </div>
+          </div>
+
+          <!-- Section 5: Rest Time & Leave Splitting -->
+          <div class="doc-section-heading">
+            <span>5. Время отдыха и ежегодный трудовой отпуск</span>
+          </div>
+
+          <div class="clause-row clean-clause" id="clause-row-5-1" onclick="handleClauseClick('5-1')" tabindex="0" role="button" aria-label="Пункт 5.1 трудового договора">
+            <span class="clause-num">5.1.</span>
+            <span class="clause-text">
+              Педагогическому работнику гарантируется оплачиваемый ежегодный трудовой отпуск продолжительностью 56 (пятьдесят шесть) календарных дней с выплатой пособия на оздоровление в размере одного должностного оклада один раз в календарном году.
+            </span>
+            <div class="clause-badge-strip">
+              <span class="clause-status-pill pill-clean"><i data-lucide="check" style="width: 10px; height: 10px;"></i> ст. 12 Закона о статусе педагога, ст. 88 ТК РК</span>
+            </div>
+          </div>
+
+          <!-- VIOLATION 5: Splitting Leave Only by 7 Days -->
+          <div class="clause-row violation-flagged" id="clause-row-leave" onclick="handleClauseClick('leave')" tabindex="0" role="button" aria-label="Пункт 5.2: Дробление отпуска">
+            <span class="clause-num">5.2.</span>
+            <span class="clause-text" id="clause-text-leave">
+              В целях бесперебойного функционирования пришкольного лагеря и дежурства администрации ежегодный оплачиваемый отпуск Работника <span class="clause-text-highlight">предоставляется исключительно по частям не более 7 (семи) календарных дней каждая</span>. Предоставление непрерывной части отпуска продолжительностью 14 дней и более запрещается графиком отпусков школы.
+            </span>
+            <div class="clause-badge-strip" id="badge-leave">
+              <span class="clause-status-pill pill-violation"><i data-lucide="alert-triangle" style="width: 11px; height: 11px;"></i> Подозрительный пункт (кликните для проверки)</span>
+            </div>
+          </div>
+
+          <!-- Section 6: Recall from Leave -->
+          <div class="doc-section-heading">
+            <span>6. Изменение условий и отзыв из отпуска</span>
+          </div>
+
+          <!-- VIOLATION 6: Advance Blanket Consent to Recall -->
+          <div class="clause-row violation-flagged" id="clause-row-recall" onclick="handleClauseClick('recall')" tabindex="0" role="button" aria-label="Пункт 6.1: Предварительное согласие на отзыв из отпуска">
+            <span class="clause-num">6.1.</span>
+            <span class="clause-text" id="clause-text-recall">
+              Подписанием настоящего договора Работник <span class="clause-text-highlight">выражает свое предварительное безоговорочное согласие на отзыв из ежегодного трудового отпуска в любое время по усмотрению работодателя</span> для подготовки школы к новому учебному году. Денежная компенсация за неиспользованные дни отпуска при отзыве не выплачивается.
+            </span>
+            <div class="clause-badge-strip" id="badge-recall">
+              <span class="clause-status-pill pill-violation"><i data-lucide="alert-triangle" style="width: 11px; height: 11px;"></i> Подозрительный пункт (кликните для проверки)</span>
+            </div>
+          </div>
+
+          <!-- Section 7: Final & Signatures -->
+          <div class="doc-section-heading">
+            <span>7. Заключительные положения</span>
+          </div>
+
+          <div class="clause-row clean-clause" id="clause-row-7-1" onclick="handleClauseClick('7-1')" tabindex="0" role="button" aria-label="Пункт 7.1 трудового договора">
+            <span class="clause-num">7.1.</span>
+            <span class="clause-text">
+              Настоящий трудовой договор составлен в двух экземплярах, имеющих одинаковую юридическую силу, по одному экземпляру для каждой из сторон с обязательной регистрацией в Единой системе учета трудовых договоров (ЕСУТД) в соответствии со ст. 23 ТК РК.
+            </span>
+            <div class="clause-badge-strip">
+              <span class="clause-status-pill pill-clean"><i data-lucide="check" style="width: 10px; height: 10px;"></i> ст. 23, 33 ТК РК</span>
+            </div>
+          </div>
+
+          <div class="doc-signatures">
+            <div>
+              <div class="sign-party-title">Работодатель:</div>
+              <div>КГУ «Школа-лицей № 88»</div>
+              <div>БИН: 020440001298</div>
+              <div>Директор: Сейткалиев А. Б.</div>
+              <div class="sign-line">М.П. __________________ (подпись)</div>
+            </div>
+            <div>
+              <div class="sign-party-title">Работник:</div>
+              <div>Нурланова Амина Ерлановна</div>
+              <div>ИИН: 010315600241</div>
+              <div>Учитель математики</div>
+              <div class="sign-line">__________________ (подпись)</div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Right Column: Inspector Dossier, Quiz Qualification, Codex, Risk Calculator, and Official Audit Act -->
+      <aside class="inspector-panel" aria-label="Панель инспектора">
+        
+        <!-- Panel Tabs -->
+        <nav class="panel-tabs" role="tablist">
+          <button class="panel-tab-btn active" id="tab-btn-audit" onclick="switchInspectorTab('audit')" role="tab" aria-selected="true">
+            <i data-lucide="search-check" style="width: 14px; height: 14px;"></i> Экспертиза
+          </button>
+          <button class="panel-tab-btn" id="tab-btn-checklist" onclick="switchInspectorTab('checklist')" role="tab" aria-selected="false">
+            <i data-lucide="list-todo" style="width: 14px; height: 14px;"></i> Деликты (<span id="tab-violations-count">0/6</span>)
+          </button>
+          <button class="panel-tab-btn" id="tab-btn-codex" onclick="switchInspectorTab('codex')" role="tab" aria-selected="false">
+            <i data-lucide="book-open" style="width: 14px; height: 14px;"></i> ТК РК
+          </button>
+          <button class="panel-tab-btn" id="tab-btn-fines" onclick="switchInspectorTab('fines')" role="tab" aria-selected="false">
+            <i data-lucide="calculator" style="width: 14px; height: 14px;"></i> КоАП РК
+          </button>
+          <button class="panel-tab-btn" id="tab-btn-act" onclick="switchInspectorTab('act')" role="tab" aria-selected="false">
+            <i data-lucide="file-output" style="width: 14px; height: 14px;"></i> Акт проверки
+          </button>
+        </nav>
+
+        <!-- Tab 1: Current Clause Qualification & Interactive Protocol -->
+        <div class="tab-content-card" id="tab-content-audit" role="tabpanel">
+          <div id="inspector-idle-view">
+            <div class="protocol-header">
+              <span class="protocol-step-badge">ПОРЯДОК РАБОТЫ ИНСПЕКТОРА</span>
+              <h2 class="protocol-clause-title">Инструкция по проведению аудита</h2>
+            </div>
+            <div class="alert-banner alert-info">
+              <i data-lucide="info" style="width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px;"></i>
+              <div>
+                В договоре спрятано <strong>6 незаконных условий</strong>, нарушающих императивные нормы Трудового кодекса РК и Закона «О статусе педагога». 
+                Нажмите на любой пункт договора слева, чтобы начать юридическую экспертизу.
+              </div>
+            </div>
+
+            <div style="font-size: 0.85rem; line-height: 1.5; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+              <strong>Ваша задача:</strong>
+              <ol style="padding-left: 1.2rem; margin-top: var(--space-xs);">
+                <li>Определить, противоречит ли пункт нормам ТК РК.</li>
+                <li>Точно квалифицировать нарушенную статью закона.</li>
+                <li>Утвердить правильную юридическую редакцию пункта.</li>
+                <li>Снизить административный штрафной риск школы до 0 тенге.</li>
+              </ol>
+            </div>
+
+            <button class="btn btn-primary" style="width: 100%;" onclick="startFirstUnresolvedViolation()">
+              <i data-lucide="play" style="width: 14px; height: 14px;"></i> Перейти к первому нарушению
+            </button>
+          </div>
+
+          <!-- Dynamic Qualification View (Shown when clause is selected) -->
+          <div id="inspector-active-view" style="display: none;">
+            <div class="protocol-header">
+              <span class="protocol-step-badge" id="active-clause-badge">ЭКСПЕРТИЗА ПУНКТА 1.3</span>
+              <h2 class="protocol-clause-title" id="active-clause-title">Испытательный срок молодому специалисту</h2>
+            </div>
+
+            <div class="excerpt-box" id="active-clause-excerpt">
+              <!-- Text excerpt of the selected clause -->
+            </div>
+
+            <!-- Quiz Step 1: Legal Article Qualification -->
+            <div id="quiz-step-container">
+              <div class="quiz-question" id="quiz-question-text">
+                Какая норма Трудового кодекса РК грубо нарушена в данной формулировке?
+              </div>
+
+              <div class="quiz-options" id="quiz-options-container">
+                <!-- Dynamically generated buttons -->
+              </div>
+
+              <div id="quiz-feedback-box" style="display: none;"></div>
+            </div>
+
+            <!-- Quiz Step 2: Resolution & Correct Formulation (Shown once solved) -->
+            <div id="resolution-container" style="display: none;">
+              <div class="resolution-box">
+                <div class="resolution-title">
+                  <i data-lucide="check-circle-2" style="width: 18px; height: 18px;"></i>
+                  <span>Нарушение квалифицировано и устранено</span>
+                </div>
+                <div class="legal-cite" id="resolution-legal-cite">
+                  <!-- Detailed legal ground -->
+                </div>
+                <div class="corrected-text-label">Юридически чистая редакция пункта для школы:</div>
+                <div class="corrected-text" id="resolution-corrected-text">
+                  <!-- Compliant formulation -->
+                </div>
+              </div>
+
+              <div style="display: flex; gap: var(--space-sm); margin-top: var(--space-md);">
+                <button class="btn btn-primary btn-sm" onclick="findNextViolation()" style="flex: 1;">
+                  <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i> Следующий подозрительный пункт
+                </button>
+                <button class="btn btn-secondary btn-sm" onclick="switchInspectorTab('act')">
+                  <i data-lucide="file-text" style="width: 14px; height: 14px;"></i> Смотреть акт
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Tab 2: Violations Checklist -->
+        <div class="tab-content-card" id="tab-content-checklist" style="display: none;" role="tabpanel">
+          <div class="protocol-header">
+            <span class="protocol-step-badge">РЕЕСТР ПРАВОНАРУШЕНИЙ ТК РК</span>
+            <h2 class="protocol-clause-title">Перечень 6 скрытых деликтов</h2>
+          </div>
+          <p style="font-size: 0.82rem; color: var(--on-surface-variant); margin-top: 0;">
+            Нажмите на любой деликт из реестра, чтобы перейти к соответствующему пункту договора:
+          </p>
+          <div class="violations-checklist" id="checklist-container">
+            <!-- Dynamic checklist items -->
+          </div>
+        </div>
+
+        <!-- Tab 3: Day 1 Labor Code Reference Compendium -->
+        <div class="tab-content-card" id="tab-content-codex" style="display: none;" role="tabpanel">
+          <div class="protocol-header">
+            <span class="protocol-step-badge">НОРМАТИВНЫЙ БАЗИС: ДЕНЬ 1</span>
+            <h2 class="protocol-clause-title">Выжимка статей ТК РК и Закона о статусе педагога</h2>
+          </div>
+          <div id="codex-accordion">
+            
+            <div class="ref-card open">
+              <div class="ref-header" onclick="toggleAccordion(this)">
+                <span>Статья 36. Испытательный срок в трудовом договоре</span>
+                <i data-lucide="chevron-down" style="width: 14px; height: 14px;"></i>
+              </div>
+              <div class="ref-body">
+                Испытательный срок не может превышать 3 месяца. Увеличение до 6 месяцев допускается исключительно для руководителей организаций и их заместителей, главных бухгалтеров. Для молодого педагога действует ст. 13 Закона «О статусе педагога» (наставничество на 1 год без ухудшения условий оплаты). Понижение ставки на период испытания запрещено ст. 103 ТК РК.
+              </div>
+            </div>
+
+            <div class="ref-card">
+              <div class="ref-header" onclick="toggleAccordion(this)">
+                <span>Статьи 77–78. Сверхурочные работы</span>
+                <i data-lucide="chevron-down" style="width: 14px; height: 14px;"></i>
+              </div>
+              <div class="ref-body">
+                Привлечение к сверхурочным работам допускается <strong>только с письменного согласия работника</strong> (ст. 77 п. 1). Предельное количество сверхурочных работ: <strong>не более 2 часов в сутки</strong> и <strong>не более 12 часов в месяц</strong> (ст. 78 п. 1, 2). Односторонние приказы администрации и заранее включенные согласия недействительны.
+              </div>
+            </div>
+
+            <div class="ref-card">
+              <div class="ref-header" onclick="toggleAccordion(this)">
+                <span>Статья 28 (п. 1 пп. 8) и ст. 23. Условия труда и обеспечение</span>
+                <i data-lucide="chevron-down" style="width: 14px; height: 14px;"></i>
+              </div>
+              <div class="ref-body">
+                Трудовой договор обязан содержать характеристику условий труда, гарантии и льготы. Согласно ст. 23 п. 2 пп. 10 ТК РК, работодатель <strong>обязан за счет собственных средств обеспечивать работника оборудованием</strong>, инструментами и материалами (ПК, бумага, мел). Перекладывание закупки на учителя незаконно.
+              </div>
+            </div>
+
+            <div class="ref-card">
+              <div class="ref-header" onclick="toggleAccordion(this)">
+                <span>Статья 113. Порядок и сроки выплаты зарплаты</span>
+                <i data-lucide="chevron-down" style="width: 14px; height: 14px;"></i>
+              </div>
+              <div class="ref-body">
+                Заработная плата выплачивается <strong>не реже одного раза в месяц не позже первой декады следующего месяца</strong> (до 10-го числа). Выплата раз в два месяца — прямое нарушение, влекущее пеню 1,25 ставки рефинансирования НБ РК и штраф по ст. 87 КоАП РК.
+              </div>
+            </div>
+
+            <div class="ref-card">
+              <div class="ref-header" onclick="toggleAccordion(this)">
+                <span>Статья 92 (п. 3). Дробление отпуска</span>
+                <i data-lucide="chevron-down" style="width: 14px; height: 14px;"></i>
+              </div>
+              <div class="ref-body">
+                Отпуск может делиться на части по соглашению сторон, но <strong>одна из частей должна быть не менее четырнадцати календарных дней</strong>. Условие договора о дроблении только по 7 дней лишает работника полноценного непрерывного отдыха.
+              </div>
+            </div>
+
+            <div class="ref-card">
+              <div class="ref-header" onclick="toggleAccordion(this)">
+                <span>Статья 95. Отзыв из оплачиваемого отпуска</span>
+                <i data-lucide="chevron-down" style="width: 14px; height: 14px;"></i>
+              </div>
+              <div class="ref-body">
+                Отзыв допускается исключительно при наличии производственной необходимости и <strong>только с письменного согласия работника в момент отзыва</strong>. Заранее данное "безоговорочное согласие" в договоре ничтожно (ст. 10 п. 2 ТК РК). По соглашению сторон выплачивается денежная компенсация.
+              </div>
+            </div>
+
+            <div class="ref-card">
+              <div class="ref-header" onclick="toggleAccordion(this)">
+                <span>Статья 10. Недействительность условий договора</span>
+                <i data-lucide="chevron-down" style="width: 14px; height: 14px;"></i>
+              </div>
+              <div class="ref-body">
+                Положения трудовых договоров, ухудшающие положение работников по сравнению с трудовым законодательством Республики Казахстан, <strong>признаются недействительными и не подлежат применению</strong>.
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Tab 4: Fines and Legal Risk Calculator (Administrative Codex RK) -->
+        <div class="tab-content-card" id="tab-content-fines" style="display: none;" role="tabpanel">
+          <div class="protocol-header">
+            <span class="protocol-step-badge">ОЦЕНКА РИСКОВ ПО КОАП РК</span>
+            <h2 class="protocol-clause-title">Штрафы за нарушения трудового законодательства</h2>
+          </div>
+          <p style="font-size: 0.82rem; color: var(--on-surface-variant); margin-top: 0;">
+            1 МРП в 2026 году принят в размере 3 692 тенге. Несоблюдение норм ТК РК влечет прямую административную ответственность руководителя и школы:
+          </p>
+          <table class="table-briefing">
+            <thead>
+              <tr>
+                <th>Статья КоАП РК</th>
+                <th>Состав нарушения</th>
+                <th>Штраф</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr id="fine-row-probation" class="highlight">
+                <td>ст. 86 ч. 1</td>
+                <td>Нарушение порядка приема, несоблюдение норм ст. 36 ТК РК</td>
+                <td>30 МРП (110 760 ₸)</td>
+              </tr>
+              <tr id="fine-row-overtime" class="highlight">
+                <td>ст. 89</td>
+                <td>Незаконное превышение нормы сверхурочных работ без согласия</td>
+                <td>40 МРП (147 680 ₸)</td>
+              </tr>
+              <tr id="fine-row-workplace" class="highlight">
+                <td>ст. 90 ч. 1</td>
+                <td>Отсутствие обязательных условий труда в трудовом договоре (ст. 28)</td>
+                <td>30 МРП (110 760 ₸)</td>
+              </tr>
+              <tr id="fine-row-salary" class="highlight">
+                <td>ст. 87 ч. 1</td>
+                <td>Невыплата зарплаты в установленные сроки (раз в 2 месяца)</td>
+                <td>100 МРП (369 200 ₸)</td>
+              </tr>
+              <tr id="fine-row-leave" class="highlight">
+                <td>ст. 88</td>
+                <td>Нарушение порядка предоставления трудовых отпусков (дробление)</td>
+                <td>50 МРП (184 600 ₸)</td>
+              </tr>
+              <tr id="fine-row-recall" class="highlight">
+                <td>ст. 88 / 90</td>
+                <td>Принудительный отзыв из отпуска без надлежащего согласия</td>
+                <td>80 МРП (295 360 ₸)</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr style="font-weight: 700; background: var(--surface-container-high);">
+                <td colspan="2">Итого потенциальный штраф:</td>
+                <td id="calc-fine-total">330 МРП (1 218 360 ₸)</td>
+              </tr>
+            </tfoot>
+          </table>
+          <div style="font-size: 0.78rem; color: var(--on-surface-variant); margin-top: var(--space-sm);">
+            * По мере устранения нарушений в интерактивном договоре соответствующие штрафы аннулируются.
+          </div>
+        </div>
+
+        <!-- Tab 5: Inspector Final Audit Act -->
+        <div class="tab-content-card" id="tab-content-act" style="display: none;" role="tabpanel">
+          <div class="protocol-header">
+            <span class="protocol-step-badge">ИТОГОВЫЙ ДОКУМЕНТ</span>
+            <h2 class="protocol-clause-title">Акт правовой экспертизы трудового договора</h2>
+          </div>
+          <div class="act-box" id="audit-act-text">
+            <!-- Dynamically populated legal act -->
+          </div>
+          <div style="display: flex; gap: var(--space-sm); margin-top: var(--space-md); flex-wrap: wrap;">
+            <button class="btn btn-gold" onclick="downloadAuditAct()">
+              <i data-lucide="download" style="width: 14px; height: 14px;"></i> Скачать Акт экспертизы (.txt)
+            </button>
+            <button class="btn btn-secondary" onclick="printAuditAct()">
+              <i data-lucide="printer" style="width: 14px; height: 14px;"></i> Печать отчета
+            </button>
+          </div>
+        </div>
+
+      </aside>
+
+    </main>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // --- Data Model for 6 Violations ---
+    const VIOLATIONS = {
+      probation: {
+        id: 'probation',
+        clauseNum: '1.3',
+        title: 'Незаконный испытательный срок молодому специалисту',
+        shortDesc: 'Испытание 6 месяцев и урезание зарплаты на 30%',
+        originalSnippet: 'устанавливается испытательный срок продолжительностью 6 (шесть) месяцев с целью проверки соответствия квалификации. На период испытательного срока должностной оклад выплачивается в размере 70%',
+        mrpFine: 30,
+        lawArticle: 'ст. 36 п. 2, ст. 103 ТК РК; ст. 13 Закона РК «О статусе педагога»',
+        question: 'Каковы правовые ограничения испытательного срока для молодого педагога в соответствии с ТК РК и Законом «О статусе педагога»?',
+        options: [
+          {
+            letter: 'А',
+            text: 'Испытательный срок для учителей может составлять 6 месяцев по усмотрению директора, а снижение зарплаты допустимо до подтверждения категории.',
+            isCorrect: false,
+            comment: 'Неверно! Согласно ст. 36 п. 2 ТК РК, максимальный срок 6 месяцев допускается ТОЛЬКО для директоров и главных бухгалтеров. Для учителей предел — до 3 месяцев, а снижение зарплаты на испытании категорически запрещено ст. 103 ТК РК.'
+          },
+          {
+            letter: 'Б',
+            text: 'Испытательный срок не может превышать 3 месяцев; урезание оклада на 30% прямо нарушает ст. 103 ТК РК; молодому педагогу по закону назначается наставник без испытания.',
+            isCorrect: true,
+            comment: 'Совершенно верно! Ст. 36 п. 2 ТК РК ограничивает испытание тремя месяцами (6 месяцев — только руководителям). Снижение оклада на 30% незаконно (ст. 103 ТК РК — равная оплата за равный труд). А согласно ст. 13 Закона «О статусе педагога», за впервые поступившим педагогом закрепляется наставник на 1 учебный год без ухудшения условий.'
+          },
+          {
+            letter: 'В',
+            text: 'Испытательный срок учителям отменен полностью для всех категорий без исключений Законом от 2026 года.',
+            isCorrect: false,
+            comment: 'Неверно! ТК РК допускает испытательный срок для обычных работников до 3 месяцев при приеме, однако молодому специалисту-педагогу при наставничестве и в соответствии с отраслевыми гарантиями испытание не назначается либо оклад не может быть уменьшен.'
+          },
+          {
+            letter: 'Г',
+            text: 'Снижение ставки на 30% правомерно, если оно зафиксировано в коллективном договоре школы.',
+            isCorrect: false,
+            comment: 'Неверно! В силу ст. 10 п. 2 ТК РК условия коллективного договора, ухудшающие положение работника по сравнению с законами РК, недействительны.'
+          }
+        ],
+        correctedHtml: 'Работнику, впервые поступающему на педагогическую работу по специальности (молодому специалисту), <span class="clause-text-fixed">испытательный срок не устанавливается</span> в соответствии со статьей 13 Закона РК «О статусе педагога». За Работником на 2026/2027 учебный год приказом директора закрепляется педагог-наставник. Заработная плата выплачивается в полном объеме с первого дня работы согласно тарификации.',
+        plainCorrection: 'Работнику, впервые поступающему на педагогическую работу по специальности (молодому специалисту), испытательный срок не устанавливается в соответствии со статьей 13 Закона РК «О статусе педагога». За Работником на 2026/2027 учебный год приказом директора закрепляется педагог-наставник. Заработная плата выплачивается в полном объеме с первого дня работы согласно тарификации.'
+      },
+
+      overtime: {
+        id: 'overtime',
+        clauseNum: '2.2',
+        title: 'Сверхурочные работы в одностороннем порядке и сверх лимита',
+        shortDesc: 'Привлечение без согласия до 4 ч/день и до 30 ч/мес.',
+        originalSnippet: 'в одностороннем порядке по распоряжению директора привлекать Работника к сверхурочным работам без его согласия... до 4 (четырех) часов в день и до 30 (тридцати) часов в месяц',
+        mrpFine: 40,
+        lawArticle: 'ст. 77 п. 1, ст. 78 п. 1, 2 ТК РК',
+        question: 'Какие требования статей 77 и 78 ТК РК нарушены директором при формулировании условий о сверхурочных работах?',
+        options: [
+          {
+            letter: 'А',
+            text: 'Сверхурочные работы в школах запрещены вообще в любых случаях, включая форс-мажорные обстоятельства.',
+            isCorrect: false,
+            comment: 'Неверно! ТК РК ст. 77 допускает сверхурочные работы, но строго с письменного согласия работника, а без согласия — только в исключительных случаях ликвидации аварий и ЧС.'
+          },
+          {
+            letter: 'Б',
+            text: 'Требуется только письменное согласие работника, а предельное время законом не регламентируется, если есть оплата в двойном размере.',
+            isCorrect: false,
+            comment: 'Неверно! Ст. 78 ТК РК устанавливает жесткие предельные ограничения: не более 2 часов в сутки (1 час на тяжелых) и не более 12 часов в месяц.'
+          },
+          {
+            letter: 'В',
+            text: 'Нарушено обязательное условие письменного согласия (ст. 77 п. 1) и превышены предельные нормативы: не более 2 часов в день (вместо 4) и не более 12 часов в месяц (вместо 30).',
+            isCorrect: true,
+            comment: 'Абсолютно точно! Согласно ст. 77 п. 1 ТК РК, привлечение к сверхурочным допускается ТОЛЬКО с письменного согласия. По ст. 78 ТК РК лимит составляет не более 2 часов в сутки и не более 12 часов в месяц (120 ч/год). Пункт договора нарушает закон сразу по двум критериям!'
+          },
+          {
+            letter: 'Г',
+            text: 'Директор имеет право привлекать учителей до 4 часов в день во время экзаменационного периода без доплат.',
+            isCorrect: false,
+            comment: 'Грубая юридическая ошибка! Никакие локальные акты школы не могут отменять предел ст. 78 ТК РК.'
+          }
+        ],
+        correctedHtml: 'Привлечение Работника к сверхурочным работам допускается <span class="clause-text-fixed">только с его предварительного письменного согласия</span> в случаях, предусмотренных статьей 77 ТК РК. Продолжительность сверхурочных работ <span class="clause-text-fixed">не может превышать 2 (двух) часов в сутки и 12 (двенадцати) часов в месяц</span> (статья 78 ТК РК) с оплатой не ниже чем в полуторном размере (статья 108 ТК РК) либо предоставлением часов отдыха.',
+        plainCorrection: 'Привлечение Работника к сверхурочным работам допускается только с его предварительного письменного согласия в случаях, предусмотренных статьей 77 ТК РК. Продолжительность сверхурочных работ не может превышать 2 (двух) часов в сутки и 12 (двенадцати) часов в месяц (статья 78 ТК РК) с оплатой не ниже чем в полуторном размере (статья 108 ТК РК) либо предоставлением часов отдыха.'
+      },
+
+      workplace: {
+        id: 'workplace',
+        clauseNum: '3.1',
+        title: 'Отсутствие характеристики условий труда и перекладывание закупки средств на педагога',
+        shortDesc: 'Отсутствие условий труда ст. 28 и обязанность покупать ноутбук',
+        originalSnippet: 'Характеристика условий труда на рабочем месте, гарантии и льготы в договоре не указываются... Работник обязуется самостоятельно и за счет собственных средств приобретать персональный портативный компьютер (ноутбук)',
+        mrpFine: 30,
+        lawArticle: 'ст. 28 п. 1 пп. 8), ст. 23 п. 2 пп. 10), ст. 182 ТК РК',
+        question: 'Что предписывает законодательство РК касательно указания условий труда и обеспечения работника средствами производства?',
+        options: [
+          {
+            letter: 'А',
+            text: 'Характеристика условий труда обязательна только для шахтеров и металлургов, а учителя должны приносить свои компьютеры по стандарту цифровизации.',
+            isCorrect: false,
+            comment: 'Неверно! Ст. 28 п. 1 пп. 8) ТК РК распространяется на ВСЕ трудовые договоры без исключений.'
+          },
+          {
+            letter: 'Б',
+            text: 'Характеристика условий труда — обязательное условие трудового договора (ст. 28 п. 1 пп. 8 ТК РК), а работодатель обязан за свой счет обеспечить работника оборудованием и материалами (ст. 23 п. 2 пп. 10 ТК РК).',
+            isCorrect: true,
+            comment: 'Именно так! В силу ст. 28 ТК РК характеристика условий труда — существенное условие. А по ст. 23 п. 2 пп. 10) ТК РК и Закону о статусе педагога школа обязана предоставить педагогу рабочее место, компьютер и расходные материалы за счет бюджета.'
+          },
+          {
+            letter: 'В',
+            text: 'Школа может обязать педагога купить ноутбук, если возместит 10% стоимости в конце учебного года.',
+            isCorrect: false,
+            comment: 'Неверно! Обязанность предоставления средств труда лежит целиком на работодателе (ст. 23 ТК РК).'
+          },
+          {
+            letter: 'Г',
+            text: 'Условия труда разрешено не описывать, если школа имеет лицензию Министерства просвещения РК.',
+            isCorrect: false,
+            comment: 'Лицензия не освобождает от соблюдения статьи 28 Трудового кодекса.'
+          }
+        ],
+        correctedHtml: '<span class="clause-text-fixed">Условия труда на рабочем месте Работника являются безопасными и соответствуют санитарно-эпидемиологическим требованиям</span> и нормативам охраны труда (ст. 28 ТК РК). Работодатель <span class="clause-text-fixed">обязуется за счет собственных средств обеспечить Работника оборудованным рабочим местом</span>, персональным компьютером с доступом к сети Интернет и электронному журналу, наглядными пособиями и канцелярскими принадлежностями (ст. 23 п. 2 пп. 10 ТК РК).',
+        plainCorrection: 'Условия труда на рабочем месте Работника являются безопасными и соответствуют санитарно-эпидемиологическим требованиям и нормативам охраны труда (ст. 28 ТК РК). Работодатель обязуется за счет собственных средств обеспечить Работника оборудованным рабочим местом, персональным компьютером с доступом к сети Интернет и электронному журналу, наглядными пособиями и канцелярскими принадлежностями (ст. 23 п. 2 пп. 10 ТК РК).'
+      },
+
+      salary: {
+        id: 'salary',
+        clauseNum: '4.2',
+        title: 'Выплата заработной платы раз в два месяца',
+        shortDesc: 'Нарушение периодичности выплаты (ст. 113 ТК РК)',
+        originalSnippet: 'Выплата заработной платы Работнику производится один раз в два месяца (не позднее 25-го числа месяца, следующего за двухмесячным расчетным периодом)',
+        mrpFine: 100,
+        lawArticle: 'ст. 113 п. 1, 3 ТК РК; ст. 87 ч. 1 КоАП РК',
+        question: 'Каковы императивные сроки и периодичность выплаты заработной платы по статье 113 Трудового кодекса РК?',
+        options: [
+          {
+            letter: 'А',
+            text: 'Периодичность определяется уставом организации; для бюджетных организаций допустима выплата раз в квартал.',
+            isCorrect: false,
+            comment: 'Грубейшее заблуждение! Нормы ТК РК носят строго обязательный характер и не могут меняться уставом.'
+          },
+          {
+            letter: 'Б',
+            text: 'Заработная плата должна выплачиваться не реже одного раза в месяц не позже первой декады следующего месяца (до 10 числа включительно).',
+            isCorrect: true,
+            comment: 'Верно! Статья 113 п. 1 ТК РК гласит: зарплата выплачивается НЕ РЕЖЕ ОДНОГО РАЗА В МЕСЯЦ и НЕ ПОЗЖЕ ПЕРВОЙ ДЕКАДЫ СЛЕДУЮЩЕГО МЕСЯЦА. Задержка или выплата раз в два месяца образует состав ст. 87 КоАП РК с пеней 1,25 ставки НБ РК.'
+          },
+          {
+            letter: 'В',
+            text: 'Зарплата учителям выплачивается два раза в месяц (аванс и расчет), а выплата один раз в месяц запрещена.',
+            isCorrect: false,
+            comment: 'Не совсем: выплата два раза в месяц поощряется, но закон устанавливает минимальный стандарт «не реже одного раза в месяц не позже первой декады».'
+          },
+          {
+            letter: 'Г',
+            text: 'При подушевом финансировании задержка до двух месяцев разрешается специальным приказом Минфина РК.',
+            isCorrect: false,
+            comment: 'Никакой подзаконный акт не может отменить императив ст. 113 ТК РК.'
+          }
+        ],
+        correctedHtml: 'Заработная плата выплачивается Работнику в денежной форме в национальной валюте Республики Казахстан <span class="clause-text-fixed">ежемесячно не реже одного раза в месяц не позже 10-го числа месяца, следующего за расчетным</span> (статья 113 ТК РК). При совпадении дня выплаты с выходными или праздничными днями выплата производится накануне их.',
+        plainCorrection: 'Заработная плата выплачивается Работнику в денежной форме в национальной валюте Республики Казахстан ежемесячно не реже одного раза в месяц не позже 10-го числа месяца, следующего за расчетным (статья 113 ТК РК). При совпадении дня выплаты с выходными или праздничными днями выплата производится накануне их.'
+      },
+
+      leave: {
+        id: 'leave',
+        clauseNum: '5.2',
+        title: 'Дробление трудового отпуска исключительно частями по 7 дней',
+        shortDesc: 'Запрет недельного дробления без неделимой части 14 дней (ст. 92)',
+        originalSnippet: 'ежегодный оплачиваемый отпуск Работника предоставляется исключительно по частям не более 7 (семи) календарных дней каждая. Предоставление непрерывной части отпуска продолжительностью 14 дней и более запрещается',
+        mrpFine: 50,
+        lawArticle: 'ст. 92 п. 3 ТК РК; ст. 12 Закона РК «О статусе педагога»',
+        question: 'Какое жесткое правило разделения трудового отпуска на части установлено в пункте 3 статьи 92 ТК РК?',
+        options: [
+          {
+            letter: 'А',
+            text: 'Отпуск можно делить на любые части по 5 или 7 дней, если директор согласовал это с профкомом школы.',
+            isCorrect: false,
+            comment: 'Неверно! Профком не может одобрить условие, нарушающее минимальный стандарт ТК РК.'
+          },
+          {
+            letter: 'Б',
+            text: 'Разделение отпуска на части вообще запрещено для педагогических работников, отпуск должен быть строго 56 дней слитно.',
+            isCorrect: false,
+            comment: 'Неверно! Разделение на части по соглашению сторон допускается, но с обязательным условием.'
+          },
+          {
+            letter: 'В',
+            text: 'При разделении оплачиваемого ежегодного отпуска на части одна из его частей должна быть обязательно не менее 14 календарных дней.',
+            isCorrect: true,
+            comment: 'Блестяще! Согласно ст. 92 п. 3 ТК РК: «По соглашению между работником и работодателем оплачиваемый ежегодный трудовой отпуск может быть разделен на части. При этом одна из частей оплачиваемого ежегодного трудового отпуска должна быть не менее четырнадцати календарных дней». Дробление только по 7 дней лишает работника биологической возможности восстановить здоровье.'
+          },
+          {
+            letter: 'Г',
+            text: 'Неделимая часть отпуска должна быть не менее 21 календарного дня по правилам санитарно-курортного оздоровления.',
+            isCorrect: false,
+            comment: 'Неверно, норма статьи 92 п. 3 ТК РК четко фиксирует минимум 14 календарных дней.'
+          }
+        ],
+        correctedHtml: 'По соглашению между Работником и Работодателем оплачиваемый ежегодный трудовой отпуск может быть разделен на части. При этом <span class="clause-text-fixed">одна из частей оплачиваемого ежегодного трудового отпуска должна быть не менее 14 (четырнадцати) календарных дней</span> в строгом соответствии с пунктом 3 статьи 92 ТК РК.',
+        plainCorrection: 'По соглашению между Работником и Работодателем оплачиваемый ежегодный трудовой отпуск может быть разделен на части. При этом одна из частей оплачиваемого ежегодного трудового отпуска должна быть не менее 14 (четырнадцати) календарных дней в строгом соответствии с пунктом 3 статьи 92 ТК РК.'
+      },
+
+      recall: {
+        id: 'recall',
+        clauseNum: '6.1',
+        title: 'Предварительное согласие на отзыв из отпуска без компенсации',
+        shortDesc: 'Ничтожное безотзывное согласие и отказ от компенсации (ст. 95)',
+        originalSnippet: 'Работник выражает свое предварительное безоговорочное согласие на отзыв из ежегодного трудового отпуска в любое время по усмотрению работодателя... Денежная компенсация за неиспользованные дни отпуска при отзыве не выплачивается',
+        mrpFine: 80,
+        lawArticle: 'ст. 95 п. 1, 3; ст. 10 п. 2 ТК РК',
+        question: 'Почему пункт о «предварительном безоговорочном согласии на отзыв из отпуска» признается недействительным по законодательству РК?',
+        options: [
+          {
+            letter: 'А',
+            text: 'Потому что отзыв из трудового отпуска допускается только по решению Министерства просвещения РК.',
+            isCorrect: false,
+            comment: 'Неверно! Отзыв оформляется работодателем (директором), но по строго определенной процедуре.'
+          },
+          {
+            letter: 'Б',
+            text: 'Отзыв из отпуска возможен ТОЛЬКО при производственной необходимости и ТОЛЬКО с письменного согласия работника в момент отзыва; предварительное согласие ухудшает права и ничтожно (ст. 10, ст. 95 ТК РК), а компенсация обязательна по соглашению.',
+            isCorrect: true,
+            comment: 'Исключительно верно! Ст. 95 п. 1 ТК РК требует письменного согласия по конкретному факту производственной необходимости. Заранее «отказаться» от своих прав невозможно — такой пункт ничтожен по ст. 10 п. 2 ТК РК. А лишение компенсации нарушает ст. 95 п. 3 ТК РК.'
+          },
+          {
+            letter: 'В',
+            text: 'Предварительное согласие законно, но только если директор выплатит премию за каждый день отпуска.',
+            isCorrect: false,
+            comment: 'Неверно! Права на отдых неотчуждаемы, согласие не может даваться на годы вперед.'
+          },
+          {
+            letter: 'Г',
+            text: 'Педагогов запрещено отзывать из отпуска при любых обстоятельствах даже в случае стихийного бедствия.',
+            isCorrect: false,
+            comment: 'Запрещен отзыв беременных женщин и несовершеннолетних (п. 4 ст. 95). Для других педагогов отзыв возможен, но только с их добровольного письменного согласия в момент события.'
+          }
+        ],
+        correctedHtml: 'Отзыв Работника из оплачиваемого ежегодного трудового отпуска допускается <span class="clause-text-fixed">исключительно в случае производственной необходимости и только с письменного согласия Работника</span>, оформляемого в момент отзыва (ст. 95 п. 1 ТК РК). По соглашению сторон неиспользованная часть отпуска предоставляется в текущем или следующем рабочем году либо <span class="clause-text-fixed">Работнику выплачивается денежная компенсация</span> за неиспользованные дни отпуска (ст. 95 п. 3 ТК РК).',
+        plainCorrection: 'Отзыв Работника из оплачиваемого ежегодного трудового отпуска допускается исключительно в случае производственной необходимости и только с письменного согласия Работника, оформляемого в момент отзыва (ст. 95 п. 1 ТК РК). По соглашению сторон неиспользованная часть отпуска предоставляется в текущем или следующем рабочем году либо Работнику выплачивается денежная компенсация за неиспользованные дни отпуска (ст. 95 п. 3 ТК РК).'
+      }
+    };
+
+    // --- State management ---
+    let appState = {
+      resolvedViolations: [],
+      activeClauseId: null,
+      diffViewMode: false, // false = original/investigation, true = comparative
+      lastUpdated: new Date().toISOString()
+    };
+
+    // Clean clauses explanations when clicked
+    const CLEAN_CLAUSES_INFO = {
+      '1-1': {
+        num: '1.1',
+        title: 'Предмет договора и трудовая функция',
+        text: 'Работодатель принимает Работника на должность учителя математики для осуществления преподавательской и воспитательной деятельности в 5–9 классах...',
+        legality: 'Полное соответствие законодательству (ст. 24, 28 ТК РК). Должность и функционал сформулированы корректно в соответствии с Единым квалификационным справочником и ГОСО.'
+      },
+      '1-2': {
+        num: '1.2',
+        title: 'Срок трудового договора',
+        text: 'Настоящий трудовой договор заключается на определенный срок не менее одного года с «01» сентября 2026 года по «31» августа 2027 года...',
+        legality: 'Полное соответствие статье 30 п. 1 пп. 2 ТК РК: срочный договор заключается на срок не менее одного года. Нарушений нет.'
+      },
+      '2-1': {
+        num: '2.1',
+        title: 'Нормативная педагогическая нагрузка',
+        text: 'Работнику устанавливается пятидневная рабочая неделя с нормативной учебной нагрузкой 16 академических часов в неделю...',
+        legality: 'Безупречный пункт! Нормативная недельная нагрузка 16 часов в неделю строго соответствует статье 8 п. 3 Закона РК «О статусе педагога» для организаций среднего образования.'
+      },
+      '4-1': {
+        num: '4.1',
+        title: 'Система оплаты труда гражданских служащих',
+        text: 'Оплата труда Работника производится на основе реестра должностей гражданских служащих, коэффициентов стажа и квалификационной категории...',
+        legality: 'Соответствует статьям 103, 107 ТК РК и постановлению Правительства РК № 1193. Оплата труда определена дифференцированно.'
+      },
+      '5-1': {
+        num: '5.1',
+        title: 'Продолжительность отпуска и оздоровительное пособие',
+        text: 'Педагогическому работнику гарантируется оплачиваемый ежегодный трудовой отпуск продолжительностью 56 календарных дней с выплатой пособия на оздоровление...',
+        legality: 'Абсолютно законно! Удлиненный отпуск 56 дней и пособие на оздоровление в размере оклада гарантированы статьей 12 Закона «О статусе педагога».'
+      },
+      '7-1': {
+        num: '7.1',
+        title: 'Экземпляры и регистрация в ЕСУТД',
+        text: 'Настоящий трудовой договор составлен в двух экземплярах с обязательной регистрацией в Единой системе учета трудовых договоров...',
+        legality: 'Полное соответствие ст. 23 п. 2 пп. 27 и ст. 33 ТК РК. Регистрация в ЕСУТД является обязательной цифровой нормой законодательства РК.'
+      }
+    };
+
+    // --- Persistence Helper Functions ---
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            resolvedViolations: appState.resolvedViolations,
+            activeClauseId: appState.activeClauseId,
+            diffViewMode: appState.diffViewMode,
+            lastUpdated: new Date().toISOString()
+          });
+        } catch (e) {
+          console.warn('Failed to persist state:', e);
+        }
+      }
+    }
+
+    async function loadState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && Array.isArray(saved.resolvedViolations)) {
+            appState.resolvedViolations = saved.resolvedViolations;
+            if (saved.diffViewMode !== undefined) appState.diffViewMode = saved.diffViewMode;
+            if (saved.activeClauseId) appState.activeClauseId = saved.activeClauseId;
+          }
+        } catch (e) {
+          console.warn('Failed to load state:', e);
+        }
+      }
+    }
+
+    // --- Initialization ---
+    window.addEventListener('DOMContentLoaded', async () => {
+      await loadState();
+      renderChecklist();
+      updateContractUi();
+      updateMetrics();
+      renderAuditAct();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (appState.activeClauseId && VIOLATIONS[appState.activeClauseId]) {
+        handleClauseClick(appState.activeClauseId);
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+
+    // --- UI Update & Metrics ---
+    function updateMetrics() {
+      const count = appState.resolvedViolations.length;
+      const total = 6;
+      
+      const countEl = document.getElementById('metric-violations-count');
+      if (countEl) countEl.textContent = `${count} / ${total}`;
+
+      const progressEl = document.getElementById('metric-progress-bar');
+      if (progressEl) {
+        const pct = Math.round((count / total) * 100);
+        progressEl.style.width = `${pct}%`;
+        if (count === total) {
+          progressEl.classList.add('done');
+        } else {
+          progressEl.classList.remove('done');
+        }
+      }
+
+      const subtextEl = document.getElementById('metric-violations-subtext');
+      if (subtextEl) {
+        if (count === 0) subtextEl.textContent = 'Найдите все 6 скрытых деликтов';
+        else if (count < total) subtextEl.textContent = `Осталось обезвредить: ${total - count}`;
+        else subtextEl.textContent = 'Все нарушения ТК РК ликвидированы!';
+      }
+
+      // Calculate Remaining Fines
+      let remainingFines = 0;
+      Object.keys(VIOLATIONS).forEach((id) => {
+        if (!appState.resolvedViolations.includes(id)) {
+          remainingFines += VIOLATIONS[id].mrpFine;
+        }
+      });
+
+      const fineValEl = document.getElementById('metric-fine-val');
+      const fineSubtextEl = document.getElementById('metric-fine-subtext');
+      const cardRiskEl = document.getElementById('metric-card-risk');
+
+      if (fineValEl) {
+        if (remainingFines > 0) {
+          fineValEl.textContent = `${remainingFines} МРП`;
+          const tenge = (remainingFines * 3692).toLocaleString('ru-RU');
+          if (fineSubtextEl) fineSubtextEl.textContent = `До ${tenge} ₸ по статьям 86–90 КоАП РК`;
+          if (cardRiskEl) {
+            cardRiskEl.className = 'figure-card warn';
+          }
+        } else {
+          fineValEl.textContent = '0 МРП';
+          if (fineSubtextEl) fineSubtextEl.textContent = 'Административные риски устранены (0 ₸)';
+          if (cardRiskEl) {
+            cardRiskEl.className = 'figure-card success';
+          }
+        }
+      }
+
+      // Legal Compliance Score: 38% -> 100%
+      const baseScore = 38;
+      const step = (100 - baseScore) / total;
+      const currentScore = Math.round(baseScore + (count * step));
+      const compValEl = document.getElementById('metric-compliance-val');
+      const compSubEl = document.getElementById('metric-compliance-subtext');
+      if (compValEl) compValEl.textContent = `${currentScore}%`;
+      if (compSubEl) {
+        if (currentScore < 60) compSubEl.textContent = 'Критический риск трудового спора';
+        else if (currentScore < 99) compSubEl.textContent = 'Приемлемый уровень соответствия';
+        else compSubEl.textContent = 'Договор безупречен (стандарт директора)';
+      }
+
+      // Rank
+      const rankValEl = document.getElementById('metric-rank-val');
+      const rankSubEl = document.getElementById('metric-rank-subtext');
+      if (rankValEl) {
+        if (count < 2) {
+          rankValEl.textContent = 'Стажер инспекции';
+          if (rankSubEl) rankSubEl.textContent = 'Анализ вводных документов';
+        } else if (count < 5) {
+          rankValEl.textContent = 'Эксперт трудового права';
+          if (rankSubEl) rankSubEl.textContent = 'Уверенная квалификация статей';
+        } else if (count < 6) {
+          rankValEl.textContent = 'Главный госинспектор';
+          if (rankSubEl) rankSubEl.textContent = 'Остался 1 шаг до акта';
+        } else {
+          rankValEl.textContent = 'Почетный юрист образования';
+          if (rankSubEl) rankSubEl.textContent = 'Высшая категория комплаенса';
+        }
+      }
+
+      // Tab count
+      const tabCountEl = document.getElementById('tab-violations-count');
+      if (tabCountEl) tabCountEl.textContent = `${count}/${total}`;
+
+      // Update fine table rows
+      Object.keys(VIOLATIONS).forEach((id) => {
+        const row = document.getElementById(`fine-row-${id}`);
+        if (row) {
+          if (appState.resolvedViolations.includes(id)) {
+            row.style.opacity = '0.4';
+            row.style.textDecoration = 'line-through';
+          } else {
+            row.style.opacity = '1';
+            row.style.textDecoration = 'none';
+          }
+        }
+      });
+      const calcTotalEl = document.getElementById('calc-fine-total');
+      if (calcTotalEl) {
+        calcTotalEl.textContent = `${remainingFines} МРП (${(remainingFines * 3692).toLocaleString('ru-RU')} ₸)`;
+      }
+    }
+
+    function updateContractUi() {
+      Object.keys(VIOLATIONS).forEach((id) => {
+        const rowEl = document.getElementById(`clause-row-${id}`);
+        const textEl = document.getElementById(`clause-text-${id}`);
+        const badgeEl = document.getElementById(`badge-${id}`);
+
+        if (!rowEl || !textEl || !badgeEl) return;
+
+        const isResolved = appState.resolvedViolations.includes(id);
+
+        if (isResolved) {
+          rowEl.className = 'clause-row violation-fixed';
+          textEl.innerHTML = VIOLATIONS[id].correctedHtml;
+          badgeEl.innerHTML = `<span class="clause-status-pill pill-fixed"><i data-lucide="check-circle" style="width: 11px; height: 11px;"></i> Устранено • ${VIOLATIONS[id].lawArticle}</span>`;
+        } else {
+          rowEl.className = 'clause-row violation-flagged';
+          badgeEl.innerHTML = `<span class="clause-status-pill pill-violation"><i data-lucide="alert-triangle" style="width: 11px; height: 11px;"></i> Нарушение ТК РК (кликните для проверки)</span>`;
+        }
+      });
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    // --- Interactive Clause Selection ---
+    function handleClauseClick(clauseId) {
+      // Clear previous selected outline
+      document.querySelectorAll('.clause-row').forEach((el) => el.classList.remove('selected'));
+      const targetRow = document.getElementById(`clause-row-${clauseId}`);
+      if (targetRow) targetRow.classList.add('selected');
+
+      // Make sure we are on the audit tab
+      switchInspectorTab('audit');
+
+      if (VIOLATIONS[clauseId]) {
+        appState.activeClauseId = clauseId;
+        renderActiveViolationAudit(clauseId);
+      } else if (CLEAN_CLAUSES_INFO[clauseId]) {
+        renderCleanClauseExplanation(clauseId);
+      }
+
+      saveState();
+    }
+
+    function renderCleanClauseExplanation(cleanId) {
+      const data = CLEAN_CLAUSES_INFO[cleanId];
+      const idleView = document.getElementById('inspector-idle-view');
+      const activeView = document.getElementById('inspector-active-view');
+
+      if (idleView) idleView.style.display = 'none';
+      if (activeView) activeView.style.display = 'block';
+
+      const badgeEl = document.getElementById('active-clause-badge');
+      const titleEl = document.getElementById('active-clause-title');
+      const excerptEl = document.getElementById('active-clause-excerpt');
+      const quizContainer = document.getElementById('quiz-step-container');
+      const resContainer = document.getElementById('resolution-container');
+
+      if (badgeEl) badgeEl.textContent = `ПУНКТ ${data.num} • ЗАКОННО`;
+      if (titleEl) titleEl.textContent = `${data.title} (Соответствует ТК РК)`;
+      if (excerptEl) {
+        excerptEl.className = 'excerpt-box clean';
+        excerptEl.innerHTML = `<strong>Цитата из договора:</strong> «${data.text}»`;
+      }
+
+      if (quizContainer) {
+        quizContainer.innerHTML = `
+          <div class="alert-banner alert-success" style="margin-top: var(--space-xs);">
+            <i data-lucide="shield-check" style="width: 20px; height: 20px; flex-shrink: 0;"></i>
+            <div>
+              <strong>Экспертное заключение:</strong> ${data.legality}
+            </div>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--on-surface-variant);">
+            В этом пункте нарушений нет. Трудовой кодекс РК соблюден. Найдите другие подозрительные пункты, выделенные маркером риска.
+          </p>
+          <button class="btn btn-primary btn-sm" onclick="startFirstUnresolvedViolation()">
+            <i data-lucide="search" style="width: 14px; height: 14px;"></i> Найти незаконный пункт
+          </button>
+        `;
+      }
+      if (resContainer) resContainer.style.display = 'none';
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderActiveViolationAudit(id) {
+      const v = VIOLATIONS[id];
+      const isResolved = appState.resolvedViolations.includes(id);
+
+      const idleView = document.getElementById('inspector-idle-view');
+      const activeView = document.getElementById('inspector-active-view');
+      if (idleView) idleView.style.display = 'none';
+      if (activeView) activeView.style.display = 'block';
+
+      const badgeEl = document.getElementById('active-clause-badge');
+      const titleEl = document.getElementById('active-clause-title');
+      const excerptEl = document.getElementById('active-clause-excerpt');
+      const quizContainer = document.getElementById('quiz-step-container');
+      const resContainer = document.getElementById('resolution-container');
+
+      if (badgeEl) badgeEl.textContent = `ЭКСПЕРТИЗА ПУНКТА ${v.clauseNum}`;
+      if (titleEl) titleEl.textContent = v.title;
+      if (excerptEl) {
+        excerptEl.className = 'excerpt-box';
+        excerptEl.innerHTML = `<strong>Выдержка из проекта:</strong> «...${v.originalSnippet}...»`;
+      }
+
+      if (isResolved) {
+        // Already solved
+        if (quizContainer) quizContainer.style.display = 'none';
+        if (resContainer) {
+          resContainer.style.display = 'block';
+          const citeEl = document.getElementById('resolution-legal-cite');
+          const corrEl = document.getElementById('resolution-corrected-text');
+          if (citeEl) citeEl.innerHTML = `<strong>Законные основания:</strong> ${v.lawArticle}. Штрафной риск ${v.mrpFine} МРП успешно исключен.`;
+          if (corrEl) corrEl.textContent = v.plainCorrection;
+        }
+      } else {
+        // Needs qualification
+        if (resContainer) resContainer.style.display = 'none';
+        if (quizContainer) {
+          quizContainer.style.display = 'block';
+          const qText = document.getElementById('quiz-question-text');
+          if (qText) qText.textContent = v.question;
+
+          const optionsBox = document.getElementById('quiz-options-container');
+          if (optionsBox) {
+            optionsBox.innerHTML = '';
+            v.options.forEach((opt, idx) => {
+              const btn = document.createElement('button');
+              btn.className = 'quiz-btn';
+              btn.id = `quiz-opt-${idx}`;
+              btn.onclick = () => submitQuizAnswer(id, idx);
+              btn.innerHTML = `
+                <span class="opt-letter">${opt.letter}</span>
+                <span style="flex: 1;">${opt.text}</span>
+              `;
+              optionsBox.appendChild(btn);
+            });
+          }
+
+          const fbBox = document.getElementById('quiz-feedback-box');
+          if (fbBox) fbBox.style.display = 'none';
+        }
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function submitQuizAnswer(violationId, optionIdx) {
+      const v = VIOLATIONS[violationId];
+      if (!v) return;
+      const selected = v.options[optionIdx];
+      const fbBox = document.getElementById('quiz-feedback-box');
+
+      // Highlight options
+      v.options.forEach((opt, idx) => {
+        const btn = document.getElementById(`quiz-opt-${idx}`);
+        if (!btn) return;
+        btn.disabled = true;
+        if (opt.isCorrect) {
+          btn.className = 'quiz-btn selected-right';
+        } else if (idx === optionIdx) {
+          btn.className = 'quiz-btn selected-wrong';
+        }
+      });
+
+      if (fbBox) {
+        fbBox.style.display = 'block';
+        if (selected.isCorrect) {
+          fbBox.className = 'alert-banner alert-success';
+          fbBox.innerHTML = `
+            <i data-lucide="check" style="width: 18px; height: 18px; flex-shrink: 0;"></i>
+            <div><strong>Верно!</strong> ${selected.comment}</div>
+          `;
+
+          // Add to resolved
+          if (!appState.resolvedViolations.includes(violationId)) {
+            appState.resolvedViolations.push(violationId);
+          }
+
+          updateContractUi();
+          updateMetrics();
+          renderChecklist();
+          renderAuditAct();
+          saveState();
+
+          // Show resolution after brief moment
+          setTimeout(() => {
+            renderActiveViolationAudit(violationId);
+          }, 800);
+
+        } else {
+          fbBox.className = 'alert-banner alert-info';
+          fbBox.innerHTML = `
+            <i data-lucide="alert-circle" style="width: 18px; height: 18px; flex-shrink: 0; color: var(--error);"></i>
+            <div>
+              <strong>Правовая ошибка:</strong> ${selected.comment}
+              <div style="margin-top: 0.35rem;">
+                <button class="btn btn-secondary btn-sm" onclick="retryQuiz('${violationId}')">Попробовать снова</button>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function retryQuiz(violationId) {
+      renderActiveViolationAudit(violationId);
+    }
+
+    function startFirstUnresolvedViolation() {
+      const remaining = Object.keys(VIOLATIONS).find((id) => !appState.resolvedViolations.includes(id));
+      if (remaining) {
+        handleClauseClick(remaining);
+      } else {
+        handleClauseClick('probation');
+      }
+    }
+
+    function findNextViolation() {
+      const remaining = Object.keys(VIOLATIONS).find((id) => !appState.resolvedViolations.includes(id));
+      if (remaining) {
+        handleClauseClick(remaining);
+      } else {
+        switchInspectorTab('act');
+      }
+    }
+
+    // --- Checklist Render ---
+    function renderChecklist() {
+      const container = document.getElementById('checklist-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      Object.keys(VIOLATIONS).forEach((id) => {
+        const v = VIOLATIONS[id];
+        const isResolved = appState.resolvedViolations.includes(id);
+
+        const item = document.createElement('div');
+        item.className = `check-item ${isResolved ? 'done' : ''}`;
+        item.onclick = () => handleClauseClick(id);
+
+        item.innerHTML = `
+          <div>
+            <div class="check-item-title">
+              <span style="font-family: var(--font-label); color: var(--secondary);">§ ${v.clauseNum}</span>
+              <span>${v.title}</span>
+            </div>
+            <div style="font-size: 0.75rem; color: var(--on-surface-variant); margin-top: 2px;">
+              ${v.lawArticle} • Риск: ${v.mrpFine} МРП
+            </div>
+          </div>
+          <div>
+            ${isResolved
+              ? '<span class="check-badge" style="background: #e4f4ea; color: var(--positive);"><i data-lucide="check" style="width: 12px; height: 12px; display: inline-block;"></i> Устранено</span>'
+              : '<span class="check-badge" style="background: #fde8e7; color: var(--error);">Требует экспертизы</span>'
+            }
+          </div>
+        `;
+        container.appendChild(item);
+      });
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    // --- Accordion for Codex ---
+    function toggleAccordion(el) {
+      if (!el || !el.parentElement) return;
+      el.parentElement.classList.toggle('open');
+    }
+
+    // --- Switch Inspector Tabs ---
+    function switchInspectorTab(tabId) {
+      const tabs = ['audit', 'checklist', 'codex', 'fines', 'act'];
+      tabs.forEach((t) => {
+        const btn = document.getElementById(`tab-btn-${t}`);
+        const content = document.getElementById(`tab-content-${t}`);
+        if (btn) {
+          if (t === tabId) {
+            btn.classList.add('active');
+            btn.setAttribute('aria-selected', 'true');
+          } else {
+            btn.classList.remove('active');
+            btn.setAttribute('aria-selected', 'false');
+          }
+        }
+        if (content) {
+          content.style.display = t === tabId ? 'block' : 'none';
+        }
+      });
+      if (tabId === 'act') {
+        renderAuditAct();
+      }
+    }
+
+    // --- Toggle Diff / Comparative View ---
+    function toggleContractViewMode() {
+      appState.diffViewMode = !appState.diffViewMode;
+      const label = document.getElementById('diff-mode-label');
+      if (label) {
+        label.textContent = appState.diffViewMode ? 'Режим: Эталонный договор' : 'Режим: Поиск нарушений';
+      }
+
+      if (appState.diffViewMode) {
+        // Temporarily render all clauses in corrected form for review
+        Object.keys(VIOLATIONS).forEach((id) => {
+          const textEl = document.getElementById(`clause-text-${id}`);
+          if (textEl) textEl.innerHTML = VIOLATIONS[id].correctedHtml;
+        });
+      } else {
+        // Return to normal resolved/unresolved state
+        updateContractUi();
+      }
+    }
+
+    // --- Generate Official Audit Act ---
+    function generateAuditActText() {
+      const dateStr = '25 августа 2026 года';
+      const resolvedCount = appState.resolvedViolations.length;
+      
+      let lines = [];
+      lines.push('АКТ ПРАВОВОЙ ЭКСПЕРТИЗЫ ПРОЕКТА ТРУДОВОГО ДОГОВОРА');
+      lines.push('КГУ «Школа-лицей № 88» Управления образования г. Астаны');
+      lines.push(`Дата составления: ${dateStr}`);
+      lines.push('Объект проверки: Проект Трудового договора № 42/ТД с учителем математики (молодым специалистом)');
+      lines.push('Нормативная база: Трудовой кодекс Республики Казахстан, Закон РК «О статусе педагога»');
+      lines.push('========================================================================================\n');
+      
+      lines.push(`СТАТУС ЭКСПЕРТИЗЫ: Выявлено и квалифицировано ${resolvedCount} из 6 нарушений законодательства.\n`);
+
+      Object.keys(VIOLATIONS).forEach((id, index) => {
+        const v = VIOLATIONS[id];
+        const isDone = appState.resolvedViolations.includes(id);
+        lines.push(`${index + 1}. ПУНКТ ДОГОВОРА: § ${v.clauseNum} — ${v.title.toUpperCase()}`);
+        lines.push(`   • Исходная редакция: «${v.originalSnippet}»`);
+        lines.push(`   • Нарушенные нормы: ${v.lawArticle}`);
+        lines.push(`   • Квалификация по КоАП РК: штраф ${v.mrpFine} МРП`);
+        lines.push(`   • Статус устранения: ${isDone ? '[+] УСТРАНЕНО (приведено в соответствие с ТК РК)' : '[-] НЕ УСТРАНЕНО (СОХРАНЯЕТСЯ РИСК ШТРАФА)'}`);
+        if (isDone) {
+          lines.push(`   • Рекомендованная законная редакция:\n     "${v.plainCorrection}"`);
+        }
+        lines.push('----------------------------------------------------------------------------------------');
+      });
+
+      lines.push('\nЗАКЛЮЧЕНИЕ ГОСУДАРСТВЕННОГО ИНСПЕКТОРА ТРУДА:');
+      if (resolvedCount === 6) {
+        lines.push('Все 6 деликтов успешно устранены. Проект трудового договора приведен в полное соответствие с минимальными государственными стандартами в сфере труда (ст. 9 ТК РК). Административные риски школы аннулированы. Договор рекомендован к подписанию директором школы.');
+      } else {
+        lines.push(`ВНИМАНИЕ! В проекте договора остаются неустраненные грубые нарушения (${6 - resolvedCount} деликтов). Подписание договора в текущей редакции влечет ответственность должностных лиц по статьям 86, 87, 88, 89, 90 КоАП РК со штрафами до 330 МРП.`);
+      }
+
+      return lines.join('\n');
+    }
+
+    function renderAuditAct() {
+      const actBox = document.getElementById('audit-act-text');
+      if (actBox) {
+        actBox.textContent = generateAuditActText();
+      }
+    }
+
+    function downloadAuditAct() {
+      const text = generateAuditActText();
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: text,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'Akt_ekspertizy_trudovogo_dogovora_88.txt'
+        });
+      } else {
+        // Fallback for direct browser download
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Akt_ekspertizy_trudovogo_dogovora_88.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    function printAuditAct() {
+      window.print();
+    }
+
+    // --- Reset Game / Re-investigation ---
+    function resetInvestigation() {
+      if (confirm('Вы уверены, что хотите сбросить прогресс и начать юридическую экспертизу трудового договора заново?')) {
+        appState.resolvedViolations = [];
+        appState.activeClauseId = null;
+        appState.diffViewMode = false;
+        
+        const idleView = document.getElementById('inspector-idle-view');
+        const activeView = document.getElementById('inspector-active-view');
+        if (idleView) idleView.style.display = 'block';
+        if (activeView) activeView.style.display = 'none';
+
+        document.querySelectorAll('.clause-row').forEach((el) => el.classList.remove('selected'));
+        
+        updateContractUi();
+        updateMetrics();
+        renderChecklist();
+        renderAuditAct();
+        saveState();
+      }
+    }
+  </script>
+</body>
+</html>

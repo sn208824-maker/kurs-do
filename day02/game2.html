@@ -1,0 +1,3284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="briefing">
+  <title>Блиц-тренажер: Числовые нормативы и пресекательные сроки ТК РК</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+      --surface-elevated: #ffffff;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+      --on-surface-muted: #828489;
+
+      /* Rules & Borders */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --outline-focus: #17181a;
+
+      /* Accents (Briefing style) */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705; /* signal gold */
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f; /* deep petrol slate */
+      --secondary-light: #e8eff2;
+      --on-secondary: #ffffff;
+      --tertiary: #785008;
+
+      /* Semantic status */
+      --positive: #1b7a43;
+      --positive-bg: #eaf6ee;
+      --positive-border: #9ad4b1;
+      --positive-text: #0e4c27;
+
+      --warning: #b54708;
+      --warning-bg: #fdf3e7;
+      --warning-border: #f8cf9b;
+      --warning-text: #712b05;
+
+      --error: #b42318;
+      --error-bg: #fdeeee;
+      --error-border: #f7b0a8;
+      --error-text: #701109;
+
+      --focus: #17181a;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-label: 'Geist Mono', ui-monospace, monospace;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Radii */
+      --rounded-xs: 0.125rem;
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 400ms;
+
+      /* Type Scale (Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Style Treatments */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --card-shadow: 0 1px 3px rgba(23, 24, 26, 0.05);
+      --card-shadow-hover: 0 4px 12px rgba(23, 24, 26, 0.08);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Container Queries */
+    .app-viewport {
+      container-type: inline-size;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Masthead Dossier Bar */
+    .dossier-masthead {
+      background-color: var(--surface-container-low);
+      border-bottom: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .masthead-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .dossier-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .dossier-tag {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: var(--label-tracking);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-xs);
+      border: 1px solid var(--outline);
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .brand-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+
+    .masthead-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .action-btn {
+      background-color: var(--surface-container);
+      border: var(--card-border);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .action-btn:hover {
+      background-color: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    .action-btn:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .action-btn.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Primary Container / Layout */
+    .app-main {
+      flex: 1;
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* Top Stats Ticker */
+    .stats-ticker {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-md);
+    }
+
+    .ticker-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      position: relative;
+    }
+
+    .ticker-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background-color: var(--outline-variant);
+    }
+
+    .ticker-card.featured::after {
+      background-color: var(--primary-container);
+      height: 3px;
+    }
+
+    .ticker-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ticker-val {
+      font-family: var(--font-headline);
+      font-size: 1.625rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.1;
+    }
+
+    .ticker-note {
+      font-size: 0.75rem;
+      color: var(--on-surface-muted);
+    }
+
+    /* Tab / Mode Switcher Bar */
+    .mode-bar {
+      display: flex;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      overflow-x: auto;
+    }
+
+    .mode-tab {
+      background: none;
+      border: none;
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      border-radius: var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: all var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .mode-tab:hover {
+      color: var(--on-surface);
+      background-color: var(--surface-container);
+    }
+
+    .mode-tab:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .mode-tab.active {
+      color: var(--on-primary);
+      background-color: var(--primary);
+    }
+
+    /* Card Panels */
+    .panel {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      box-shadow: var(--card-shadow);
+      padding: var(--space-xl);
+    }
+
+    /* Start Screen */
+    .start-screen {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    .start-hero {
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-lg);
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      margin-bottom: var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      line-height: 1.15;
+      margin-bottom: var(--space-sm);
+    }
+
+    .hero-desc {
+      color: var(--on-surface-variant);
+      font-size: 1.0625rem;
+      max-width: 75ch;
+      line-height: 1.6;
+    }
+
+    .mode-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .mode-select-card {
+      background-color: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .mode-select-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--card-shadow-hover);
+      border-color: var(--outline);
+    }
+
+    .mode-select-card.featured {
+      background-color: var(--surface-container-low);
+      border: 1.5px solid var(--outline);
+    }
+
+    .mode-card-badge {
+      position: absolute;
+      top: -10px;
+      right: var(--space-md);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--rounded-xs);
+      border: 1px solid var(--outline);
+      letter-spacing: 0.05em;
+    }
+
+    .mode-icon-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+
+    .mode-icon-wrap {
+      width: 36px;
+      height: 36px;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded);
+    }
+
+    .mode-card-title {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .mode-card-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    .mode-card-meta {
+      display: flex;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      border-top: 1px dashed var(--outline-variant);
+      padding-top: var(--space-sm);
+    }
+
+    .btn-start {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+      width: 100%;
+    }
+
+    .btn-start:hover {
+      background-color: #2b2c2e;
+    }
+
+    /* Category Practice Filter (inside Start screen) */
+    .category-chips-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      background-color: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .chips-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+
+    .chips-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .chip-btn {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all var(--dur-micro) var(--ease-out);
+    }
+
+    .chip-btn:hover {
+      border-color: var(--outline);
+      background-color: var(--surface-container-high);
+    }
+
+    .chip-btn.active {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+
+    /* Active Game Arena */
+    .game-arena {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* HUD Bar */
+    .hud-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background-color: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .hud-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .hud-stat {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+
+    .hud-stat-val {
+      color: var(--primary);
+    }
+
+    .streak-badge {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--outline);
+      padding: 1px 6px;
+      border-radius: var(--rounded-xs);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      animation: pulse-badge 1.2s infinite alternate ease-in-out;
+    }
+
+    @keyframes pulse-badge {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.05); }
+    }
+
+    .hud-right {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    /* Timer Widget */
+    .timer-widget {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-width: 140px;
+    }
+
+    .timer-display {
+      font-family: var(--font-label);
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--secondary);
+      min-width: 48px;
+    }
+
+    .timer-display.danger {
+      color: var(--error);
+      animation: pulse-danger 0.5s infinite alternate ease-in-out;
+    }
+
+    @keyframes pulse-danger {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.1); }
+    }
+
+    .timer-progress-track {
+      flex: 1;
+      height: 6px;
+      background-color: var(--outline-variant);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      min-width: 80px;
+    }
+
+    .timer-progress-bar {
+      height: 100%;
+      background-color: var(--secondary);
+      width: 100%;
+      transition: width 0.1s linear, background-color var(--dur-short) var(--ease-out);
+    }
+
+    .timer-progress-bar.danger {
+      background-color: var(--error);
+    }
+
+    /* Question Container */
+    .question-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .question-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+
+    .question-category {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .question-step {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .question-prompt {
+      font-family: var(--font-headline);
+      font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.625rem);
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--on-surface);
+      max-width: 68ch;
+    }
+
+    .question-subprompt {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: -8px;
+    }
+
+    /* Options Grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    @media (max-width: 640px) {
+      .options-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .option-btn {
+      background-color: var(--surface-container-low);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      position: relative;
+      min-height: 72px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--outline);
+      background-color: var(--surface-container);
+      transform: translateY(-1px);
+    }
+
+    .option-btn:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .option-key {
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded-xs);
+      flex-shrink: 0;
+    }
+
+    .option-text {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      line-height: 1.4;
+      flex: 1;
+    }
+
+    /* Answer States */
+    .option-btn.selected-correct {
+      background-color: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive-text);
+    }
+    .option-btn.selected-correct .option-key {
+      background-color: var(--positive);
+      color: var(--surface-container-low);
+      border-color: var(--positive);
+    }
+
+    .option-btn.selected-wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error-text);
+    }
+    .option-btn.selected-wrong .option-key {
+      background-color: var(--error);
+      color: var(--surface-container-low);
+      border-color: var(--error);
+    }
+
+    .option-btn.revealed-correct {
+      border-color: var(--positive);
+      background-color: var(--positive-bg);
+      border-style: solid;
+      border-width: 2px;
+    }
+
+    /* Explanation Drawer / Box */
+    .explanation-box {
+      border-top: var(--section-rule);
+      padding-top: var(--space-md);
+      margin-top: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      animation: fadeIn var(--dur-short) var(--ease-out);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .explanation-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .status-verdict {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+    }
+
+    .status-verdict.correct {
+      color: var(--positive);
+    }
+
+    .status-verdict.wrong {
+      color: var(--error);
+    }
+
+    .legal-citation-card {
+      background-color: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .citation-article {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+
+    .citation-quote {
+      font-family: var(--font-headline);
+      font-style: italic;
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      line-height: 1.5;
+    }
+
+    .citation-note {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+      border-top: 1px dashed var(--outline-variant);
+      padding-top: var(--space-xs);
+    }
+
+    .citation-note strong {
+      color: var(--on-surface);
+    }
+
+    .explanation-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: var(--space-md);
+    }
+
+    .btn-next {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      padding: var(--space-sm) var(--space-lg);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-next:hover {
+      background-color: #2b2c2e;
+    }
+
+    .btn-next:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Results Screen */
+    .results-screen {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    .results-header {
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+
+    .results-eyebrow {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      margin-bottom: var(--space-xs);
+    }
+
+    .results-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+    }
+
+    .qualification-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-xs);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      border: 1.5px solid var(--outline);
+    }
+
+    .badge-gold {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .badge-slate {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+
+    .badge-warn {
+      background-color: var(--warning-bg);
+      color: var(--warning-text);
+      border-color: var(--warning);
+    }
+
+    .results-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: var(--space-md);
+    }
+
+    .kpi-card {
+      background-color: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+
+    .kpi-val {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    /* Error Breakdown Section */
+    .error-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .section-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-xs);
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .error-count-tag {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      background-color: var(--error-bg);
+      color: var(--error-text);
+      border: 1px solid var(--error-border);
+      padding: 1px 6px;
+      border-radius: var(--rounded-xs);
+    }
+
+    .error-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .error-item-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 3px solid var(--error);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .error-item-card.all-good {
+      border-left: 3px solid var(--positive);
+      background-color: var(--positive-bg);
+      color: var(--positive-text);
+      padding: var(--space-lg);
+      text-align: center;
+    }
+
+    .error-q-title {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      line-height: 1.4;
+    }
+
+    .error-answers-compare {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: var(--space-sm);
+      font-size: 0.8125rem;
+    }
+
+    .compare-box {
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .compare-wrong {
+      background-color: var(--error-bg);
+      color: var(--error-text);
+      border: 1px solid var(--error-border);
+    }
+
+    .compare-correct {
+      background-color: var(--positive-bg);
+      color: var(--positive-text);
+      border: 1px solid var(--positive-border);
+    }
+
+    .error-legal-note {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      background-color: var(--surface-container);
+      padding: var(--space-sm);
+      border-radius: var(--rounded-xs);
+    }
+
+    .results-buttons-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    /* Handbook & Reference Mode */
+    .handbook-view {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .handbook-controls {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    @media (max-width: 640px) {
+      .handbook-controls {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .search-input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .search-input-group label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+
+    .search-input-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input-box i {
+      position: absolute;
+      left: 12px;
+      color: var(--on-surface-variant);
+      pointer-events: none;
+    }
+
+    .search-field {
+      width: 100%;
+      height: 42px;
+      padding: 0 var(--space-md) 0 38px;
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .search-field:focus {
+      outline: none;
+      border-color: var(--focus);
+    }
+
+    .filter-select {
+      height: 42px;
+      padding: 0 var(--space-md);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+
+    .filter-select:focus {
+      outline: none;
+      border-color: var(--focus);
+    }
+
+    .handbook-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: var(--space-md);
+    }
+
+    .norm-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .norm-card:hover {
+      border-color: var(--outline);
+      box-shadow: var(--card-shadow-hover);
+    }
+
+    .norm-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .norm-cat-tag {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--secondary);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+    }
+
+    .norm-article-tag {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      padding: 1px 6px;
+      border-radius: var(--rounded-xs);
+      font-weight: 600;
+    }
+
+    .norm-key-figure {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+
+    .norm-figure-badge {
+      display: inline-block;
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 2px 8px;
+      border-radius: var(--rounded-xs);
+      border: 1px solid var(--outline);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+      margin-bottom: 4px;
+    }
+
+    .norm-description {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    .norm-hr-risk {
+      font-size: 0.75rem;
+      color: var(--tertiary);
+      border-top: 1px dashed var(--outline-variant);
+      padding-top: var(--space-xs);
+    }
+
+    /* Footer Note */
+    .app-footer {
+      border-top: var(--section-rule);
+      background-color: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .footer-law-ref {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+    }
+
+    /* Accessibility: Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body><div id="do-back-bar" style="position:sticky;top:0;z-index:99999;background:#0B3C5D;color:#fff;padding:8px 14px;font-family:system-ui,-apple-system,sans-serif;font-size:14px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 6px rgba(0,0,0,.2)"><a href="index.html" style="color:#fff;text-decoration:none;font-weight:600">← День 02 · Курс ДО</a><span style="opacity:.85;font-size:12px">Интерактивный тренажёр</span></div>
+<div class="app-viewport">
+  
+  <!-- Masthead Header -->
+  <header class="dossier-masthead">
+    <div class="masthead-inner">
+      <div class="dossier-brand">
+        <span class="dossier-tag">
+          <i data-lucide="scale" style="width: 14px; height: 14px;"></i> ТК РК · День 1
+        </span>
+        <div>
+          <h1 class="brand-title">Блиц-тренажер: Числовые нормативы и пресекательные сроки</h1>
+          <p class="brand-sub">Экспресс-контроль точных цифр, лимитов рабочего времени, отпусков и дисциплинарных сроков</p>
+        </div>
+      </div>
+      <div class="masthead-actions">
+        <button id="soundToggleBtn" class="action-btn" onclick="toggleAudio()" title="Включить / выключить звуковые сигналы">
+          <i id="soundIcon" data-lucide="volume-2" style="width: 14px; height: 14px;"></i>
+          <span id="soundLabel">Звук: Вкл</span>
+        </button>
+        <button id="resetStatsBtn" class="action-btn" onclick="resetUserStats()" title="Сбросить историю тренировок">
+          <i data-lucide="rotate-ccw" style="width: 14px; height: 14px;"></i>
+          <span>Сброс статистики</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="app-main">
+    
+    <!-- Dynamic Stats Ticker -->
+    <section class="stats-ticker" aria-label="Сводные показатели тренировок">
+      <div class="ticker-card featured">
+        <div class="ticker-label">
+          <span>Рекорд очков</span>
+          <i data-lucide="trophy" style="width: 14px; height: 14px; color: var(--tertiary);"></i>
+        </div>
+        <div id="statHighScore" class="ticker-val">0</div>
+        <div class="ticker-note">Лучший результат за сессию</div>
+      </div>
+      <div class="ticker-card">
+        <div class="ticker-label">
+          <span>Точность ответов</span>
+          <i data-lucide="target" style="width: 14px; height: 14px; color: var(--secondary);"></i>
+        </div>
+        <div id="statAccuracy" class="ticker-val">0%</div>
+        <div id="statAttempts" class="ticker-note">Ответов: 0</div>
+      </div>
+      <div class="ticker-card">
+        <div class="ticker-label">
+          <span>Максимальное комбо</span>
+          <i data-lucide="flame" style="width: 14px; height: 14px; color: var(--warning);"></i>
+        </div>
+        <div id="statMaxStreak" class="ticker-val">0x</div>
+        <div class="ticker-note">Подряд без ошибок</div>
+      </div>
+      <div class="ticker-card">
+        <div class="ticker-label">
+          <span>Пройдено тестов</span>
+          <i data-lucide="check-circle" style="width: 14px; height: 14px; color: var(--positive);"></i>
+        </div>
+        <div id="statGamesPlayed" class="ticker-val">0</div>
+        <div class="ticker-note">Завершено экзаменов и блицев</div>
+      </div>
+    </section>
+
+    <!-- Navigation / Mode Bar -->
+    <nav class="mode-bar" aria-label="Режимы тренировки">
+      <button id="tabModeStart" class="mode-tab active" onclick="switchNavTab('start')">
+        <i data-lucide="play-circle" style="width: 15px; height: 15px;"></i> Тренажер
+      </button>
+      <button id="tabModeHandbook" class="mode-tab" onclick="switchNavTab('handbook')">
+        <i data-lucide="book-open" style="width: 15px; height: 15px;"></i> Шпаргалка нормативов
+      </button>
+      <button id="tabModeErrors" class="mode-tab" onclick="switchNavTab('errors')">
+        <i data-lucide="alert-circle" style="width: 15px; height: 15px;"></i> Журнал ошибок (<span id="tabErrorCount">0</span>)
+      </button>
+    </nav>
+
+    <!-- VIEW 1: Start Screen -->
+    <section id="viewStart" class="panel start-screen">
+      <div class="start-hero">
+        <div class="hero-eyebrow">
+          <i data-lucide="shield-alert" style="width: 14px; height: 14px;"></i> Спецификация квалификационного тестирования
+        </div>
+        <h2 class="hero-title">Выберите формат блиц-проверки</h2>
+        <p class="hero-desc">
+          Вопросы охватывают исчерпывающие числовые нормы Трудового кодекса РК: сокращенное время (24/36ч), лимиты сверхурочных (2ч/сут, 120ч/год), сроки выплаты отпускных и расчета (3 дня), испытательные сроки (3 и 6 мес), пресекательные сроки уведомлений и дисциплинарных взысканий.
+        </p>
+      </div>
+
+      <!-- Mode Cards Grid -->
+      <div class="mode-cards-grid">
+        <!-- Mode 1: Blitz Sprint -->
+        <div class="mode-select-card featured" onclick="startGame('blitz')">
+          <span class="mode-card-badge">Динамика</span>
+          <div>
+            <div class="mode-icon-title">
+              <div class="mode-icon-wrap" style="background-color: var(--primary-container); color: var(--on-primary-container);">
+                <i data-lucide="zap" style="width: 20px; height: 20px;"></i>
+              </div>
+              <h3 class="mode-card-title">Блиц-марафон (60 сек)</h3>
+            </div>
+            <p class="mode-card-desc">
+              Максимум правильных ответов за 60 секунд. Чем быстрее ответ, тем выше комбо-множитель очков. Идеально для автоматизма.
+            </p>
+          </div>
+          <div>
+            <div class="mode-card-meta">
+              <span>⏱ 60 секунд</span>
+              <span>🔥 Множитель комбо</span>
+            </div>
+            <button class="btn-start" style="margin-top: var(--space-sm);" type="button">
+              Запустить спринт <i data-lucide="arrow-right" style="width: 15px; height: 15px;"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mode 2: Certification Exam -->
+        <div class="mode-select-card" onclick="startGame('exam')">
+          <div>
+            <div class="mode-icon-title">
+              <div class="mode-icon-wrap" style="background-color: var(--secondary);">
+                <i data-lucide="award" style="width: 20px; height: 20px;"></i>
+              </div>
+              <h3 class="mode-card-title">Экзамен руководителя</h3>
+            </div>
+            <p class="mode-card-desc">
+              20 вопросов по всем разделам Дня 1. 20 секунд на каждый вопрос. Выставление квалификационного статуса и разбор ошибок.
+            </p>
+          </div>
+          <div>
+            <div class="mode-card-meta">
+              <span>📋 20 вопросов</span>
+              <span>⏱ 20 сек / вопрос</span>
+            </div>
+            <button class="btn-start" style="margin-top: var(--space-sm);" type="button">
+              Начать экзамен <i data-lucide="arrow-right" style="width: 15px; height: 15px;"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mode 3: Focused Practice -->
+        <div class="mode-select-card" onclick="startGame('practice')">
+          <div>
+            <div class="mode-icon-title">
+              <div class="mode-icon-wrap" style="background-color: var(--primary);">
+                <i data-lucide="sliders" style="width: 20px; height: 20px;"></i>
+              </div>
+              <h3 class="mode-card-title">Тематическая практика</h3>
+            </div>
+            <p class="mode-card-desc">
+              Спокойный режим без таймера. Мгновенные подсказки и цитаты статей ТК РК. Выберите нужный раздел ниже.
+            </p>
+          </div>
+          <div>
+            <div class="mode-card-meta">
+              <span>💡 Без таймера</span>
+              <span>📚 Разбор статей</span>
+            </div>
+            <button class="btn-start" style="margin-top: var(--space-sm);" type="button">
+              Тренировать тему <i data-lucide="arrow-right" style="width: 15px; height: 15px;"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Filter for Practice -->
+      <div class="category-chips-wrap">
+        <div class="chips-title">Категория для практики и выборки вопросов:</div>
+        <div class="chips-list">
+          <button class="chip-btn active" data-cat="all" onclick="selectCategoryFilter('all', this)">Все категории (44 норматива)</button>
+          <button class="chip-btn" data-cat="worktime" onclick="selectCategoryFilter('worktime', this)">Рабочее время и режимы (ст. 68-75)</button>
+          <button class="chip-btn" data-cat="overtime" onclick="selectCategoryFilter('overtime', this)">Сверхурочные и ночные (ст. 76-78)</button>
+          <button class="chip-btn" data-cat="vacation" onclick="selectCategoryFilter('vacation', this)">Отпуска и расчеты (ст. 88-96, 113)</button>
+          <button class="chip-btn" data-cat="contract" onclick="selectCategoryFilter('contract', this)">Трудовой договор и испытание (ст. 30, 36)</button>
+          <button class="chip-btn" data-cat="discipline" onclick="selectCategoryFilter('discipline', this)">Дисциплина и пресекательные сроки (ст. 65, 66, 159)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: Active Gameplay Arena -->
+    <section id="viewGame" class="panel game-arena" style="display: none;">
+      <!-- HUD Header -->
+      <div class="hud-bar">
+        <div class="hud-left">
+          <div class="hud-stat">
+            <span style="color: var(--on-surface-variant);">Счет:</span>
+            <span id="hudScore" class="hud-stat-val">0</span>
+          </div>
+          <div class="hud-stat">
+            <span style="color: var(--on-surface-variant);">Комбо:</span>
+            <span id="hudStreak" class="hud-stat-val">0x</span>
+            <span id="hudStreakBadge" class="streak-badge" style="display: none;">🔥 В ОГНЕ!</span>
+          </div>
+          <div class="hud-stat">
+            <span style="color: var(--on-surface-variant);">Прогресс:</span>
+            <span id="hudProgress" class="hud-stat-val">1 / 20</span>
+          </div>
+        </div>
+        
+        <div class="hud-right">
+          <!-- Timer -->
+          <div id="hudTimerWrap" class="timer-widget">
+            <i data-lucide="clock" style="width: 16px; height: 16px; color: var(--secondary);"></i>
+            <div id="timerDisplay" class="timer-display">20s</div>
+            <div class="timer-progress-track">
+              <div id="timerBar" class="timer-progress-bar"></div>
+            </div>
+          </div>
+          <button class="action-btn" onclick="abortGameConfirm()" title="Прервать и выйти в меню">
+            <i data-lucide="x" style="width: 14px; height: 14px;"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Question Box -->
+      <div class="question-panel">
+        <div class="question-header">
+          <span id="qCategory" class="question-category">
+            <i data-lucide="bookmark" style="width: 13px; height: 13px;"></i> Рабочее время
+          </span>
+          <span id="qNumberBadge" class="question-step">Вопрос 1</span>
+        </div>
+
+        <div>
+          <h3 id="qPrompt" class="question-prompt">Загрузка вопроса...</h3>
+          <p id="qSubprompt" class="question-subprompt">Выберите один правильный вариант из предложенных (клавиши 1-4):</p>
+        </div>
+
+        <!-- Options Grid -->
+        <div id="optionsContainer" class="options-grid">
+          <!-- Rendered via JS -->
+        </div>
+
+        <!-- Explanation Drawer (Revealed on Answer) -->
+        <div id="explanationBox" class="explanation-box" style="display: none;">
+          <div class="explanation-status-row">
+            <div id="statusVerdict" class="status-verdict correct">
+              <i id="verdictIcon" data-lucide="check-circle" style="width: 18px; height: 18px;"></i>
+              <span id="verdictText">ВЕРНО! (+100 очков)</span>
+            </div>
+            <div style="font-family: var(--font-label); font-size: 0.75rem; color: var(--on-surface-variant);">
+              Подсказка: нажмите [Пробел] или [Enter] для продолжения
+            </div>
+          </div>
+
+          <div class="legal-citation-card">
+            <div id="citeArticle" class="citation-article">Статья ТК РК</div>
+            <div id="citeQuote" class="citation-quote">«Цитата нормы закона...»</div>
+            <div id="citeNote" class="citation-note"><strong>Правовой акцент:</strong> комментарий к норме.</div>
+          </div>
+
+          <div class="explanation-actions">
+            <button id="btnNextQuestion" class="btn-next" onclick="nextQuestion()" type="button">
+              <span>Следующий вопрос</span>
+              <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: Results & Error Breakdown Screen -->
+    <section id="viewResults" class="panel results-screen" style="display: none;">
+      <div class="results-header">
+        <div>
+          <div class="results-eyebrow">Итоги сессии тестирования</div>
+          <h2 id="resultsTitle" class="results-title">Тестирование завершено</h2>
+        </div>
+        <div>
+          <span id="resultsQualBadge" class="qualification-badge badge-gold">
+            <i data-lucide="award" style="width: 16px; height: 16px;"></i> Эксперт ТК РК
+          </span>
+        </div>
+      </div>
+
+      <!-- KPI Summary -->
+      <div class="results-kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Набранные очки</div>
+          <div id="resScore" class="kpi-val">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Точность ответов</div>
+          <div id="resAccuracy" class="kpi-val">0%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Верных ответов</div>
+          <div id="resCorrectRatio" class="kpi-val">0 / 0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Макс. комбо-серия</div>
+          <div id="resStreak" class="kpi-val">0x</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Ср. время ответа</div>
+          <div id="resAvgSpeed" class="kpi-val">0.0 с</div>
+        </div>
+      </div>
+
+      <!-- Error Breakdown Container -->
+      <div class="error-section">
+        <div class="section-title-row">
+          <h3 class="section-heading">
+            <i data-lucide="file-text" style="width: 18px; height: 18px;"></i>
+            Постатейный разбор ошибок и сложных вопросов
+          </h3>
+          <span id="resErrorCountBadge" class="error-count-tag">0 ошибок</span>
+        </div>
+
+        <div id="resultsErrorList" class="error-list">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="results-buttons-row">
+        <button id="btnRetryErrors" class="btn-start" style="width: auto; background-color: var(--secondary);" onclick="retryErrorsOnly()" type="button">
+          <i data-lucide="refresh-cw" style="width: 15px; height: 15px;"></i> Отработать только допущенные ошибки
+        </button>
+        <button class="btn-start" style="width: auto;" onclick="restartSameMode()" type="button">
+          <i data-lucide="play" style="width: 15px; height: 15px;"></i> Пройти снова
+        </button>
+        <button class="action-btn" onclick="switchNavTab('start')" type="button">
+          <i data-lucide="home" style="width: 15px; height: 15px;"></i> В главное меню
+        </button>
+        <button class="action-btn" onclick="switchNavTab('handbook')" type="button">
+          <i data-lucide="book-open" style="width: 15px; height: 15px;"></i> Открыть шпаргалку нормативов
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 4: Handbook / Cheatsheet Reference -->
+    <section id="viewHandbook" class="panel handbook-view" style="display: none;">
+      <div class="start-hero" style="padding-bottom: var(--space-md);">
+        <div class="hero-eyebrow">
+          <i data-lucide="bookmark-check" style="width: 14px; height: 14px;"></i> Сводная таблица нормативов ТК РК (День 1)
+        </div>
+        <h2 class="hero-title" style="font-size: var(--headline-size);">Интерактивная шпаргалка численных лимитов</h2>
+        <p class="hero-desc">
+          Полный справочник пресекательных сроков, предельных нагрузок и правовых гарантий для руководителей и кадровых служб. Используйте быстрый поиск для моментальной фильтрации.
+        </p>
+      </div>
+
+      <!-- Handbook Controls -->
+      <div class="handbook-controls">
+        <div class="search-input-group">
+          <label for="handbookSearch">Поиск по ключевому слову, числу или статье</label>
+          <div class="search-input-box">
+            <i data-lucide="search" style="width: 16px; height: 16px;"></i>
+            <input id="handbookSearch" class="search-field" type="search" placeholder="Например: 36 часов, отпуск, испытательный, ст. 66..." oninput="filterHandbook()">
+          </div>
+        </div>
+        <div class="search-input-group">
+          <label for="handbookCatSelect">Раздел законодательства</label>
+          <select id="handbookCatSelect" class="filter-select" onchange="filterHandbook()">
+            <option value="all">Все разделы (Все нормативы)</option>
+            <option value="worktime">Рабочее время и режимы</option>
+            <option value="overtime">Сверхурочные и ночные</option>
+            <option value="vacation">Отпуска и расчеты</option>
+            <option value="contract">Трудовой договор и испытание</option>
+            <option value="discipline">Дисциплина и сроки рассмотрения</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="handbookGrid" class="handbook-cards-grid">
+        <!-- Rendered via JS -->
+      </div>
+    </section>
+
+    <!-- VIEW 5: Global Error History Log -->
+    <section id="viewErrors" class="panel" style="display: none;">
+      <div class="start-hero" style="padding-bottom: var(--space-md);">
+        <div class="hero-eyebrow">
+          <i data-lucide="history" style="width: 14px; height: 14px;"></i> Банк персональных затруднений
+        </div>
+        <h2 class="hero-title" style="font-size: var(--headline-size);">Журнал неверных ответов за все сессии</h2>
+        <p class="hero-desc">
+          Здесь аккумулируются все нормативы, в которых вы допустили ошибки во время блицев и экзаменов. Вы можете запустить экспресс-тренировку персонально по этим вопросам.
+        </p>
+      </div>
+
+      <div style="display: flex; gap: var(--space-md); margin-bottom: var(--space-md); flex-wrap: wrap;">
+        <button id="btnTrainAllErrors" class="btn-start" style="width: auto;" onclick="trainAllHistoryErrors()" type="button">
+          <i data-lucide="zap" style="width: 15px; height: 15px;"></i> Тренировать все ошибки (<span id="historyErrorCount">0</span>)
+        </button>
+        <button class="action-btn" onclick="clearErrorHistory()" type="button">
+          <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i> Очистить журнал ошибок
+        </button>
+      </div>
+
+      <div id="globalErrorList" class="error-list">
+        <!-- Filled by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Legal Reference Footer -->
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Трудовой кодекс Республики Казахстан № 414-V ЗРК</strong> (с последними изменениями и дополнениями).
+      </div>
+      <div class="footer-law-ref">
+        Подготовка руководителей организаций образования · Блок «День 1»
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<!-- State persistence requirement -->
+<api-shim></api-shim>
+
+<script>
+/**
+ * QUESTION BANK: 44 Precise Numerical Standards & Deadlines of Labor Code RK
+ */
+const QUESTION_BANK = [
+  // --- Category: worktime (Рабочее время и режимы) ---
+  {
+    id: 'w1',
+    cat: 'worktime',
+    categoryName: 'Рабочее время',
+    prompt: 'Какова нормальная продолжительность рабочего времени в неделю по Трудовому кодексу РК?',
+    options: ['Не более 36 часов', 'Не более 40 часов', 'Не более 42 часов', 'Ровно 38 часов'],
+    correct: 1,
+    numValue: '40 часов',
+    article: 'Статья 68 п. 1 ТК РК',
+    quote: '«Нормальная продолжительность рабочего времени не должна превышать 40 часов в неделю.»',
+    risk: 'Установление в трудовом договоре нормальной продолжительности свыше 40 ч является прямым нарушением минимальных социальных стандартов.'
+  },
+  {
+    id: 'w2',
+    cat: 'worktime',
+    categoryName: 'Рабочее время',
+    prompt: 'Какова сокращенная продолжительность рабочего времени для работников в возрасте от 14 до 16 лет?',
+    options: ['Не более 20 часов в неделю', 'Не более 24 часов в неделю', 'Не более 30 часов в неделю', 'Не более 36 часов в неделю'],
+    correct: 1,
+    numValue: '24 часа',
+    article: 'Статья 69 п. 1 пп. 1 ТК РК',
+    quote: '«Для работников, не достигших восемнадцатилетнего возраста... для возраста от четырнадцати до шестнадцати лет — не более 24 часов в неделю.»',
+    risk: 'Привлечение подростков 14-16 лет к труду свыше 24 ч в неделю категорически запрещено законом.'
+  },
+  {
+    id: 'w3',
+    cat: 'worktime',
+    categoryName: 'Рабочее время',
+    prompt: 'Какова сокращенная продолжительность рабочего времени для несовершеннолетних в возрасте от 16 до 18 лет?',
+    options: ['Не более 24 часов в неделю', 'Не более 30 часов в неделю', 'Не более 36 часов в неделю', 'Не более 40 часов в неделю'],
+    correct: 2,
+    numValue: '36 часов',
+    article: 'Статья 69 п. 1 пп. 2 ТК РК',
+    quote: '«Для работников в возрасте от шестнадцати до восемнадцати лет — не более 36 часов в неделю.»',
+    risk: 'Оплата труда при сокращенной продолжительности производится по правилам Кодекса без ущемления прав.'
+  },
+  {
+    id: 'w4',
+    cat: 'worktime',
+    categoryName: 'Рабочее время',
+    prompt: 'Какова предельная продолжительность рабочей недели для работников с инвалидностью I и II групп?',
+    options: ['Не более 30 часов в неделю', 'Не более 35 часов в неделю', 'Не более 36 часов в неделю', 'Не более 40 часов в неделю'],
+    correct: 2,
+    numValue: '36 часов',
+    article: 'Статья 69 п. 3 ТК РК',
+    quote: '«Работникам с инвалидностью первой и второй групп устанавливается сокращенная продолжительность рабочего времени — не более 36 часов в неделю.»',
+    risk: 'Инвалидам I группы также запрещено установление суммированного учета рабочего времени (ст. 75 п. 8).'
+  },
+  {
+    id: 'w5',
+    cat: 'worktime',
+    categoryName: 'Рабочее время',
+    prompt: 'Какова продолжительность рабочего времени для работников, занятых на тяжелых работах и работах с вредными условиями труда?',
+    options: ['Не более 30 часов в неделю', 'Не более 36 часов в неделю', 'Не более 38 часов в неделю', 'Не более 40 часов в неделю'],
+    correct: 1,
+    numValue: '36 часов',
+    article: 'Статья 69 п. 2 ТК РК',
+    quote: '«Для работников, занятых на тяжелых работах, работах с вредными и (или) опасными условиями труда, устанавливается сокращенная продолжительность рабочего времени не более 36 часов в неделю согласно Списку...»',
+    risk: 'Подтверждается результатами обязательной аттестации производственных объектов.'
+  },
+  {
+    id: 'w6',
+    cat: 'worktime',
+    categoryName: 'Рабочее время',
+    prompt: 'Какова предельная продолжительность ежедневной работы (смены) при нормальных условиях труда?',
+    options: ['Не более 7 часов', 'Не более 8 часов', 'Не более 9 часов', 'Не более 10 часов'],
+    correct: 1,
+    numValue: '8 часов',
+    article: 'Статья 71 п. 4 ТК РК',
+    quote: '«Продолжительность ежедневной работы не может превышать 8 часов, за исключением случаев, предусмотренных настоящим Кодексом и иными законами Республики Казахстан.»',
+    risk: 'Превышение 8 часов допускается только при суммированном учете или специальных графиках с соблюдением баланса.'
+  },
+  {
+    id: 'w7',
+    cat: 'worktime',
+    categoryName: 'Рабочее время',
+    prompt: 'Какова максимальная продолжительность рабочего дня (смены) при скользящем графике работы?',
+    options: ['Не более 9 часов', 'Не более 10 часов', 'Не более 11 часов', 'Не более 12 часов'],
+    correct: 2,
+    numValue: '11 часов',
+    article: 'Статья 73-1 п. 1 ТК РК',
+    quote: '«...с соблюдением ограничений ежедневной продолжительности рабочего времени не более 11 часов с применением суммированного учета рабочего времени.»',
+    risk: 'Учетный период при скользящем графике не может превышать один квартал.'
+  },
+  {
+    id: 'w8',
+    cat: 'worktime',
+    categoryName: 'Рабочее время',
+    prompt: 'Каков максимальный учетный период при установлении режима гибкого рабочего времени?',
+    options: ['1 месяц', '3 месяца', 'Не более 6 месяцев', '1 год'],
+    correct: 2,
+    numValue: '6 месяцев',
+    article: 'Статья 74 п. 4 ТК РК',
+    quote: '«Учетный период при гибком рабочем времени не может превышать шесть месяцев.»',
+    risk: 'При гибком графике обязательно фиксируются базовые часы присутствия и переменное время.'
+  },
+  {
+    id: 'w9',
+    cat: 'worktime',
+    categoryName: 'Рабочее время',
+    prompt: 'Какова минимальная непрерывная продолжительность ежедневного (междусменного) отдыха работника?',
+    options: ['Не менее 8 часов', 'Не менее 10 часов', 'Не менее 11 часов', 'Не менее 12 часов'],
+    correct: 3,
+    numValue: '12 часов',
+    article: 'Статья 83 ТК РК',
+    quote: '«Продолжительность ежедневного (междусменного) отдыха работника между окончанием работы и ее началом на следующий день (рабочую смену) не может быть менее двенадцати часов.»',
+    risk: 'Сокращение междусменного отдыха менее 12 часов является грубым нарушением режима труда и отдыха.'
+  },
+  {
+    id: 'w10',
+    cat: 'worktime',
+    categoryName: 'Рабочее время',
+    prompt: 'За сколько календарных дней работодатель обязан довести до сведения работников графики сменности?',
+    options: ['За 3 дня', 'За 7 дней', 'Не позднее чем за 10 календарных дней', 'За 1 месяц'],
+    correct: 2,
+    numValue: '10 календарных дней',
+    article: 'Статья 73 п. 3 ТК РК',
+    quote: '«Графики сменности доводятся работодателем до сведения работников не позднее чем за десять календарных дней до введения их в действие.»',
+    risk: 'Привлечение к работе в течение двух рабочих смен подряд категорически запрещается.'
+  },
+  {
+    id: 'w11',
+    cat: 'worktime',
+    categoryName: 'Рабочее время',
+    prompt: 'На сколько часов суммарная ежедневная работа по основному месту и по совместительству может превышать норму?',
+    options: ['Не более чем на 2 часа', 'Не более чем на 3 часа', 'Не более чем на 4 часа', 'Не более чем на 5 часов'],
+    correct: 2,
+    numValue: '4 часа',
+    article: 'Статья 68 п. 3 ТК РК',
+    quote: '«Суммарная продолжительность ежедневной работы по месту основной работы и работы по совместительству не должна превышать норму... более чем на 4 часа.»',
+    risk: 'Ограничение защищает работника от физического переутомления и утраты бдительности.'
+  },
+
+  // --- Category: overtime (Сверхурочные и ночные часы) ---
+  {
+    id: 'o1',
+    cat: 'overtime',
+    categoryName: 'Сверхурочные и ночные',
+    prompt: 'Какой период суток по Трудовому кодексу РК официально признается ночным временем?',
+    options: ['С 21:00 до 05:00', 'С 22:00 до 06:00', 'С 23:00 до 07:00', 'С 00:00 до 06:00'],
+    correct: 1,
+    numValue: '22:00 – 06:00',
+    article: 'Статья 76 п. 1 ТК РК',
+    quote: '«Ночным считается время с 22 до 6 часов.»',
+    risk: 'К ночной работе запрещено привлекать лиц моложе 18 лет и беременных женщин без письменного согласия.'
+  },
+  {
+    id: 'o2',
+    cat: 'overtime',
+    categoryName: 'Сверхурочные и ночные',
+    prompt: 'В каком минимальном размере оплачивается каждый час работы в ночное время?',
+    options: ['Не ниже 1,25-кратного размера', 'Не ниже 1,5-кратного размера', 'Не ниже 2-кратного размера', 'С доплатой 30% к окладу'],
+    correct: 1,
+    numValue: '1,5-кратный размер',
+    article: 'Статья 110 ТК РК',
+    quote: '«Каждый час работы в ночное время оплачивается в повышенном размере... но не ниже чем в полуторном размере исходя из дневной (часовой) ставки работника.»',
+    risk: 'При совпадении ночных часов с праздничным днем оплата за ночь и праздник производится раздельно!'
+  },
+  {
+    id: 'o3',
+    cat: 'overtime',
+    categoryName: 'Сверхурочные и ночные',
+    prompt: 'Каков предельно допустимый лимит сверхурочной работы в течение суток для каждого работника?',
+    options: ['Не более 1 часа', 'Не более 2 часов', 'Не более 3 часов', 'Не более 4 часов'],
+    correct: 1,
+    numValue: '2 часа в сутки',
+    article: 'Статья 78 п. 1 ТК РК',
+    quote: '«Сверхурочные работы не должны превышать для каждого работника в течение суток два часа...»',
+    risk: 'Привлечение к сверхурочным работам допускается только с письменного согласия работника (за искл. аварий).'
+  },
+  {
+    id: 'o4',
+    cat: 'overtime',
+    categoryName: 'Сверхурочные и ночные',
+    prompt: 'Каков суточный лимит сверхурочных работ на тяжелых работах и работах с вредными условиями труда?',
+    options: ['Сверхурочные работы запрещены полностью', 'Не более 1 часа в сутки', 'Не более 2 часов в сутки', 'Не более 1,5 часа в сутки'],
+    correct: 1,
+    numValue: '1 час в сутки',
+    article: 'Статья 78 п. 1 ТК РК',
+    quote: '«...а на тяжелых работах, работах с вредными и (или) опасными условиями труда — один час.»',
+    risk: 'Превышение 1 часа на вредных производствах влечет строгую административную ответственность.'
+  },
+  {
+    id: 'o5',
+    cat: 'overtime',
+    categoryName: 'Сверхурочные и ночные',
+    prompt: 'Какова предельная общая продолжительность сверхурочных работ в месяц при 5-дневной рабочей неделе?',
+    options: ['Не более 8 часов', 'Не более 10 часов', 'Не более 12 часов', 'Не более 16 часов'],
+    correct: 2,
+    numValue: '12 часов в месяц',
+    article: 'Статья 78 п. 2 ТК РК',
+    quote: '«Общая продолжительность сверхурочных работ не должна превышать двенадцать часов в месяц...»',
+    risk: 'Работодатель обязан вести отдельный табельный учет фактически отработанных сверхурочных часов.'
+  },
+  {
+    id: 'o6',
+    cat: 'overtime',
+    categoryName: 'Сверхурочные и ночные',
+    prompt: 'Каков предельный годовой лимит сверхурочных работ при установлении суммированного учета рабочего времени?',
+    options: ['Не более 100 часов', 'Не более 120 часов', 'Не более 140 часов', 'Не более 160 часов'],
+    correct: 1,
+    numValue: '120 часов в год',
+    article: 'Статья 78 п. 2 ТК РК',
+    quote: '«...и сто двадцать часов в год — при установлении суммированного учета рабочего времени.»',
+    risk: 'Превышение 120 часов в год является нарушением трудового законодательства вне зависимости от согласия работника.'
+  },
+  {
+    id: 'o7',
+    cat: 'overtime',
+    categoryName: 'Сверхурочные и ночные',
+    prompt: 'В каком минимальном размере оплачивается сверхурочная работа при повременной оплате труда?',
+    options: ['Не ниже 1,25-кратного размера', 'Не ниже 1,5-кратного размера', 'В двойном размере', 'Не ниже 1,75-кратного размера'],
+    correct: 1,
+    numValue: '1,5-кратный размер',
+    article: 'Статья 108 ТК РК',
+    quote: '«При повременной оплате труда работа в сверхурочное время оплачивается... не ниже чем в полуторном размере исходя из дневной (часовой) ставки работника.»',
+    risk: 'По соглашению сторон за 1 час сверхурочной работы может быть предоставлен не менее 1 часа отдыха.'
+  },
+  {
+    id: 'o8',
+    cat: 'overtime',
+    categoryName: 'Сверхурочные и ночные',
+    prompt: 'В каком минимальном размере оплачивается работа в выходные и праздничные дни?',
+    options: ['В одинарном размере с отгулом', 'Не ниже 1,5-кратного размера', 'В тройном размере', 'Не ниже 2-кратного размера'],
+    correct: 1,
+    numValue: '1,5-кратный размер',
+    article: 'Статья 109 ТК РК',
+    quote: '«Оплата работы в праздничные и выходные дни производится в повышенном размере... но не ниже чем в полуторном размере исходя из дневной (часовой) ставки работника.»',
+    risk: 'Беременных женщин привлекать к работе в выходные и праздничные дни прямо запрещено (ст. 85 п. 4).'
+  },
+
+  // --- Category: vacation (Отпуска, выплаты и финансы) ---
+  {
+    id: 'v1',
+    cat: 'vacation',
+    categoryName: 'Отпуска и выплаты',
+    prompt: 'Какова минимальная гарантированная продолжительность основного оплачиваемого ежегодного отпуска?',
+    options: ['20 календарных дней', '21 календарный день', '24 календарных дня', '28 календарных дней'],
+    correct: 2,
+    numValue: '24 календарных дня',
+    article: 'Статья 88 ТК РК',
+    quote: '«Основной оплачиваемый ежегодный трудовой отпуск работникам предоставляется продолжительностью двадцать четыре календарных дня...»',
+    risk: 'Праздничные дни, приходящиеся на период трудового отпуска, в число дней отпуска не включаются.'
+  },
+  {
+    id: 'v2',
+    cat: 'vacation',
+    categoryName: 'Отпуска и выплаты',
+    prompt: 'Какова минимальная продолжительность дополнительного оплачиваемого отпуска для инвалидов I и II групп?',
+    options: ['Не менее 3 календарных дней', 'Не менее 6 календарных дней', 'Не менее 10 календарных дней', 'Не менее 14 календарных дней'],
+    correct: 1,
+    numValue: '6 календарных дней',
+    article: 'Статья 89 п. 1 пп. 2 ТК РК',
+    quote: '«Дополнительные оплачиваемые ежегодные трудовые отпуска предоставляются... лицам с инвалидностью первой и второй групп продолжительностью не менее шести календарных дней.»',
+    risk: 'Дополнительный отпуск суммируется с основным трудовым отпуском (итого не менее 30 дней).'
+  },
+  {
+    id: 'v3',
+    cat: 'vacation',
+    categoryName: 'Отпуска и выплаты',
+    prompt: 'Какова минимальная продолжительность одной из частей ежегодного отпуска при его разделении?',
+    options: ['Не менее 7 календарных дней', 'Не менее 10 календарных дней', 'Не менее 14 календарных дней', 'Не менее 15 календарных дней'],
+    correct: 2,
+    numValue: '14 календарных дней',
+    article: 'Статья 92 п. 3 ТК РК',
+    quote: '«По соглашению между работником и работодателем... одна из частей оплачиваемого ежегодного трудового отпуска должна быть не менее четырнадцати календарных дней.»',
+    risk: 'Дробление отпуска на исключительно короткие части (по 1-2 дня) без 14-дневного непрерывного блока незаконно.'
+  },
+  {
+    id: 'v4',
+    cat: 'vacation',
+    categoryName: 'Отпуска и выплаты',
+    prompt: 'В какой срок должна быть произведена оплата ежегодного трудового отпуска по утвержденному графику?',
+    options: ['В день выхода в отпуск', 'Не позднее чем за 3 рабочих дня до его начала', 'В течение 5 рабочих дней после начала', 'В день ближайшей зарплаты'],
+    correct: 1,
+    numValue: 'За 3 рабочих дня',
+    article: 'Статья 92 п. 4 ТК РК',
+    quote: '«Оплата ежегодного трудового отпуска производится не позднее чем за три рабочих дня до его начала...»',
+    risk: 'Если отпуск предоставляется вне графика — оплата не позднее трех рабочих дней со дня его предоставления.'
+  },
+  {
+    id: 'v5',
+    cat: 'vacation',
+    categoryName: 'Отпуска и выплаты',
+    prompt: 'За сколько времени работодатель обязан уведомить работника об изменении графика отпусков по производственной необходимости?',
+    options: ['За 3 рабочих дня', 'За 10 календарных дней', 'Не менее чем за две недели', 'За один месяц'],
+    correct: 2,
+    numValue: '2 недели',
+    article: 'Статья 93 п. 2 ТК РК',
+    quote: '«В случае изменения графика отпусков в связи с производственной необходимостью работодатель обязан уведомить работника об этом не менее чем за две недели до начала трудового отпуска.»',
+    risk: 'Самовольный перенос отпуска работодателем без двухнедельного предупреждения признается неправомерным.'
+  },
+  {
+    id: 'v6',
+    cat: 'vacation',
+    categoryName: 'Отпуска и выплаты',
+    prompt: 'Каков предельный период, в течение которого запрещается непредоставление оплачиваемого отпуска?',
+    options: ['В течение 1 года', 'В течение двух лет подряд', 'В течение трех лет подряд', 'Более 18 месяцев'],
+    correct: 1,
+    numValue: '2 года подряд',
+    article: 'Статья 94 п. 3 ТК РК',
+    quote: '«Запрещается непредоставление неиспользованного оплачиваемого ежегодного трудового отпуска либо его части в течение двух лет подряд.»',
+    risk: '«Сгорание» отпусков законом РК не предусмотрено; при увольнении компенсируются ВСЕ накопленные дни.'
+  },
+  {
+    id: 'v7',
+    cat: 'vacation',
+    categoryName: 'Отпуска и выплаты',
+    prompt: 'В какой срок производятся все выплаты сумм, причитающихся работнику от работодателя при прекращении трудового договора?',
+    options: ['В день увольнения', 'Не позднее трех рабочих дней после прекращения договора', 'В течение 5 рабочих дней', 'В день выдачи зарплаты'],
+    correct: 1,
+    numValue: '3 рабочих дня',
+    article: 'Статья 113 п. 4 ТК РК',
+    quote: '«При прекращении трудового договора выплата сумм, причитающихся работнику от работодателя, производится не позднее трех рабочих дней после его прекращения.»',
+    risk: 'За задержку выплаты начисляется пеня исходя из 1,25-кратной базовой ставки Национального Банка РК за каждый день.'
+  },
+  {
+    id: 'v8',
+    cat: 'vacation',
+    categoryName: 'Отпуска и выплаты',
+    prompt: 'Какой предельный срок установлен для выплаты регулярной ежемесячной заработной платы?',
+    options: ['Не позже 5 числа месяца', 'Не позже первой декады (до 10 числа) следующего месяца', 'Не позже 15 числа месяца', 'Строго в последний день месяца'],
+    correct: 1,
+    numValue: 'Первая декада (до 10-го)',
+    article: 'Статья 113 п. 1 ТК РК',
+    quote: '«Заработная плата выплачивается... не реже одного раза в месяц не позже первой декады следующего месяца.»',
+    risk: 'При совпадении дня выплаты с выходным или праздничным днем выплата производится накануне их.'
+  },
+  {
+    id: 'v9',
+    cat: 'vacation',
+    categoryName: 'Отпуска и выплаты',
+    prompt: 'Какова минимальная доля основной заработной платы в структуре оплаты труда работников по ТК РК?',
+    options: ['Не менее 50%', 'Не менее 60%', 'Не менее 70%', 'Не менее 75%'],
+    correct: 3,
+    numValue: '75%',
+    article: 'Статья 107 п. 4 ТК РК',
+    quote: '«Система оплаты труда должна обеспечить долю основной заработной платы не менее 75 процентов в заработной плате работников без учета единовременных стимулирующих выплат.»',
+    risk: 'Нельзя делать оклад 30%, а 70% надбавками — закон жестко гарантирует минимум 75% постоянной части.'
+  },
+  {
+    id: 'v10',
+    cat: 'vacation',
+    categoryName: 'Отпуска и выплаты',
+    prompt: 'Каков максимальный размер удержаний из заработной платы по нескольким исполнительным листам?',
+    options: ['Не более 25%', 'Не более 33%', 'Не более 50%', 'Не более 70%'],
+    correct: 2,
+    numValue: '50%',
+    article: 'Статья 115 п. 3 ТК РК',
+    quote: '«...размер ежемесячного удержания не может превышать пятьдесят процентов причитающейся работнику заработной платы.»',
+    risk: 'Даже при наличии множества исполнительных листов работодатель обязан оставлять работнику минимум 50% дохода.'
+  },
+
+  // --- Category: contract (Трудовой договор и испытание) ---
+  {
+    id: 'c1',
+    cat: 'contract',
+    categoryName: 'Трудовой договор',
+    prompt: 'Какова максимальная продолжительность общего испытательного срока для обычных работников?',
+    options: ['1 месяц', '2 месяца', 'Не более 3 месяцев', 'До 6 месяцев'],
+    correct: 2,
+    numValue: '3 месяца',
+    article: 'Статья 36 п. 2 ТК РК',
+    quote: '«Испытательный срок включается в трудовой стаж работника и не может превышать три месяца.»',
+    risk: 'В испытательный срок не засчитываются периоды фактического отсутствия (больничные, отпуска без содержания).'
+  },
+  {
+    id: 'c2',
+    cat: 'contract',
+    categoryName: 'Трудовой договор',
+    prompt: 'Для каких категорий должностей испытательный срок может быть увеличен до шести месяцев?',
+    options: ['Для всех педагогических работников', 'Для руководителей организаций, их замов, главных бухгалтеров и руководителей филиалов', 'Для материально ответственных лиц', 'Для специалистов высшей категории'],
+    correct: 1,
+    numValue: 'До 6 месяцев',
+    article: 'Статья 36 п. 2 ТК РК',
+    quote: '«Для руководителей организаций и их заместителей, главных бухгалтеров и их заместителей, руководителей филиалов, представительств организаций испытательный срок может быть увеличен до шести месяцев.»',
+    risk: 'Установление 6 месяцев испытательного срока рядовому учителю или инженеру незаконно.'
+  },
+  {
+    id: 'c3',
+    cat: 'contract',
+    categoryName: 'Трудовой договор',
+    prompt: 'Устанавливается ли испытательный срок при заключении трудового договора на сезонные работы?',
+    options: ['Устанавливается до 1 месяца', 'Устанавливается до 2 недель', 'Испытательный срок не устанавливается', 'По соглашению сторон до 3 месяцев'],
+    correct: 2,
+    numValue: 'Не устанавливается',
+    article: 'Статья 134 п. 3 ТК РК',
+    quote: '«При заключении трудового договора на сезонные работы испытательный срок в целях проверки соответствия работника поручаемой ему работе не устанавливается.»',
+    risk: 'Включение условия об испытании в сезонный договор является недействительным.'
+  },
+  {
+    id: 'c4',
+    cat: 'contract',
+    categoryName: 'Трудовой договор',
+    prompt: 'Каков минимальный допустимый срок первого трудового договора, заключаемого на определенный срок?',
+    options: ['Не менее 6 месяцев', 'Не менее 1 года', 'Не менее 2 лет', 'Срок не ограничен'],
+    correct: 1,
+    numValue: 'Не менее 1 года',
+    article: 'Статья 30 п. 1 пп. 2 ТК РК',
+    quote: '«...на определенный срок не менее одного года, кроме случаев, установленных подпунктами 3), 4), 5) и 6) настоящего пункта.»',
+    risk: 'Заключать срочный договор на 3 или 9 месяцев на постоянную работу запрещено (кроме замещения и сезона).'
+  },
+  {
+    id: 'c5',
+    cat: 'contract',
+    categoryName: 'Трудовой договор',
+    prompt: 'Сколько раз может продлеваться трудовой договор, заключенный на определенный срок не менее года?',
+    options: ['Не более одного раза', 'Не более двух раз', 'Не более трех раз', 'Количество продлений неограниченно'],
+    correct: 1,
+    numValue: 'Не более 2 раз',
+    article: 'Статья 30 п. 1 пп. 2 ТК РК',
+    quote: '«Заключенный на определенный срок трудовой договор может продлеваться не более двух раз. При продолжении трудовых отношений трудовой договор считается заключенным на неопределенный срок.»',
+    risk: 'После двух продлений договор автоматически трансформируется в постоянный бессрочный.'
+  },
+  {
+    id: 'c6',
+    cat: 'contract',
+    categoryName: 'Трудовой договор',
+    prompt: 'При каком сроке беременности работодатель обязан продлить срочный договор по заявлению работницы?',
+    options: ['С момента постановки на учет', '8 и более недель', '12 и более недель', 'Только с 30 недель'],
+    correct: 2,
+    numValue: '12 и более недель',
+    article: 'Статья 51 п. 2 ТК РК',
+    quote: '«...если беременная женщина представит справку о беременности сроком двенадцать и более недель... работодатель обязан продлить срок трудового договора по день окончания отпуска по уходу за ребенком.»',
+    risk: 'Гарантия распространяется на срочные договоры от 1 года и не действует лишь при замещении отсутствующего.'
+  },
+  {
+    id: 'c7',
+    cat: 'contract',
+    categoryName: 'Трудовой договор',
+    prompt: 'Каков срок рассмотрения уведомления об изменении условий трудового договора или переводе на другую работу?',
+    options: ['3 рабочих дня', 'В течение 5 рабочих дней со дня его подачи', '10 календарных дней', '15 календарных дней'],
+    correct: 1,
+    numValue: '5 рабочих дней',
+    article: 'Статья 33 п. 2 ТК РК',
+    quote: '«Уведомление об изменении условий трудового договора... рассматривается другой стороной в течение пяти рабочих дней со дня его подачи.»',
+    risk: 'Сторона обязана письменно сообщить о принятом решении в установленный 5-дневный срок.'
+  },
+  {
+    id: 'c8',
+    cat: 'contract',
+    categoryName: 'Трудовой договор',
+    prompt: 'За сколько дней работодатель обязан уведомить работника об изменении условий труда по ст. 46 ТК РК?',
+    options: ['За 5 рабочих дней', 'За 10 календарных дней', 'Не позднее чем за пятнадцать календарных дней', 'За один месяц'],
+    correct: 2,
+    numValue: '15 календарных дней',
+    article: 'Статья 46 п. 2 ТК РК',
+    quote: '«Работодатель обязан в письменной форме... уведомить работника об изменении условий труда... не позднее чем за пятнадцать календарных дней...»',
+    risk: 'При отказе работника от работы в новых условиях трудовой договор прекращается по ст. 58 п. 1 пп. 2 ТК РК.'
+  },
+  {
+    id: 'c9',
+    cat: 'contract',
+    categoryName: 'Трудовой договор',
+    prompt: 'На какой максимальный срок допускается временный перевод работника в случае производственной необходимости?',
+    options: ['До 1 месяца', 'До двух месяцев', 'До трех месяцев в течение календарного года', 'До шести месяцев'],
+    correct: 2,
+    numValue: 'До 3 месяцев',
+    article: 'Статья 41 ТК РК',
+    quote: '«...имеет право переводить работника без его согласия на срок до трех месяцев в течение календарного года на другую... работу с оплатой не ниже средней заработной платы по прежней работе.»',
+    risk: 'Перевод не должен быть противопоказан работнику по состоянию здоровья.'
+  },
+
+  // --- Category: discipline (Дисциплина, пресекательные сроки и споры) ---
+  {
+    id: 'd1',
+    cat: 'discipline',
+    categoryName: 'Пресекательные сроки',
+    prompt: 'Сколько рабочих дней предоставляется работнику для дачи письменного объяснения по дисциплинарному проступку?',
+    options: ['1 рабочий день', 'Два рабочих дня', '3 рабочих дня', '5 рабочих дней'],
+    correct: 1,
+    numValue: '2 рабочих дня',
+    article: 'Статья 65 п. 2 ТК РК',
+    quote: '«До применения дисциплинарного взыскания работодатель обязан затребовать от работника письменное объяснение... Непредставление объяснения по истечении двух рабочих дней оформляется актом.»',
+    risk: 'Издание приказа о взыскании до истечения 2 рабочих дней делает взыскание незаконным и отменяется судом!'
+  },
+  {
+    id: 'd2',
+    cat: 'discipline',
+    categoryName: 'Пресекательные сроки',
+    prompt: 'В какой пресекательный срок дисциплинарное взыскание может быть наложено со дня обнаружения проступка?',
+    options: ['Не позднее 10 дней', 'Не позднее одного месяца', 'Не позднее двух месяцев', 'Не позднее трех месяцев'],
+    correct: 1,
+    numValue: '1 месяц со дня обнаружения',
+    article: 'Статья 66 п. 1 ТК РК',
+    quote: '«Дисциплинарное взыскание на работника налагается непосредственно при обнаружении дисциплинарного проступка, но не позднее одного месяца со дня его обнаружения...»',
+    risk: 'В срок не засчитывается время болезни, отпуска или командировки работника (ст. 66 п. 3).'
+  },
+  {
+    id: 'd3',
+    cat: 'discipline',
+    categoryName: 'Пресекательные сроки',
+    prompt: 'Каков предельный пресекательный срок привлечения к дисциплинарной ответственности со дня совершения проступка?',
+    options: ['Не позднее 3 месяцев', 'Не позднее шести месяцев', 'Не позднее одного года', 'Не позднее двух лет'],
+    correct: 1,
+    numValue: '6 месяцев со дня совершения',
+    article: 'Статья 66 п. 1 ТК РК',
+    quote: '«...и не позднее шести месяцев со дня совершения дисциплинарного проступка.»',
+    risk: 'Истечение 6 месяцев со дня проступка исключает наложение взыскания, даже если проступок обнаружили только вчера.'
+  },
+  {
+    id: 'd4',
+    cat: 'discipline',
+    categoryName: 'Пресекательные сроки',
+    prompt: 'Каков максимальный срок действия дисциплинарного взыскания (замечания, выговора, строгого выговора)?',
+    options: ['3 месяца', 'Не более шести месяцев со дня применения', '1 год', 'До конца учебного года'],
+    correct: 1,
+    numValue: '6 месяцев',
+    article: 'Статья 66 п. 4 ТК РК',
+    quote: '«Срок действия дисциплинарного взыскания не может превышать шесть месяцев со дня его применения...»',
+    risk: 'Работодатель имеет право снять взыскание досрочно по собственной инициативе или ходатайству руководителя.'
+  },
+  {
+    id: 'd5',
+    cat: 'discipline',
+    categoryName: 'Пресекательные сроки',
+    prompt: 'В какой срок акт о наложении дисциплинарного взыскания объявляется работнику под роспись?',
+    options: ['В день издания приказа', 'В течение трех рабочих дней со дня его издания', 'В течение 5 рабочих дней', 'В течение 10 дней'],
+    correct: 1,
+    numValue: '3 рабочих дня',
+    article: 'Статья 65 п. 5 ТК РК',
+    quote: '«Акт о наложении дисциплинарного взыскания объявляется работнику... под роспись в течение трех рабочих дней со дня его издания.»',
+    risk: 'При невозможности вручить лично работодатель направляет копию акта заказным письмом в течение 3 рабочих дней.'
+  },
+  {
+    id: 'd6',
+    cat: 'discipline',
+    categoryName: 'Пресекательные сроки',
+    prompt: 'Отсутствие работника без уважительной причины в течение какого времени признается прогулом (пп. 8 п. 1 ст. 52)?',
+    options: ['Более 2 часов подряд', 'В течение трех и более часов подряд за один рабочий день', 'В течение 4 часов суммарно за день', 'Только весь рабочий день'],
+    correct: 1,
+    numValue: '3 и более часа подряд',
+    article: 'Статья 52 п. 1 пп. 8 ТК РК',
+    quote: '«...отсутствия работника на работе без уважительной причины в течение трех и более часов подряд за один рабочий день (рабочую смену).»',
+    risk: 'Важно: часы должны быть непрерывно подряд! 1,5 часа утром и 1,5 часа вечером не образуют состава прогула по этой статье.'
+  },
+  {
+    id: 'd7',
+    cat: 'discipline',
+    categoryName: 'Пресекательные сроки',
+    prompt: 'За сколько времени работник обязан письменно уведомить работодателя об увольнении по собственному желанию?',
+    options: ['За две недели', 'Не менее чем за один месяц', 'За 20 календарных дней', 'За 3 рабочих дня'],
+    correct: 1,
+    numValue: 'Не менее 1 месяца',
+    article: 'Статья 56 п. 1 ТК РК',
+    quote: '«Работник вправе по своей инициативе расторгнуть трудовой договор, уведомив об этом работодателя не менее чем за один месяц...»',
+    risk: 'В трудовом договоре может быть предусмотрен более длительный срок уведомления, но не менее 1 месяца.'
+  },
+  {
+    id: 'd8',
+    cat: 'discipline',
+    categoryName: 'Пресекательные сроки',
+    prompt: 'В какой срок сторона договора обязана ответить на уведомление о расторжении по соглашению сторон (ст. 50)?',
+    options: ['В течение 3 рабочих дней в письменной форме', 'В течение 5 рабочих дней', 'В течение 10 календарных дней', 'В течение 1 месяца'],
+    correct: 0,
+    numValue: '3 рабочих дня',
+    article: 'Статья 50 п. 2 ТК РК',
+    quote: '«Сторона, получившая уведомление, обязана в течение трех рабочих дней в письменной форме сообщить другой стороне о принятом решении.»',
+    risk: 'Молчание или пропуск 3-дневного срока означает недостижение соглашения сторон.'
+  },
+  {
+    id: 'd9',
+    cat: 'discipline',
+    categoryName: 'Пресекательные сроки',
+    prompt: 'За какой срок работодатель обязан предупредить работника при увольнении в связи с ликвидацией или сокращением штата?',
+    options: ['За 15 рабочих дней', 'Не менее чем за один месяц', 'За два месяца', 'За 45 календарных дней'],
+    correct: 1,
+    numValue: 'Не менее 1 месяца',
+    article: 'Статья 53 п. 1 ТК РК',
+    quote: '«Работодатель... обязан уведомить работника о расторжении трудового договора не менее чем за один месяц...»',
+    risk: 'С письменного согласия работника расторжение может быть произведено до истечения срока с выплатой компенсации.'
+  },
+  {
+    id: 'd10',
+    cat: 'discipline',
+    categoryName: 'Пресекательные сроки',
+    prompt: 'За какой срок работодатель обязан уведомить работника при увольнении из-за снижения объема производства (пп. 3 п. 1 ст. 52)?',
+    options: ['За 3 рабочих дня', 'За 10 рабочих дней', 'За пятнадцать рабочих дней', 'За один месяц'],
+    correct: 2,
+    numValue: '15 рабочих дней',
+    article: 'Статья 53 п. 2 ТК РК',
+    quote: '«...работодатель обязан уведомить работников о расторжении трудового договора за пятнадцать рабочих дней...»',
+    risk: 'По соглашению сторон срок уведомления может быть заменен выплатой зарплаты пропорционально неотработанному сроку.'
+  },
+  {
+    id: 'd11',
+    cat: 'discipline',
+    categoryName: 'Пресекательные сроки',
+    prompt: 'Сколько дней ожидает работодатель информацию о причинах отсутствия после отправки акта почтой (ст. 53 п. 10)?',
+    options: ['3 рабочих дня', '5 рабочих дней', 'В течение десяти календарных дней', '1 месяц'],
+    correct: 2,
+    numValue: '10 календарных дней',
+    article: 'Статья 53 п. 10 ТК РК',
+    quote: '«...при непредоставлении работником информации о причинах отсутствия в течение десяти календарных дней со дня направления заказным письмом...»',
+    risk: 'Только по истечении 10 дней молчания допускается расторжение договора по пп. 25 п. 1 ст. 52 ТК РК.'
+  },
+  {
+    id: 'd12',
+    cat: 'discipline',
+    categoryName: 'Пресекательные сроки',
+    prompt: 'В какой срок согласительная комиссия обязана рассмотреть индивидуальный трудовой спор со дня регистрации?',
+    options: ['В течение 5 рабочих дней', 'В течение 10 календарных дней', 'В течение пятнадцати рабочих дней', 'В течение одного месяца'],
+    correct: 2,
+    numValue: '15 рабочих дней',
+    article: 'Статья 159 п. 5 ТК РК',
+    quote: '«Согласительная комиссия обязана рассмотреть спор в течение пятнадцати рабочих дней со дня регистрации заявления и выдать копии решения в течение трех рабочих дней.»',
+    risk: 'Согласительная комиссия — обязательный досудебный орган; формируется на паритетных началах (50/50).'
+  },
+  {
+    id: 'd13',
+    cat: 'discipline',
+    categoryName: 'Пресекательные сроки',
+    prompt: 'Каков срок обращения работника в согласительную комиссию по спору о восстановлении на работе?',
+    options: ['15 календарных дней', 'Один месяц со дня вручения копии акта', 'Два месяца', 'Три месяца'],
+    correct: 1,
+    numValue: '1 месяц',
+    article: 'Статья 160 п. 1 пп. 1 ТК РК',
+    quote: '«...по спорам о восстановлении на работе — один месяц со дня вручения или направления по почте заказным письмом копии акта...»',
+    risk: 'По всем другим трудовым спорам срок обращения составляет один год с момента обнаружения нарушения.'
+  },
+  {
+    id: 'd14',
+    cat: 'discipline',
+    categoryName: 'Пресекательные сроки',
+    prompt: 'С какой периодичностью проводится обязательная аттестация производственных объектов по условиям труда?',
+    options: ['Ежегодно', 'Один раз в три года', 'Периодически не реже чем один раз в пять лет', 'Только при модернизации оборудования'],
+    correct: 2,
+    numValue: '1 раз в 5 лет',
+    article: 'Статья 183 п. 2 ТК РК',
+    quote: '«Аттестация производственных объектов по условиям труда проводится специализированными организациями... периодически не реже чем один раз в пять лет.»',
+    risk: 'Результаты аттестации определяют права на сокращенное время (36ч), дополнительные отпуска и спецпитание.'
+  }
+];
+
+/**
+ * APPLICATION STATE MANAGEMENT
+ */
+const STORAGE_KEY = 'tk_rk_blitz_state_v1';
+
+let appState = {
+  highScore: 0,
+  gamesPlayed: 0,
+  totalAttempts: 0,
+  totalCorrect: 0,
+  maxStreak: 0,
+  soundEnabled: true,
+  errorHistory: [], // array of question IDs
+  lastSessionErrors: [] // array of { question, userAnswer, isTimeout }
+};
+
+// Runtime Game Session State
+let currentGame = {
+  mode: 'blitz', // 'blitz' | 'exam' | 'practice'
+  activeCategory: 'all',
+  questions: [],
+  currentIndex: 0,
+  score: 0,
+  currentStreak: 0,
+  sessionMaxStreak: 0,
+  correctCount: 0,
+  timeRemaining: 60, // in seconds
+  timerInterval: null,
+  questionStartTime: 0,
+  responseTimes: [],
+  isAnswerSubmitted: false,
+  sessionErrors: []
+};
+
+/**
+ * INITIALIZATION & PERSISTENCE
+ */
+async function initApp() {
+  // Load state from Notebook API shim or fallback
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+      const persisted = await window.notebookAppApi.getAppState();
+      if (persisted && typeof persisted === 'object') {
+        appState = Object.assign(appState, persisted);
+      }
+    }
+  } catch (err) {
+    console.warn('Persistence getAppState not available, using memory state:', err);
+  }
+
+  updateGlobalStatsUI();
+  updateSoundButtonUI();
+  renderHandbookGrid();
+  renderGlobalErrorList();
+  lucide.createIcons();
+
+  // Global key bindings
+  window.addEventListener('keydown', handleGlobalKeydown);
+}
+
+async function savePersistedState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+      await window.notebookAppApi.setAppState(appState);
+    }
+  } catch (err) {
+    console.warn('Persistence setAppState error:', err);
+  }
+}
+
+function updateGlobalStatsUI() {
+  const elHighScore = document.getElementById('statHighScore');
+  const elAccuracy = document.getElementById('statAccuracy');
+  const elAttempts = document.getElementById('statAttempts');
+  const elMaxStreak = document.getElementById('statMaxStreak');
+  const elGamesPlayed = document.getElementById('statGamesPlayed');
+  const elTabErrorCount = document.getElementById('tabErrorCount');
+  const elHistoryErrorCount = document.getElementById('historyErrorCount');
+
+  if (elHighScore) elHighScore.textContent = appState.highScore.toLocaleString('ru-RU');
+  
+  const acc = appState.totalAttempts > 0 
+    ? Math.round((appState.totalCorrect / appState.totalAttempts) * 100) 
+    : 0;
+  if (elAccuracy) elAccuracy.textContent = `${acc}%`;
+  if (elAttempts) elAttempts.textContent = `Ответов: ${appState.totalAttempts}`;
+  if (elMaxStreak) elMaxStreak.textContent = `${appState.maxStreak}x`;
+  if (elGamesPlayed) elGamesPlayed.textContent = appState.gamesPlayed;
+
+  const errCount = appState.errorHistory ? appState.errorHistory.length : 0;
+  if (elTabErrorCount) elTabErrorCount.textContent = errCount;
+  if (elHistoryErrorCount) elHistoryErrorCount.textContent = errCount;
+}
+
+/**
+ * SOUND ENGINE (Native Web Audio API Synthesis)
+ */
+let audioCtx = null;
+
+function getAudioContext() {
+  if (!audioCtx) {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (AudioContextClass) {
+      audioCtx = new AudioContextClass();
+    }
+  }
+  if (audioCtx && audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+  return audioCtx;
+}
+
+function playSound(type) {
+  if (!appState.soundEnabled) return;
+  try {
+    const ctx = getAudioContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    if (type === 'correct') {
+      // Pleasant rising major third
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(523.25, now); // C5
+      osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.12); // E5
+      gain.gain.setValueAtTime(0.15, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+      osc.start(now);
+      osc.stop(now + 0.3);
+    } else if (type === 'wrong') {
+      // Gentle low warning thud
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.exponentialRampToValueAtTime(140, now + 0.2);
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+      osc.start(now);
+      osc.stop(now + 0.26);
+    } else if (type === 'tick') {
+      // Crisp subtle clock tick
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(800, now);
+      gain.gain.setValueAtTime(0.05, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+      osc.start(now);
+      osc.stop(now + 0.05);
+    } else if (type === 'finish') {
+      // Fanfare sequence
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(440, now);
+      osc.frequency.setValueAtTime(554.37, now + 0.1);
+      osc.frequency.setValueAtTime(659.25, now + 0.2);
+      gain.gain.setValueAtTime(0.15, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+      osc.start(now);
+      osc.stop(now + 0.5);
+    }
+  } catch (e) {
+    // Audio context may fail if user hasn't interacted with page yet
+  }
+}
+
+function toggleAudio() {
+  appState.soundEnabled = !appState.soundEnabled;
+  updateSoundButtonUI();
+  savePersistedState();
+}
+
+function updateSoundButtonUI() {
+  const icon = document.getElementById('soundIcon');
+  const label = document.getElementById('soundLabel');
+  if (label) {
+    label.textContent = appState.soundEnabled ? 'Звук: Вкл' : 'Звук: Выкл';
+  }
+  if (icon) {
+    icon.setAttribute('data-lucide', appState.soundEnabled ? 'volume-2' : 'volume-x');
+    lucide.createIcons();
+  }
+}
+
+function resetUserStats() {
+  if (!confirm('Вы уверены, что хотите сбросить всю накопленную статистику и рекорды?')) return;
+  appState.highScore = 0;
+  appState.gamesPlayed = 0;
+  appState.totalAttempts = 0;
+  appState.totalCorrect = 0;
+  appState.maxStreak = 0;
+  appState.errorHistory = [];
+  updateGlobalStatsUI();
+  renderGlobalErrorList();
+  savePersistedState();
+}
+
+/**
+ * NAVIGATION & TABS
+ */
+function switchNavTab(tabName) {
+  // Clear any running game interval
+  if (currentGame.timerInterval) {
+    clearInterval(currentGame.timerInterval);
+    currentGame.timerInterval = null;
+  }
+
+  const tabs = ['start', 'handbook', 'errors'];
+  tabs.forEach(t => {
+    const tabBtn = document.getElementById(`tabMode${t.charAt(0).toUpperCase() + t.slice(1)}`);
+    if (tabBtn) tabBtn.classList.remove('active');
+  });
+
+  const views = ['viewStart', 'viewGame', 'viewResults', 'viewHandbook', 'viewErrors'];
+  views.forEach(v => {
+    const el = document.getElementById(v);
+    if (el) el.style.display = 'none';
+  });
+
+  if (tabName === 'start') {
+    document.getElementById('tabModeStart').classList.add('active');
+    document.getElementById('viewStart').style.display = 'flex';
+  } else if (tabName === 'handbook') {
+    document.getElementById('tabModeHandbook').classList.add('active');
+    document.getElementById('viewHandbook').style.display = 'flex';
+    renderHandbookGrid();
+  } else if (tabName === 'errors') {
+    document.getElementById('tabModeErrors').classList.add('active');
+    document.getElementById('viewErrors').style.display = 'flex';
+    renderGlobalErrorList();
+  }
+  lucide.createIcons();
+}
+
+function selectCategoryFilter(category, btnElement) {
+  currentGame.activeCategory = category;
+  const chips = document.querySelectorAll('.chip-btn');
+  chips.forEach(c => c.classList.remove('active'));
+  if (btnElement) btnElement.classList.add('active');
+}
+
+/**
+ * GAME ENGINE
+ */
+function startGame(mode, customQuestionList = null) {
+  // Hide all views, show game view
+  const views = ['viewStart', 'viewResults', 'viewHandbook', 'viewErrors'];
+  views.forEach(v => {
+    const el = document.getElementById(v);
+    if (el) el.style.display = 'none';
+  });
+  document.getElementById('viewGame').style.display = 'flex';
+
+  // Prepare questions
+  let pool = [];
+  if (customQuestionList && customQuestionList.length > 0) {
+    pool = [...customQuestionList];
+  } else if (currentGame.activeCategory === 'all') {
+    pool = [...QUESTION_BANK];
+  } else {
+    pool = QUESTION_BANK.filter(q => q.cat === currentGame.activeCategory);
+  }
+
+  // Shuffle pool
+  pool = shuffleArray(pool);
+
+  currentGame.mode = mode;
+  currentGame.questions = pool;
+  currentGame.currentIndex = 0;
+  currentGame.score = 0;
+  currentGame.currentStreak = 0;
+  currentGame.sessionMaxStreak = 0;
+  currentGame.correctCount = 0;
+  currentGame.responseTimes = [];
+  currentGame.sessionErrors = [];
+  currentGame.isAnswerSubmitted = false;
+
+  const timerWrap = document.getElementById('hudTimerWrap');
+
+  if (mode === 'blitz') {
+    // 60-second total sprint
+    currentGame.timeRemaining = 60;
+    if (timerWrap) timerWrap.style.display = 'flex';
+    startBlitzSprintTimer();
+  } else if (mode === 'exam') {
+    // 20 questions, 20s per question
+    currentGame.questions = pool.slice(0, 20);
+    currentGame.timeRemaining = 20;
+    if (timerWrap) timerWrap.style.display = 'flex';
+    startPerQuestionTimer(20);
+  } else {
+    // Practice: no timer
+    if (timerWrap) timerWrap.style.display = 'none';
+  }
+
+  updateHUD();
+  loadQuestion(0);
+}
+
+function startBlitzSprintTimer() {
+  if (currentGame.timerInterval) clearInterval(currentGame.timerInterval);
+
+  const timerDisplay = document.getElementById('timerDisplay');
+  const timerBar = document.getElementById('timerBar');
+  const totalTime = 60;
+
+  currentGame.timerInterval = setInterval(() => {
+    currentGame.timeRemaining -= 0.1;
+    if (currentGame.timeRemaining <= 0) {
+      currentGame.timeRemaining = 0;
+      clearInterval(currentGame.timerInterval);
+      currentGame.timerInterval = null;
+      endGameSession();
+      return;
+    }
+
+    const sec = Math.ceil(currentGame.timeRemaining);
+    if (timerDisplay) {
+      timerDisplay.textContent = `${sec}s`;
+      if (sec <= 10) {
+        timerDisplay.classList.add('danger');
+        if (sec <= 5 && Math.abs(currentGame.timeRemaining - sec) < 0.1) {
+          playSound('tick');
+        }
+      } else {
+        timerDisplay.classList.remove('danger');
+      }
+    }
+
+    if (timerBar) {
+      const pct = (currentGame.timeRemaining / totalTime) * 100;
+      timerBar.style.width = `${pct}%`;
+      if (sec <= 10) {
+        timerBar.classList.add('danger');
+      } else {
+        timerBar.classList.remove('danger');
+      }
+    }
+  }, 100);
+}
+
+function startPerQuestionTimer(seconds) {
+  if (currentGame.timerInterval) clearInterval(currentGame.timerInterval);
+
+  currentGame.timeRemaining = seconds;
+  const timerDisplay = document.getElementById('timerDisplay');
+  const timerBar = document.getElementById('timerBar');
+
+  if (timerDisplay) {
+    timerDisplay.textContent = `${seconds}s`;
+    timerDisplay.classList.remove('danger');
+  }
+  if (timerBar) {
+    timerBar.style.width = '100%';
+    timerBar.classList.remove('danger');
+  }
+
+  currentGame.timerInterval = setInterval(() => {
+    currentGame.timeRemaining -= 0.1;
+    if (currentGame.timeRemaining <= 0) {
+      currentGame.timeRemaining = 0;
+      clearInterval(currentGame.timerInterval);
+      currentGame.timerInterval = null;
+      handleTimeOut();
+      return;
+    }
+
+    const sec = Math.ceil(currentGame.timeRemaining);
+    if (timerDisplay) {
+      timerDisplay.textContent = `${sec}s`;
+      if (sec <= 5) {
+        timerDisplay.classList.add('danger');
+        if (Math.abs(currentGame.timeRemaining - sec) < 0.1) {
+          playSound('tick');
+        }
+      }
+    }
+
+    if (timerBar) {
+      const pct = (currentGame.timeRemaining / seconds) * 100;
+      timerBar.style.width = `${pct}%`;
+      if (sec <= 5) {
+        timerBar.classList.add('danger');
+      }
+    }
+  }, 100);
+}
+
+function handleTimeOut() {
+  if (currentGame.isAnswerSubmitted) return;
+  // Register timeout as incorrect answer (-1)
+  selectAnswer(-1, true);
+}
+
+function loadQuestion(index) {
+  if (index >= currentGame.questions.length) {
+    endGameSession();
+    return;
+  }
+
+  currentGame.currentIndex = index;
+  currentGame.isAnswerSubmitted = false;
+  currentGame.questionStartTime = Date.now();
+
+  const q = currentGame.questions[index];
+
+  // Update Question Headers
+  const elCat = document.getElementById('qCategory');
+  const elStep = document.getElementById('qNumberBadge');
+  const elPrompt = document.getElementById('qPrompt');
+
+  if (elCat) elCat.innerHTML = `<i data-lucide="bookmark" style="width: 13px; height: 13px;"></i> ${q.categoryName}`;
+  if (elStep) elStep.textContent = `Вопрос ${index + 1} из ${currentGame.questions.length}`;
+  if (elPrompt) elPrompt.textContent = q.prompt;
+
+  // Hide explanation box
+  const explBox = document.getElementById('explanationBox');
+  if (explBox) explBox.style.display = 'none';
+
+  // Render options
+  const optContainer = document.getElementById('optionsContainer');
+  if (optContainer) {
+    optContainer.innerHTML = '';
+    q.options.forEach((optText, optIdx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'option-btn';
+      btn.id = `optBtn_${optIdx}`;
+      btn.onclick = () => selectAnswer(optIdx);
+      btn.innerHTML = `
+        <span class="option-key">${optIdx + 1}</span>
+        <span class="option-text">${optText}</span>
+      `;
+      optContainer.appendChild(btn);
+    });
+  }
+
+  // If in Exam mode, restart question timer
+  if (currentGame.mode === 'exam') {
+    startPerQuestionTimer(20);
+  }
+
+  updateHUD();
+  lucide.createIcons();
+}
+
+function selectAnswer(selectedIdx, isTimeout = false) {
+  if (currentGame.isAnswerSubmitted) return;
+  currentGame.isAnswerSubmitted = true;
+
+  // Stop timer in Exam mode
+  if (currentGame.mode === 'exam' && currentGame.timerInterval) {
+    clearInterval(currentGame.timerInterval);
+    currentGame.timerInterval = null;
+  }
+
+  const q = currentGame.questions[currentGame.currentIndex];
+  const responseTimeSec = (Date.now() - currentGame.questionStartTime) / 1000;
+  currentGame.responseTimes.push(responseTimeSec);
+
+  const isCorrect = !isTimeout && selectedIdx === q.correct;
+  appState.totalAttempts++;
+
+  // Visual button states
+  const optButtons = document.querySelectorAll('.option-btn');
+  optButtons.forEach((btn, idx) => {
+    btn.disabled = true;
+    if (idx === q.correct) {
+      btn.classList.add(isCorrect ? 'selected-correct' : 'revealed-correct');
+    } else if (idx === selectedIdx && !isCorrect) {
+      btn.classList.add('selected-wrong');
+    }
+  });
+
+  // Score & Streak calculation
+  let pointsEarned = 0;
+  if (isCorrect) {
+    appState.totalCorrect++;
+    currentGame.correctCount++;
+    currentGame.currentStreak++;
+    if (currentGame.currentStreak > currentGame.sessionMaxStreak) {
+      currentGame.sessionMaxStreak = currentGame.currentStreak;
+    }
+    if (currentGame.currentStreak > appState.maxStreak) {
+      appState.maxStreak = currentGame.currentStreak;
+    }
+
+    // Points calculation: base 100 + speed bonus + streak multiplier
+    const speedBonus = Math.max(0, Math.round((10 - responseTimeSec) * 10));
+    const streakMult = 1 + (Math.min(currentGame.currentStreak, 10) * 0.1);
+    pointsEarned = Math.round((100 + speedBonus) * streakMult);
+    currentGame.score += pointsEarned;
+
+    playSound('correct');
+  } else {
+    currentGame.currentStreak = 0;
+    playSound('wrong');
+
+    // Record error
+    const errRecord = {
+      question: q,
+      userAnswer: isTimeout ? 'Время истекло' : q.options[selectedIdx],
+      isTimeout: isTimeout
+    };
+    currentGame.sessionErrors.push(errRecord);
+
+    // Add to global error history if not present
+    if (!appState.errorHistory.includes(q.id)) {
+      appState.errorHistory.push(q.id);
+    }
+  }
+
+  if (currentGame.score > appState.highScore) {
+    appState.highScore = currentGame.score;
+  }
+
+  savePersistedState();
+  updateGlobalStatsUI();
+  updateHUD();
+
+  // Show detailed explanation
+  showExplanationDrawer(isCorrect, isTimeout, pointsEarned, q);
+
+  // Auto-advance in Blitz mode after brief pause
+  if (currentGame.mode === 'blitz') {
+    setTimeout(() => {
+      if (currentGame.timeRemaining > 0) {
+        nextQuestion();
+      }
+    }, isCorrect ? 900 : 1600);
+  }
+}
+
+function showExplanationDrawer(isCorrect, isTimeout, pointsEarned, q) {
+  const explBox = document.getElementById('explanationBox');
+  const verdictEl = document.getElementById('statusVerdict');
+  const verdictIcon = document.getElementById('verdictIcon');
+  const verdictText = document.getElementById('verdictText');
+  const citeArticle = document.getElementById('citeArticle');
+  const citeQuote = document.getElementById('citeQuote');
+  const citeNote = document.getElementById('citeNote');
+
+  if (!explBox) return;
+
+  explBox.style.display = 'flex';
+
+  if (isCorrect) {
+    verdictEl.className = 'status-verdict correct';
+    verdictIcon.setAttribute('data-lucide', 'check-circle');
+    verdictText.textContent = `ВЕРНО! (+${pointsEarned} очков)`;
+  } else {
+    verdictEl.className = 'status-verdict wrong';
+    verdictIcon.setAttribute('data-lucide', 'alert-triangle');
+    verdictText.textContent = isTimeout 
+      ? `ВРЕМЯ ИСТЕКЛО! Правильный ответ: ${q.options[q.correct]}`
+      : `НЕВЕРНО! Правильный ответ: ${q.options[q.correct]}`;
+  }
+
+  if (citeArticle) citeArticle.textContent = q.article;
+  if (citeQuote) citeQuote.textContent = q.quote;
+  if (citeNote) citeNote.innerHTML = `<strong>Правовое значение для руководителя:</strong> ${q.risk}`;
+
+  lucide.createIcons();
+}
+
+function nextQuestion() {
+  if (currentGame.currentIndex + 1 < currentGame.questions.length) {
+    loadQuestion(currentGame.currentIndex + 1);
+  } else {
+    endGameSession();
+  }
+}
+
+function updateHUD() {
+  const hudScore = document.getElementById('hudScore');
+  const hudStreak = document.getElementById('hudStreak');
+  const hudBadge = document.getElementById('hudStreakBadge');
+  const hudProgress = document.getElementById('hudProgress');
+
+  if (hudScore) hudScore.textContent = currentGame.score.toLocaleString('ru-RU');
+  if (hudStreak) hudStreak.textContent = `${currentGame.currentStreak}x`;
+  
+  if (hudBadge) {
+    hudBadge.style.display = currentGame.currentStreak >= 3 ? 'inline-flex' : 'none';
+  }
+
+  if (hudProgress) {
+    hudProgress.textContent = `${currentGame.currentIndex + 1} / ${currentGame.questions.length}`;
+  }
+}
+
+function abortGameConfirm() {
+  if (confirm('Прервать текущую тренировку и вернуться в меню?')) {
+    if (currentGame.timerInterval) {
+      clearInterval(currentGame.timerInterval);
+      currentGame.timerInterval = null;
+    }
+    switchNavTab('start');
+  }
+}
+
+/**
+ * GAME OVER & RESULTS REVIEW
+ */
+function endGameSession() {
+  if (currentGame.timerInterval) {
+    clearInterval(currentGame.timerInterval);
+    currentGame.timerInterval = null;
+  }
+
+  playSound('finish');
+  appState.gamesPlayed++;
+  savePersistedState();
+  updateGlobalStatsUI();
+
+  // Hide game view, show results
+  document.getElementById('viewGame').style.display = 'none';
+  const resView = document.getElementById('viewResults');
+  if (resView) resView.style.display = 'flex';
+
+  // Calculate session metrics
+  const answeredCount = currentGame.responseTimes.length;
+  const accuracyPct = answeredCount > 0 ? Math.round((currentGame.correctCount / answeredCount) * 100) : 0;
+  const avgSpeed = answeredCount > 0 
+    ? (currentGame.responseTimes.reduce((a, b) => a + b, 0) / answeredCount).toFixed(1)
+    : '0.0';
+
+  // Set KPIs
+  document.getElementById('resScore').textContent = currentGame.score.toLocaleString('ru-RU');
+  document.getElementById('resAccuracy').textContent = `${accuracyPct}%`;
+  document.getElementById('resCorrectRatio').textContent = `${currentGame.correctCount} / ${answeredCount}`;
+  document.getElementById('resStreak').textContent = `${currentGame.sessionMaxStreak}x`;
+  document.getElementById('resAvgSpeed').textContent = `${avgSpeed} с`;
+
+  // Qualification Badge & Title
+  const titleEl = document.getElementById('resultsTitle');
+  const qualBadge = document.getElementById('resultsQualBadge');
+
+  if (accuracyPct >= 90) {
+    titleEl.textContent = 'Превосходный результат! Нормативы усвоены на 100%';
+    qualBadge.className = 'qualification-badge badge-gold';
+    qualBadge.innerHTML = `<i data-lucide="shield-check" style="width: 16px; height: 16px;"></i> Эксперт ТК РК (Высшая лига)`;
+  } else if (accuracyPct >= 75) {
+    titleEl.textContent = 'Хороший уровень: базовые лимиты усвоены';
+    qualBadge.className = 'qualification-badge badge-slate';
+    qualBadge.innerHTML = `<i data-lucide="award" style="width: 16px; height: 16px;"></i> Опытный руководитель`;
+  } else {
+    titleEl.textContent = 'Требуется повторение пресекательных сроков Дня 1';
+    qualBadge.className = 'qualification-badge badge-warn';
+    qualBadge.innerHTML = `<i data-lucide="alert-triangle" style="width: 16px; height: 16px;"></i> Требует доработки`;
+  }
+
+  // Render Detailed Error List
+  renderSessionErrorReview();
+
+  // Button to retry errors visibility
+  const btnRetry = document.getElementById('btnRetryErrors');
+  if (btnRetry) {
+    btnRetry.style.display = currentGame.sessionErrors.length > 0 ? 'inline-flex' : 'none';
+  }
+
+  lucide.createIcons();
+}
+
+function renderSessionErrorReview() {
+  const container = document.getElementById('resultsErrorList');
+  const countBadge = document.getElementById('resErrorCountBadge');
+  if (!container) return;
+
+  const errors = currentGame.sessionErrors;
+  if (countBadge) {
+    countBadge.textContent = `${errors.length} ${getNoun(errors.length, 'ошибка', 'ошибки', 'ошибок')}`;
+    countBadge.style.backgroundColor = errors.length === 0 ? 'var(--positive-bg)' : 'var(--error-bg)';
+    countBadge.style.color = errors.length === 0 ? 'var(--positive-text)' : 'var(--error-text)';
+  }
+
+  if (errors.length === 0) {
+    container.innerHTML = `
+      <div class="error-item-card all-good">
+        <i data-lucide="check-circle-2" style="width: 32px; height: 32px; margin: 0 auto var(--space-xs);"></i>
+        <div style="font-weight: 700; font-size: 1.125rem;">Безупречная сессия! Ошибок нет.</div>
+        <p style="font-size: 0.875rem; color: var(--positive-text); margin-top: 4px;">Все численные нормативы, сроки и правовые гарантии определены абсолютно точно.</p>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = '';
+  errors.forEach(err => {
+    const card = document.createElement('div');
+    card.className = 'error-item-card';
+    card.innerHTML = `
+      <div class="error-q-title">${err.question.prompt}</div>
+      <div class="error-answers-compare">
+        <div class="compare-box compare-wrong">
+          <i data-lucide="x" style="width: 14px; height: 14px;"></i>
+          <span>Ваш ответ: <strong>${err.userAnswer}</strong></span>
+        </div>
+        <div class="compare-box compare-correct">
+          <i data-lucide="check" style="width: 14px; height: 14px;"></i>
+          <span>Закон: <strong>${err.question.options[err.question.correct]}</strong></span>
+        </div>
+      </div>
+      <div class="error-legal-note">
+        <strong>${err.question.article}:</strong> ${err.question.quote}
+        <div style="margin-top: 4px; font-size: 0.75rem; color: var(--tertiary);">${err.question.risk}</div>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function retryErrorsOnly() {
+  if (currentGame.sessionErrors.length === 0) return;
+  const questionsToRetry = currentGame.sessionErrors.map(e => e.question);
+  startGame('practice', questionsToRetry);
+}
+
+function restartSameMode() {
+  startGame(currentGame.mode);
+}
+
+/**
+ * GLOBAL ERROR HISTORY & HANDBOOK
+ */
+function renderGlobalErrorList() {
+  const container = document.getElementById('globalErrorList');
+  const countSpan = document.getElementById('historyErrorCount');
+  if (!container) return;
+
+  const ids = appState.errorHistory || [];
+  if (countSpan) countSpan.textContent = ids.length;
+
+  if (ids.length === 0) {
+    container.innerHTML = `
+      <div class="error-item-card all-good">
+        <i data-lucide="sparkles" style="width: 28px; height: 28px; margin: 0 auto var(--space-xs);"></i>
+        <div style="font-weight: 700;">Журнал ошибок пуст!</div>
+        <p style="font-size: 0.875rem;">Все пройденные вами нормативы зафиксированы без замечаний.</p>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = '';
+  ids.forEach(qId => {
+    const q = QUESTION_BANK.find(item => item.id === qId);
+    if (!q) return;
+
+    const card = document.createElement('div');
+    card.className = 'error-item-card';
+    card.innerHTML = `
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-sm);">
+        <div class="error-q-title">${q.prompt}</div>
+        <span class="norm-article-tag">${q.article}</span>
+      </div>
+      <div class="compare-box compare-correct" style="margin-top: var(--space-xs);">
+        <i data-lucide="check-circle" style="width: 14px; height: 14px;"></i>
+        <span>Правильная норма: <strong>${q.options[q.correct]}</strong></span>
+      </div>
+      <div class="error-legal-note" style="margin-top: var(--space-xs);">
+        ${q.quote}
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function trainAllHistoryErrors() {
+  const ids = appState.errorHistory || [];
+  if (ids.length === 0) {
+    alert('В журнале нет сохраненных ошибок для тренировки!');
+    return;
+  }
+  const questionsToTrain = QUESTION_BANK.filter(q => ids.includes(q.id));
+  startGame('practice', questionsToTrain);
+}
+
+function clearErrorHistory() {
+  if (!confirm('Очистить весь банк накопленных ошибок?')) return;
+  appState.errorHistory = [];
+  savePersistedState();
+  updateGlobalStatsUI();
+  renderGlobalErrorList();
+}
+
+/**
+ * INTERACTIVE HANDBOOK
+ */
+function renderHandbookGrid() {
+  filterHandbook();
+}
+
+function filterHandbook() {
+  const searchInput = document.getElementById('handbookSearch');
+  const catSelect = document.getElementById('handbookCatSelect');
+  const container = document.getElementById('handbookGrid');
+  if (!container) return;
+
+  const query = (searchInput ? searchInput.value : '').toLowerCase().trim();
+  const selectedCat = catSelect ? catSelect.value : 'all';
+
+  const filtered = QUESTION_BANK.filter(q => {
+    const matchesCat = (selectedCat === 'all' || q.cat === selectedCat);
+    const matchesQuery = query === '' || 
+      q.prompt.toLowerCase().includes(query) ||
+      q.article.toLowerCase().includes(query) ||
+      q.numValue.toLowerCase().includes(query) ||
+      q.quote.toLowerCase().includes(query);
+    return matchesCat && matchesQuery;
+  });
+
+  if (filtered.length === 0) {
+    container.innerHTML = `
+      <div style="grid-column: 1 / -1; padding: var(--space-xl); text-align: center; color: var(--on-surface-variant);">
+        <i data-lucide="search-x" style="width: 32px; height: 32px; margin: 0 auto var(--space-xs);"></i>
+        <p>Нормативов по данному запросу не найдено. Попробуйте изменить поисковую фразу.</p>
+      </div>
+    `;
+    lucide.createIcons();
+    return;
+  }
+
+  container.innerHTML = '';
+  filtered.forEach(q => {
+    const card = document.createElement('div');
+    card.className = 'norm-card';
+    card.innerHTML = `
+      <div>
+        <div class="norm-header">
+          <span class="norm-cat-tag">${q.categoryName}</span>
+          <span class="norm-article-tag">${q.article}</span>
+        </div>
+        <div style="margin: var(--space-xs) 0;">
+          <span class="norm-figure-badge">${q.numValue}</span>
+          <div class="norm-key-figure">${q.options[q.correct]}</div>
+        </div>
+        <p class="norm-description">${q.quote}</p>
+      </div>
+      <div class="norm-hr-risk">
+        <strong>Значение для руководителя:</strong> ${q.risk}
+      </div>
+    `;
+    container.appendChild(card);
+  });
+
+  lucide.createIcons();
+}
+
+/**
+ * KEYBOARD NAVIGATION HANDLER
+ */
+function handleGlobalKeydown(e) {
+  // If user is searching in input, don't hijack keys
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+
+  const gameView = document.getElementById('viewGame');
+  if (!gameView || gameView.style.display === 'none') return;
+
+  // Keys 1, 2, 3, 4
+  if (['1', '2', '3', '4'].includes(e.key)) {
+    const optIdx = parseInt(e.key, 10) - 1;
+    if (!currentGame.isAnswerSubmitted) {
+      selectAnswer(optIdx);
+    }
+  }
+
+  // Space or Enter advances to next question when answered
+  if (e.key === ' ' || e.key === 'Enter') {
+    if (currentGame.isAnswerSubmitted && currentGame.mode !== 'blitz') {
+      e.preventDefault();
+      nextQuestion();
+    }
+  }
+
+  // Escape prompts abort
+  if (e.key === 'Escape') {
+    abortGameConfirm();
+  }
+}
+
+/**
+ * HELPER UTILITIES
+ */
+function shuffleArray(arr) {
+  const result = [...arr];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+
+function getNoun(number, one, two, five) {
+  let n = Math.abs(number);
+  n %= 100;
+  if (n >= 5 && n <= 20) return five;
+  n %= 10;
+  if (n === 1) return one;
+  if (n >= 2 && n <= 4) return two;
+  return five;
+}
+
+// Start app on DOMContentLoaded
+window.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>

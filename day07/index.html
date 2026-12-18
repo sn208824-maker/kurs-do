@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>День 07 — Программы, права и обязанности · Курс директоров ДО</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0B3C5D;
+  --navy-dark: #072940;
+  --teal: #0FA3B1;
+  --teal-light: #E6F7F8;
+  --gold: #D9A521;
+  --gold-light: #FDF6E3;
+  --bg: #F4F7FA;
+  --card: #FFFFFF;
+  --text: #1E293B;
+  --muted: #5B6B7C;
+  --border: #E2E8F0;
+  --radius: 16px;
+  --shadow: 0 4px 18px rgba(11, 60, 93, 0.08);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: 'Noto Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 {
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  margin: 0;
+}
+a { color: var(--navy); }
+.ornament-bar {
+  height: 6px;
+  background: repeating-linear-gradient(90deg, var(--gold) 0 18px, var(--teal) 18px 36px, var(--navy) 36px 42px);
+}
+.hero {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 60%, #0D4F6B 100%);
+  color: #fff;
+  padding: 28px 18px 32px;
+}
+.hero-inner, .wrap {
+  max-width: 1020px;
+  margin: 0 auto;
+}
+.wrap { padding: 22px 16px 56px; }
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(217, 165, 33, 0.2);
+  border: 1px solid rgba(217, 165, 33, 0.55);
+  color: #FDE68A;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.hero h1 {
+  font-size: clamp(22px, 4.2vw, 34px);
+  font-weight: 800;
+  margin-top: 12px;
+  line-height: 1.2;
+}
+.hero p.lead {
+  margin: 10px 0 0;
+  color: rgba(255,255,255,0.88);
+  font-size: clamp(14px, 2.2vw, 16px);
+  max-width: 760px;
+}
+.topbar {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.topbar-inner {
+  max-width: 1020px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.back-link {
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.back-link:hover { color: var(--teal); }
+.grid-days {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 16px;
+  margin-top: 8px;
+}
+.day-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--shadow);
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.day-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--teal);
+  box-shadow: 0 8px 24px rgba(11, 60, 93, 0.13);
+}
+.day-num {
+  display: inline-block;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 12px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--navy), var(--teal));
+  padding: 4px 10px;
+  border-radius: 999px;
+  align-self: flex-start;
+}
+.day-card h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-top: 10px;
+  line-height: 1.3;
+}
+.day-card p {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin: 8px 0 12px;
+  flex: 1;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: var(--teal-light);
+  color: var(--navy);
+}
+.chip.gold { background: var(--gold-light); color: #8A6100; }
+.jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.jump-nav a {
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.28);
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+.jump-nav a:hover { background: rgba(255,255,255,0.24); }
+.section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--teal-light);
+}
+.section-head h2 {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--navy);
+}
+.media-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 14px;
+  background: #FAFBFD;
+}
+.media-card:last-child { margin-bottom: 0; }
+.media-title {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--navy);
+  margin-bottom: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.sub-tag {
+  font-size: 11px;
+  font-weight: 800;
+  background: var(--gold);
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+video {
+  width: 100%;
+  max-height: 520px;
+  border-radius: 10px;
+  background: #000;
+  display: block;
+}
+audio {
+  width: 100%;
+  display: block;
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13.5px;
+  padding: 9px 15px;
+  border-radius: 10px;
+  background: var(--navy);
+  color: #fff;
+  transition: opacity .15s ease;
+}
+.btn:hover { opacity: 0.9; }
+.btn.teal { background: var(--teal); }
+.btn.gold { background: var(--gold); color: #1E293B; }
+.btn.outline {
+  background: #fff;
+  color: var(--navy);
+  border: 1.5px solid var(--navy);
+}
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+.info-item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #FAFBFD;
+  display: flex;
+  flex-direction: column;
+}
+.info-item img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  cursor: zoom-in;
+  display: block;
+  background: #EEF2F6;
+}
+.info-cap {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.info-cap span { font-size: 13px; font-weight: 700; color: var(--navy); }
+details.konspekt-box {
+  margin-top: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  padding: 10px 14px;
+}
+details.konspekt-box summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--teal);
+  font-size: 14px;
+}
+.konspekt-body {
+  margin-top: 12px;
+  max-height: 460px;
+  overflow-y: auto;
+  font-size: 14px;
+  line-height: 1.6;
+  padding-right: 6px;
+}
+.konspekt-body h3 { font-size: 16px; color: var(--navy); margin: 14px 0 6px; }
+.konspekt-body h4 { font-size: 14.5px; color: var(--teal); margin: 12px 0 4px; }
+.konspekt-body p { margin: 6px 0; }
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+.game-card {
+  border: 1.5px solid var(--teal);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F0FAFB 100%);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+.game-card h3 { font-size: 15px; color: var(--navy); line-height: 1.35; }
+.links-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 10px;
+}
+.ext-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #FAFBFD;
+  text-decoration: none;
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 13.5px;
+}
+.ext-link:hover { border-color: var(--teal); background: var(--teal-light); }
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 24px;
+}
+.footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12.5px;
+  padding: 20px 16px 32px;
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 25, 40, 0.92);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 16px;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 96vw;
+  max-height: 90vh;
+  border-radius: 10px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.5);
+}
+.lightbox-close {
+  position: fixed;
+  top: 14px;
+  right: 18px;
+  background: #fff;
+  color: var(--navy);
+  border: none;
+  border-radius: 999px;
+  width: 40px;
+  height: 40px;
+  font-size: 22px;
+  font-weight: 800;
+  cursor: pointer;
+}
+@media (max-width: 600px) {
+  .section { padding: 15px; }
+  .hero { padding: 22px 14px 26px; }
+}
+</style>
+</head>
+<body>
+<div class="ornament-bar"></div>
+<nav class="topbar">
+  <div class="topbar-inner">
+    <a class="back-link" href="../index.html">← Все дни курса ДО</a>
+    <span style="font-size:13px;font-weight:700;color:var(--muted)">День 07 из 12</span>
+  </div>
+</nav>
+<header class="hero">
+  <div class="hero-inner">
+    <span class="badge-pill">День 07 · Курс директоров ДО</span>
+    <h1>Программы, права и обязанности</h1>
+    <p class="lead">Образовательные программы, регламент процесса, права и обязанности участников в ДО</p>
+    <div class="jump-nav"><a href="#video">🎬 Видео</a><a href="#konspekt">📄 Конспект</a><a href="#slides">📊 Презентация</a><a href="#info">🖼 Инфографика</a><a href="#tests">✅ Тесты и карточки</a></div>
+  </div>
+</header>
+<main class="wrap">
+  <section id="video" class="section"><div class="section-head"><h2>🎬 Видеоразбор</h2></div>
+            <div class="media-card">
+              <div class="media-title"> Закон об образовании</div>
+              <video controls playsinline preload="metadata" src="media/01_Видеоразбор_Закон_об_образовании.mp4"></video>
+              <div class="btn-row">
+                <a class="btn outline" href="media/01_Видеоразбор_Закон_об_образовании.mp4" download>⬇ Скачать видео (5.9 МБ)</a>
+              </div>
+            </div></section><section id="konspekt" class="section"><div class="section-head"><h2>📄 Учебный конспект</h2></div>
+            <div class="media-card">
+              <div class="media-title"> Программы и права участников</div>
+              <div class="btn-row">
+                <a class="btn" href="files/03_Конспект_Программы_и_права_участников.docx" download>⬇ Скачать конспект DOCX (45 КБ)</a>
+              </div>
+              <details class="konspekt-box">
+                <summary>📖 Читать конспект на странице</summary>
+                <div class="konspekt-body"><p>Курс подготовки кандидатов на занятие должности руководителя организации дошкольного воспитания и обучения</p>
+<p>День 7</p>
+<p>Закон «Об образовании»: содержание образования, программы, организация образовательной деятельности, права участников</p>
+<p>Мини-конспект · Автор: Сагидуллина Надежда Юрьевна</p>
+<h4>Цели дня</h4>
+<p>Знать понятие содержания образования (ст. 13) и классификацию образовательных программ (ст. 14).</p>
+<p>Знать требования к программам ДВО (ст. 15) и отличать от них программы других уровней (ст. 16–20).</p>
+<p>Знать порядок приёма и организацию процесса в ДО (ст. 26–28, 30) и связку с Типовыми правилами.</p>
+<p>Знать права и обязанности воспитанников и родителей (ст. 47–49) и правила платных услуг (ст. 63).</p>
+<h4>Что проверяет тест (спецификация НЦТ) и где это в конспекте</h4>
+<p>Тест / подтема</p>
+<p>Что входит</p>
+<p>Раздел</p>
+<p>Тест ДО · 02 Содержание образования</p>
+<p>содержание образования; общеобразовательные программы ДВО, начального, основного среднего и общего среднего; программы ТиПО; специализированные; специальные; послесреднего</p>
+<p>§ 1–2</p>
+<p>Тест ДО · 02 Организация образовательной деятельности</p>
+<p>приём, формы получения образования, учебно-воспитательный процесс, дошкольное воспитание и обучение</p>
+<p>§ 3</p>
+<p>Тест ДО · 02 / 07 Порядок деятельности ДО (связь)</p>
+<p>права и обязанности участников, охрана здоровья, платные услуги, договор с родителями</p>
+<p>§ 4</p>
+<h3>1. Содержание образования и виды программ (ст. 13–14)</h3>
+<p>Содержание образования (ст. 13) — система (комплекс) знаний по каждому уровню, основа компетентности и всестороннего развития личности; определяется общеобразовательными учебными и образовательными программами, которые разрабатываются на основе ГОСО.</p>
+<p>Группа программ (ст. 14)</p>
+<p>Что входит</p>
+<p>Для чего</p>
+<p>Общеобразовательные (типовые, рабочие)</p>
+<p>учебные программы: ДВО; начального; основного среднего; общего среднего образования</p>
+<p>общая культура личности, адаптация к жизни в обществе, основа выбора профессии</p>
+<p>— специализированные</p>
+<p>углублённое изучение предметов</p>
+<p>одарённые дети, интерес к военному делу (ст. 18)</p>
+<p>— специальные</p>
+<p>для детей с ограниченными возможностями</p>
+<p>с учётом рекомендаций ПМПК (ст. 19)</p>
+<p>Профессиональные (типовые, рабочие)</p>
+<p>ТиПО; послесреднего; высшего; послевузовского образования</p>
+<p>подготовка квалифицированных кадров и специалистов</p>
+<p>Дополнительные</p>
+<p>программы дополнительного образования</p>
+<p>творчество, самоопределение, досуг, здоровый образ жизни</p>
+<p>Экспериментальные, интегрированные</p>
+<p>апробация нового содержания; междисциплинарные, межуровневые</p>
+<p>экспериментальные площадки; разрабатывают организации</p>
+<p>📌 Запомни</p>
+<p>• Типовые программы разрабатываются по требованиям ГОСО; рабочие — на основе типовых учебных планов и (или) типовых программ (ст. 14 п. 1).</p>
+<p>• Организации, обучающие детей с ООП, адаптируют образовательные программы под особенности развития воспитанников (ст. 14 п. 9).</p>
+<h3>2. Программы дошкольного воспитания и обучения и других уровней (ст. 15–20)</h3>
+<p>Программы ДВО (ст. 15): разрабатываются на основе ГОСО ДВО с учётом специфичных для дошкольников видов деятельности; обеспечивают преемственность и непрерывность дошкольного и начального образования с учётом единства воспитания, обучения, развития и оздоровления; ориентируются на задатки и способности каждого ребёнка и подготовку к начальной школе на основе индивидуального подхода. Программы дошкольного обучения формируют элементарные навыки чтения, письма, счёта и опыта языкового общения и создают равные стартовые условия для начального образования.</p>
+<p>Программы</p>
+<p>Ключевое (для сравнения в тесте)</p>
+<p>Начального образования (ст. 16 п. 1)</p>
+<p>навыки чтения, письма, счёта, языкового общения, культура поведения</p>
+<p>Основного среднего (ст. 16 п. 2)</p>
+<p>основы наук, предпрофильная подготовка; срок — 5 лет</p>
+<p>Общего среднего (ст. 16 п. 3)</p>
+<p>дифференциация, профильное обучение; срок — 2 года</p>
+<p>ТиПО (ст. 17)</p>
+<p>часть уровня среднего образования; рабочие кадры и специалисты среднего звена; дуальное обучение — практика не менее 60 % времени профессиональных дисциплин/модулей</p>
+<p>Специализированные (ст. 18)</p>
+<p>на основе программ основного среднего и общего среднего; организации для одарённых детей и с углублённой допризывной подготовкой</p>
+<p>Специальные (ст. 19)</p>
+<p>на основе программ ДВО, начального, основного и общего среднего, ТиПО; для детей с ограниченными возможностями, с учётом рекомендаций ПМПК; реализуются в спецорганизациях, дошкольных организациях, школах, колледжах или на дому</p>
+<p>Послесреднего (ст. 20)</p>
+<p>подготовка прикладных бакалавров из лиц со средним образованием</p>
+<h3>3. Организация образовательной деятельности (ст. 26–28, 30)</h3>
+<p>Норма</p>
+<p>Что важно для детского сада</p>
+<p>Приём (ст. 26 п. 1, 2, 2-2)</p>
+<p>порядок — по типовым правилам приёма; для ДО и школ — приём всех детей, в т. ч. с ООП, проживающих на территории обслуживания; в ДО — по заявлению родителей или иных законных представителей</p>
+<p>Формы получения образования (ст. 27)</p>
+<p>очная, вечерняя, заочная, онлайн-обучение, экстернат (★ изменения вводятся с 01.01.2027)</p>
+<p>Учебно-воспитательный процесс (ст. 28 п. 1–2)</p>
+<p>по рабочим учебным планам и программам; основа — планирование и учёт учебно-воспитательной работы</p>
+<p>Воспитательные программы (ст. 28 п. 3)</p>
+<p>часть процесса: патриотизм, гражданственность, мораль; военно-патриотическое воспитание; запрет пропаганды розни, насилия и т. п.</p>
+<p>Уважение достоинства (ст. 28 п. 4)</p>
+<p>методы физического, морального и психического насилия к воспитанникам не допускаются</p>
+<p>Открытость для родителей (ст. 28 п. 11)</p>
+<p>родители вправе знакомиться с ходом и содержанием учебно-воспитательного процесса</p>
+<h4>Статья 30. Дошкольное воспитание и обучение</h4>
+<p>Осуществляется в семье или с одного года до приёма в 1 класс в дошкольных организациях (п. 1).</p>
+<p>Зачисление в ДО — через единую базу учёта, очерёдности и выдачи направлений через цифровые объекты (п. 1).</p>
+<p>Выпуск воспитанников, достигших 6 лет, — с 1 июня по 1 августа ежегодно после освоения программы предшкольной подготовки; исключение — дети с ограниченными возможностями по рекомендациям ПМПК (п. 1).</p>
+<p>С 5 лет — предшкольная подготовка; она обязательна (в семье, ДО, предшкольных классах школ, лицеев, гимназий) и бесплатна в государственных организациях (п. 2).</p>
+<p>Допуск в ДО детей без плановых профилактических прививок — в порядке, установленном законодательством в области здравоохранения (п. 3).</p>
+<p>📌 Запомни</p>
+<p>• Типовые правила ДО (п. 14): учебный год 1 сентября – 31 мая; летний оздоровительный период 1 июня – 31 августа; выпуск — 1 июня – 1 августа (из предшкольного класса школы — 31 мая); перевод между группами — 1–31 августа.</p>
+<p>• Договор с родителями заключается при зачислении ребёнка (п. 31 Типовых правил); участники процесса — воспитанники, законные представители, педагоги (п. 32 Типовых правил).</p>
+<h3>4. Участники: воспитанники и родители; здоровье; платные услуги</h3>
+<p>Воспитанники (ст. 47 п. 2) — лица, обучающиеся и воспитывающиеся в дошкольных и интернатных организациях. Отвлечение обучающихся и воспитанников от учебного процесса не допускается (ст. 47 п. 10).</p>
+<p>Родители и законные представители (ст. 49)</p>
+<p>Права</p>
+<p>выбирать организацию с учётом желания и особенностей ребёнка; участвовать в управлении через родительские комитеты; получать информацию об условиях и поведении ребёнка; консультативная помощь в ПМПК; дополнительные услуги на договорной основе</p>
+<p>Обязанности</p>
+<p>создавать здоровые и безопасные условия; обеспечить предшкольную подготовку с дальнейшим определением в школу; выполнять правила устава; уважать честь и достоинство работников; уважать права педагога</p>
+<p>Охрана здоровья (ст. 48): меры по предотвращению заболеваний и укреплению здоровья; учебная нагрузка и режим — по положениям организации на основе ГОСО и санитарных правил; организации предоставляют помещения под медицинские пункты; условия для питания; ответственность за здоровые и безопасные условия — на руководителе. По Типовым правилам (п. 20): десятидневное меню утверждает руководитель, оно вывешивается в каждой возрастной группе.</p>
+<p>Платные услуги (ст. 63; п. 17, 26 Типовых правил)</p>
+<p>Норма</p>
+<p>Бюджетные образовательные услуги</p>
+<p>предоставляются бесплатно (ст. 63 п. 1)</p>
+<p>Запрет для государственных учреждений</p>
+<p>платные образовательные услуги в рамках ГОСО; взимание денег, кроме случаев п. 3 ст. 63 (п. 2)</p>
+<p>Что можно платно (по договору)</p>
+<p>дополнительные образовательные программы (творчество, спорт, искусство); мероприятия; организация летнего отдыха, питания (ст. 63 п. 3); в ДО — доп. платные услуги образовательного и оздоровительного характера в будни и выходные (п. 26 Типовых правил)</p>
+<p>Куда идут средства (п. 26 Типовых правил)</p>
+<p>зарплата специалистам, инструментарий, развивающая среда</p>
+<p>Родительская плата (п. 17 Типовых правил)</p>
+<p>в гос. ДО (КГКП) и частных с госзаказом — 100 % затрат на питание; в санаторных и для детей с ООП — бесплатно; в частных без госзаказа — устанавливает учредитель</p>
+<p>Оформление</p>
+<p>отношения при платных услугах регулируются договором (ст. 63 п. 6)</p>
+<h3>Типичные ловушки в тесте</h3>
+<p>⚠ Не попадитесь</p>
+<p>«Программы ДВО разрабатываются на основе Типовых правил» — неверно: на основе ГОСО ДВО (ст. 15 п. 1).</p>
+<p>«Специальные программы — для одарённых» — неверно: для одарённых — специализированные; специальные — для детей с ограниченными возможностями (с учётом ПМПК).</p>
+<p>«Специальные программы реализуются только в спецорганизациях» — неверно: также в дошкольных организациях, школах, колледжах, на дому (ст. 19 п. 3).</p>
+<p>«В детский сад принимают с 2 лет» — по Закону ДВО в ДО — с одного года (ст. 30 п. 1).</p>
+<p>• Выпуск из ДО «до 31 мая» — это предшкольный класс школы; детский сад выпускает 1 июня – 1 августа.</p>
+<p>«Предшкольная подготовка — по желанию родителей» — неверно: обязательна с 5 лет; родители обязаны её обеспечить (ст. 49 п. 2).</p>
+<p>«Гос. детский сад может брать плату за занятия по Типовой программе» — нет: платно только сверх ГОСО и по договору.</p>
+<p>«Меню утверждает медсестра / акимат» — неверно: десятидневное меню утверждает руководитель ДО.</p>
+<h3>Самопроверка (ответы — в конце)</h3>
+<p>Уровни как в спецификации НЦТ: A — базовый, B — средний, C — высокий. Форма теста: 4 варианта, 1 верный, 1,5–2 минуты на задание.</p>
+<p>1. [A] На основе чего разрабатываются программы дошкольного воспитания и обучения?</p>
+<p>2. [A] С какого возраста осуществляется предшкольная подготовка и является ли она обязательной?</p>
+<p>3. [A] Кто относится к воспитанникам по Закону?</p>
+<p>4. [B] Чем специальные учебные программы отличаются от специализированных?</p>
+<p>5. [B] В какой период детский сад выпускает воспитанников, достигших 6 лет?</p>
+<p>6. [B] Как осуществляется зачисление детей в дошкольные организации?</p>
+<p>7. [B] Назовите 3 права родителей по ст. 49.</p>
+<p>8. [B] Какие услуги государственный детский сад вправе оказывать платно?</p>
+<p>9. [C] Родители просят «временно» не водить ребёнка 5 лет в сад и не заниматься подготовкой к школе. Как ответить с опорой на Закон?</p>
+<p>10. [C] Воспитатель повысил голос и унизил ребёнка при группе. Какие нормы нарушены и что делает руководитель?</p>
+<h4>Ответы</h4>
+<p>1. На основе ГОСО ДВО с учётом специфичных для дошкольников видов деятельности (ст. 15 п. 1).</p>
+<p>2. С 5 лет; обязательна, в гос. организациях бесплатна (ст. 30 п. 2).</p>
+<p>3. Лица, обучающиеся и воспитывающиеся в дошкольных и интернатных организациях (ст. 47 п. 2).</p>
+<p>4. Специальные — для детей с ограниченными возможностями (с учётом ПМПК, ст. 19); специализированные — углублённое изучение для одарённых и с допризывной подготовкой (ст. 18).</p>
+<p>5. С 1 июня по 1 августа ежегодно (ст. 30 п. 1; п. 14 Типовых правил).</p>
+<p>6. По заявлению родителей; через единую базу учёта, очерёдности и выдачи направлений через цифровые объекты (ст. 26 п. 2-2; ст. 30 п. 1).</p>
+<p>7. Например: выбирать организацию; участвовать в управлении через родительские комитеты; получать консультацию в ПМПК; доп. услуги по договору.</p>
+<p>8. Сверх ГОСО по договору: дополнительные образовательные и оздоровительные услуги (кружки, секции), мероприятия, летний отдых (ст. 63 п. 3; п. 26 Типовых правил).</p>
+<p>9. Предшкольная подготовка с 5 лет обязательна (ст. 30 п. 2) и может проходить в семье, ДО или предшкольном классе; родители обязаны обеспечить её (ст. 49 п. 2 пп. 2)); при длительном отсутствии — правила сохранения места/отчисления по Типовым правилам.</p>
+<p>10. Ст. 28 п. 4 — недопустимость морального и психического насилия; руководитель отвечает за права воспитанников (ст. 45 п. 3) — служебное расследование, объяснение, дисциплинарные меры по ТК, совет по этике.</p>
+<p>Нормы приведены по действующим редакциям актов (сверено с текстами на информационно-правовых порталах РК в декабре 2026 г.). Спецификации НЦТ ссылаются на редакции 2022–2023 гг.; расхождения отмечены «★ Уточнение». Перед тестированием сверяйтесь с adilet.zan.kz.</p></div>
+              </details>
+            </div></section><section id="slides" class="section"><div class="section-head"><h2>📊 Презентация</h2></div>
+            <div class="media-card">
+              <div class="media-title"> Правовая архитектура ДО</div>
+              <div class="btn-row">
+                <a class="btn teal" href="files/04_Презентация_Правовая_архитектура_ДО.pptx" download>⬇ Скачать презентацию PPTX (20.2 МБ)</a>
+              </div>
+            </div></section><section id="info" class="section"><div class="section-head"><h2>🖼 Инфографика (нажмите для увеличения)</h2></div><div class="info-grid">
+            <div class="info-item">
+              <img src="files/05_Инфографика_Субъекты_образовательного_процесса.png" alt="Субъекты образовательного процесса" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+              <div class="info-cap">
+                <span>Субъекты образовательного процесса</span>
+                <a class="btn outline" style="font-size:12.5px;padding:7px 11px" href="files/05_Инфографика_Субъекты_образовательного_процесса.png" download>⬇ Скачать PNG (4.3 МБ)</a>
+              </div>
+            </div></div></section><section id="tests" class="section"><div class="section-head"><h2>✅ Онлайн-тесты и флешкарточки</h2></div><div class="links-grid">
+            <a class="ext-link" href="https://notebooklm.link.google/MSpCJ0XNPs4C" target="_blank" rel="noopener">
+              <span>Тест / Флешкарточки (NotebookLM) #1</span>
+              <span>↗</span>
+            </a>
+            <a class="ext-link" href="https://notebooklm.link.google/5FaJWIgIYvui" target="_blank" rel="noopener">
+              <span>Тест / Флешкарточки (NotebookLM) #2</span>
+              <span>↗</span>
+            </a>
+            <a class="ext-link" href="https://notebooklm.link.google/uOOQo9VszPlF" target="_blank" rel="noopener">
+              <span>Интерактивный конспект (NotebookLM) #3</span>
+              <span>↗</span>
+            </a>
+            <a class="ext-link" href="https://notebooklm.link.google/FkaUlTduW7h9" target="_blank" rel="noopener">
+              <span>Тест / Флешкарточки (NotebookLM) #4</span>
+              <span>↗</span>
+            </a>
+            <a class="ext-link" href="https://notebooklm.link.google/1Tveb8yTYwXy" target="_blank" rel="noopener">
+              <span>Тест / Флешкарточки (NotebookLM) #5</span>
+              <span>↗</span>
+            </a></div></section>
+  <div class="pager">
+    <a class="btn outline" href="../day06/index.html">← День 06</a>
+    <a class="btn gold" href="../index.html">Все дни курса ДО</a>
+    <a class="btn" href="../day08/index.html">День 08 →</a>
+  </div>
+</main>
+<footer class="footer">
+  Курс директоров дошкольных организаций (ДО) · День 07
+</footer>
+<div id="lb" class="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" aria-label="Закрыть" onclick="closeLightbox()">×</button>
+  <img id="lb-img" src="" alt="">
+</div>
+<script>
+function openLightbox(src, alt) {
+  var lb = document.getElementById('lb');
+  var im = document.getElementById('lb-img');
+  im.src = src; im.alt = alt || '';
+  lb.classList.add('open');
+}
+function closeLightbox() {
+  document.getElementById('lb').classList.remove('open');
+}
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+<\/script>
+</body>
+</html>
